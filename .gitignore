@@ -1,0 +1,94 @@
+# ===== Fluent 编译产物 =====
+libudf/
+**/libudf/
+*.dll
+*.obj
+*.exp
+*.lib
+*.pdb
+*.ilk
+udf_names.c
+ud_io1.h
+user_nt.udf
+makefile
+*.scons*
+__pycache__/
+*.pyc
+
+# ===== 算例与场数据 =====
+*.cas
+*.cas.h5
+*.dat
+*.dat.h5
+*.msh
+*.msh.h5
+*.gz
+autosave/
+**/autosave/
+*.ip
+*.ipz
+
+# ===== 运行日志 =====
+*.trn
+*.log
+*.out
+report-def-*
+monitor_report*
+cleanup-fluent-*
+core.*
+
+# ===== 大体积素材 =====
+*.pdf
+*.rar
+*.zip
+*.7z
+*.docx
+*.pptx
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.gif
+!docs/assets/*.png
+
+# ===== 本机 / 临时 =====
+.vscode/
+.idea/
+*.bak
+*.bak-*
+*_backup*
+* - 副本*
+Thumbs.db
+desktop.ini
+~$*
+
+# ===== 第三方代码隔离区（只留说明）=====
+external/*
+!external/README.md
+
+# ===== 历史现场目录（本地归档，不入库）=====
+/00_Original_Backup/
+/01_Working_Cases70kW_base/
+/02_Working_Cases70kW_base_2019/
+/03_9.8/
+/04_onlyairchange/
+/05_9.10/
+/06_10.1/
+/07_10.13/
+/08_11.5/
+/09_Case_E19_30kW/
+/10_NonLTE_Study/
+/11_LTE_Power_Scaling/
+/12_Case_Yu2019_Align/
+/13_Mesh_Capability_Test/
+/14_LTE_Literature_Validation/
+/15_2T_Autonomous_Development/
+/16_Fluent3Coil_E19Rerun/
+/16_JAXA_110kW_Mesh/
+/17_JAXA_110kW/
+/18_Project_Review_20261205/
+/19_case_back/
+/mcp_deploy/
+/mcp_servers/
+/_github_prep/
+/UDF_Fluent_踩坑笔记_20261111.md
