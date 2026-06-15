@@ -1,203 +1,216 @@
-﻿
-#include "udf.h"
+﻿#include "udf.h"
 #include <math.h>
 #include <stdio.h>
 
-DEFINE_ADJUST(my_adjust, d)//求磁场电场分布
+/* ========= 文献2019 常量定义 ========= */
+#define PI          3.1415926
+#define FREQ        1.78e6
+#define OMIGA       (2.0 * PI * FREQ)
+#define MIU0        1.2567e-6
+#define COIL_R      0.004
+#define COIL_CURR   412.0
+#define TORCH_R     0.0351
+/* ==================================== */
+
+DEFINE_ADJUST(my_adjust, d)
 {
+    Thread* t;
+    cell_t c;
+    thread_loop_c(t, d)
+    {
+        begin_c_loop(c, t)
+        {
+            real xc[ND_ND];
+            C_CENTROID(xc, c, t);
+            real temp = C_T(c, t);
+            real r = xc[1];
+            real r_safe = (r < 1e-10) ? 1e-10 : r;
 
-	real PI = 3.14159;
-	real f = 1.7e6;//电流频率
-	real OMIGA = 10.68e6;//角频率
+            /* 1. 电导率 UDM0 */
+            if (r < TORCH_R)
+            {
+                if (temp <= 5000.0)
+                {
+                    C_UDMI(c, t, 0) = 125.0;
+                }
+                else if (temp <= 10500.0)
+                {
+                    real a = 5.368e-13;
+                    real b = 3.935;
+                    C_UDMI(c, t, 0) = a * pow(temp, b);
+                }
+                else
+                {
+                    C_UDMI(c, t, 0) = 3286.0;
+                }
+            }
+            else
+            {
+                C_UDMI(c, t, 0) = 0.1;
+            }
 
-	Thread* t;
-	cell_t c;
-	thread_loop_c(t, d)
-	{
-		begin_c_loop(c, t)
-		{
-			real xc[ND_ND];
-			C_CENTROID(xc, c, t);
-			real temp = C_T(c, t);
+            /* 2. UDS 梯度 UDM1~4 【修复：必须加数组下标】 */
+            C_UDMI(c, t, 1) = C_UDSI_G(c, t, 0)[0];  // UDS0 x梯度
+            C_UDMI(c, t, 2) = C_UDSI_G(c, t, 0)[1];  // UDS0 r梯度
+            C_UDMI(c, t, 3) = C_UDSI_G(c, t, 1)[0];  // UDS1 x梯度
+            C_UDMI(c, t, 4) = C_UDSI_G(c, t, 1)[1];  // UDS1 r梯度
 
-			real a = 5.368e-13;
-			real b = 3.935;
-			real x = xc[0];
-			real r = xc[1];
-			//下边的UDM0是电导率
+            /* 3. 磁矢势模平方 UDM6 */
+            C_UDMI(c, t, 6) = C_UDSI(c, t, 0) * C_UDSI(c, t, 0)
+                + C_UDSI(c, t, 1) * C_UDSI(c, t, 1);
 
-			if (xc[1] < 0.0375)
-			{
-				if (temp <= 5000)
-				{
-					C_UDMI(c, t, 0) = 125;
-				}
+            /* 4. 焦耳热 UDM7 【修复：补全赋值】 */
+            C_UDMI(c, t, 7) = 0.5 * C_UDMI(c, t, 0) * OMIGA * OMIGA * C_UDMI(c, t, 6);
 
-				else if (temp <= 10500)
-				{
-					C_UDMI(c, t, 0) = a * pow(temp, b);
-				}
-				else
-					C_UDMI(c, t, 0) = 3286;
-			}
-			else
-			{
-				C_UDMI(c, t, 0) = 0.1;
-			}
+            /* 5. 洛伦兹力 UDM8(径向) UDM9(轴向) */
+            C_UDMI(c, t, 8) = -0.5 * OMIGA * C_UDMI(c, t, 0)
+                * (C_UDSI(c, t, 0) * C_UDSI_G(c, t, 1)[1]
+                    - C_UDSI(c, t, 1) * C_UDSI_G(c, t, 0)[1]);
 
-			/***********************************************/
-			C_UDMI(c, t, 1) = C_UDSI_G(c, t, 0)[0]; //磁矢势实部a的x方向分量梯度
-			C_UDMI(c, t, 2) = C_UDSI_G(c, t, 0)[1]; //磁矢势实部a的y方向分量梯度
-			C_UDMI(c, t, 3) = C_UDSI_G(c, t, 1)[0]; //磁矢势虚部b的x方向分量梯度
-			C_UDMI(c, t, 4) = C_UDSI_G(c, t, 1)[1]; //磁矢势虚部b的y方向分量梯度
-			/***********************************************/
+            C_UDMI(c, t, 9) = -0.5 * OMIGA * C_UDMI(c, t, 0)
+                * (C_UDSI(c, t, 0) * C_UDSI_G(c, t, 1)[0]
+                    - C_UDSI(c, t, 1) * C_UDSI_G(c, t, 0)[0]);
 
-			C_UDMI(c, t, 6) = C_UDSI(c, t, 0) * C_UDSI(c, t, 0) + C_UDSI(c, t, 1) * C_UDSI(c, t, 1);//a²+b²
+            /* 6. 辅助项 UDM10~11 */
+            C_UDMI(c, t, 10) = C_UDSI(c, t, 0) / (r_safe * r_safe);
+            C_UDMI(c, t, 11) = C_UDSI(c, t, 1) / (r_safe * r_safe);
 
-			//焦耳热热流密度
-			C_UDMI(c, t, 7) = 0.5 * C_UDMI(c, t, 0) * OMIGA * OMIGA * C_UDMI(c, t, 6);//
+            /* 7. 电场 UDM12~13 */
+            C_UDMI(c, t, 12) = OMIGA * C_UDSI(c, t, 1);
+            C_UDMI(c, t, 13) = -OMIGA * C_UDSI(c, t, 0);
 
-			//洛伦兹力
-			C_UDMI(c, t, 8) = -0.5 * OMIGA * C_UDMI(c, t, 0) * (C_UDSI(c, t, 0) * C_UDSI_G(c, t, 1)[1] - C_UDSI(c, t, 1) * C_UDSI_G(c, t, 0)[1]);//Fr
-			C_UDMI(c, t, 9) = -0.5 * OMIGA * C_UDMI(c, t, 0) * (C_UDSI(c, t, 0) * C_UDSI_G(c, t, 1)[0] - C_UDSI(c, t, 1) * C_UDSI_G(c, t, 0)[0]);//Fz
+            /* 8. 电流密度 UDM14~15 */
+            C_UDMI(c, t, 14) = C_UDMI(c, t, 0) * C_UDMI(c, t, 12);
+            C_UDMI(c, t, 15) = C_UDMI(c, t, 0) * C_UDMI(c, t, 13);
 
-			//源项中的一部分
-			C_UDMI(c, t, 10) = C_UDSI(c, t, 0) / (xc[1]*xc[1]);//   a/r2
-			C_UDMI(c, t, 11) = C_UDSI(c, t, 1) / (xc[1]*xc[1]);//   b/r2
+            /* 9. 磁感应强度 UDM16~19 */
+            C_UDMI(c, t, 16) = C_UDSI(c, t, 0) / r_safe + C_UDSI_G(c, t, 0)[1];
+            C_UDMI(c, t, 17) = C_UDSI(c, t, 1) / r_safe + C_UDSI_G(c, t, 1)[1];
+            C_UDMI(c, t, 18) = -C_UDSI_G(c, t, 0)[0];
+            C_UDMI(c, t, 19) = -C_UDSI_G(c, t, 1)[0];
 
-			//电场强度
-			C_UDMI(c, t, 12) = OMIGA * C_UDSI(c, t, 1);  // Er，电场实部
-			C_UDMI(c, t, 13) = -OMIGA * C_UDSI(c, t, 0); // Ei，电场虚部
+            /* ========== 新增：用于和文献定量对比的后处理存储（仅赋值，不改变求解） ========== */
+// UDM20：电场总幅值 E = sqrt(Er² + Ex²)  对应图7/图8上半电场云图
+            real Er = C_UDMI(c, t, 12);
+            real Ex = C_UDMI(c, t, 13);
+            real E_mod = sqrt(Ex * Ex + Er * Er);
+            C_UDMI(c, t, 20) = E_mod;
 
-			//等离子体电流密度
-			C_UDMI(c, t, 14) = C_UDMI(c, t, 0) * C_UDMI(c, t, 12);// 电流密度实部Jr 
-			C_UDMI(c, t, 15) = C_UDMI(c, t, 0) * C_UDMI(c, t, 13);// 电流密度虚部Ji
+            // UDM21：电子数密度 ne，由电导率σ定量换算 对应图8下半电子数密度云图
+            real sigma = C_UDMI(c, t, 0);
+            real ne;
+            if (sigma < 0.1)
+                ne = 0.0;
+            else
+                ne = sigma / (1.602e-19 * 0.0012);
+            C_UDMI(c, t, 21) = ne;
 
-			//轴向磁感应强度Bz
-			C_UDMI(c, t, 16) = C_UDSI(c, t, 0) / xc[1] + C_UDSI_G(c, t, 0)[1];//实部
-			C_UDMI(c, t, 17) = C_UDSI(c, t, 1) / xc[1] + C_UDSI_G(c, t, 1)[1];//虚部
-			//径向磁感应强度Br
-			C_UDMI(c, t, 18) = -C_UDSI_G(c, t, 0)[0];//实部
-			C_UDMI(c, t, 19) = -C_UDSI_G(c, t, 1)[0];//虚部
-			/***********************************************/
+            // UDM22：重粒子平动温度Ttr 对应图10上半、图3下半定性对比
+            C_UDMI(c, t, 22) = temp;
 
+            // UDM23：径向洛伦兹力备份（绘图专用，原图6上半）
+            C_UDMI(c, t, 23) = C_UDMI(c, t, 8);
 
-		}
-		end_c_loop(c, t)
-	}
+            // UDM24：焦耳加热率备份（绘图专用，原图6下半）
+            C_UDMI(c, t, 24) = C_UDMI(c, t, 7);
+        }
+        end_c_loop(c, t)
+    }
 }
 
-/***********************************************/
-
-//uds0就是实部方程，uds1就是虚部方程
-//实部有无在稳态中没影响
-
-DEFINE_SOURCE(source_uds0_coil, c, t, dS, eqn)//线圈附近源项uds0
+/* UDS0 线圈源项 */
+DEFINE_SOURCE(source_uds0_coil, c, t, dS, eqn)
 {
-	real source ;
-	real PI = 3.1415926;
-	real OMIGA = 10.68e6;//角频率
-	real miu = 1.2567e-6;//真空磁导率
-	real R = 0.004;//线圈半径，单位m
-	real Ic =350;//线圈初始电流，单位A
-	real Jc = Ic/(PI*R*R);//线圈的输入电流电流密度
-	real xc[ND_ND];
-	C_CENTROID(xc, c, t);
-
-	source = miu * Jc - C_UDMI(c, t, 10);
-	dS[eqn] = 0.0;
-	return source;
+    real Jc = COIL_CURR / (PI * COIL_R * COIL_R);
+    real source = MIU0 * Jc - C_UDMI(c, t, 10);
+    dS[eqn] = 0.0;
+    return source;
 }
 
-/***********************************************/
-DEFINE_SOURCE(source_uds1_coil, c, t, dS, eqn)//线圈附近源项uds1
+/* UDS1 线圈源项 */
+DEFINE_SOURCE(source_uds1_coil, c, t, dS, eqn)
 {
-	real source;
-	source = -C_UDMI(c, t, 11);
-	dS[eqn] = 0.0;
-	return source;
-}
-/***********************************************/
-DEFINE_SOURCE(source_uds0_plasma, c, t, dS, eqn)//等离子体区域源项uds0
-{
-	real source;
-	real miu = 1.2567e-6;//真空磁导率
-	real OMIGA = 10.68e6;//角频率
-	real xc[ND_ND];
-	C_CENTROID(xc, c, t);
-	real r = xc[1];
-	real u = C_U(c, t);
-	real v = C_V(c, t);
-	if (r < 1e-10) r = 1e-10;
-	source = miu * C_UDMI(c, t, 0) * OMIGA * C_UDSI(c, t, 1) - C_UDMI(c, t, 10) - miu * C_UDMI(c, t, 0) * (u * C_UDMI(c, t, 1) + v * C_UDMI(c, t, 2) + v * C_UDSI(c, t, 0) / r);
-	dS[eqn] = 0.0;
-	return source;
-}
-/***********************************************/
-DEFINE_SOURCE(source_uds1_plasma, c, t, dS, eqn)//等离子体区域源项uds1
-{
-	real source;
-	real miu = 1.2567e-6;//真空磁导率
-	real OMIGA =10.68e6;//角频率
-	real xc[ND_ND];
-	C_CENTROID(xc, c, t);
-	real r = xc[1];
-	real u = C_U(c, t);
-	real v = C_V(c, t);
-	if (r < 1e-10) r = 1e-10;
-	source = -miu * C_UDMI(c, t, 0) * OMIGA * C_UDSI(c, t, 0) - C_UDMI(c, t, 11) - miu * C_UDMI(c, t, 0) * (u * C_UDMI(c, t, 3) + v * C_UDMI(c, t, 4) + v * C_UDSI(c, t, 1) / r);
-	dS[eqn] = 0.0;
-	return source;
-}
-/***********************************************/
-DEFINE_SOURCE(source_uds0_air, c, t, dS, eqn)//空气区域源项uds0
-{
-	real source;
-	source = -C_UDMI(c, t, 10);
-	dS[eqn] = 0.0;
-	return source;
-}
-/***********************************************/
-DEFINE_SOURCE(source_uds1_air, c, t, dS, eqn)//空气区域源项uds1
-{
-	real source;
-	source = -C_UDMI(c, t, 11);
-	dS[eqn] = 0.0;
-	return source;
-}
-/***********************************************/
-
-DEFINE_SOURCE(z_potential_Vector, c, t, dS, eqn)//轴向动量源项,括号里头的第一个是名字，要用英文
-{
-	real source;
-	source = C_UDMI(c, t, 9);
-	dS[eqn] = 0.0;
-	return source;
-}
-/************************************************/
-DEFINE_SOURCE(r_potential_Vector, c, t, dS, eqn)//径向动量源项
-{
-	real source;
-	source = C_UDMI(c, t, 8);
-	dS[eqn] = 0.0;
-	return source;
-}
-/************************************************/
-DEFINE_SOURCE(energy_Joule, c, t, dS, eqn)//能量源项设置
-{
-	real source;
-	real T = C_T(c, t);
-	real xc[ND_ND];
-	C_CENTROID(xc, c, t);
-	source = C_UDMI(c, t, 7);
-	dS[eqn] = 0.0;
-	return source;
+    real source = -C_UDMI(c, t, 11);
+    dS[eqn] = 0.0;
+    return source;
 }
 
+/* UDS0 等离子体源项 */
+DEFINE_SOURCE(source_uds0_plasma, c, t, dS, eqn)
+{
+    real xc[ND_ND];
+    C_CENTROID(xc, c, t);
+    real r = xc[1];
+    real u = C_U(c, t);
+    real v = C_V(c, t);
+    if (r < 1e-10) r = 1e-10;
 
+    real source = MIU0 * C_UDMI(c, t, 0) * OMIGA * C_UDSI(c, t, 1)
+        - C_UDMI(c, t, 10)
+        - MIU0 * C_UDMI(c, t, 0) * (u * C_UDMI(c, t, 1)
+            + v * C_UDMI(c, t, 2)
+            + v * C_UDSI(c, t, 0) / r);
 
+    dS[eqn] = 0.0;
+    return source;
+}
 
+/* UDS1 等离子体源项 */
+DEFINE_SOURCE(source_uds1_plasma, c, t, dS, eqn)
+{
+    real xc[ND_ND];
+    C_CENTROID(xc, c, t);
+    real r = xc[1];
+    real u = C_U(c, t);
+    real v = C_V(c, t);
+    if (r < 1e-10) r = 1e-10;
 
+    real source = -MIU0 * C_UDMI(c, t, 0) * OMIGA * C_UDSI(c, t, 0)
+        - C_UDMI(c, t, 11)
+        - MIU0 * C_UDMI(c, t, 0) * (u * C_UDMI(c, t, 3)
+            + v * C_UDMI(c, t, 4)
+            + v * C_UDSI(c, t, 1) / r);
 
+    dS[eqn] = 0.0;
+    return source;
+}
 
+/* UDS0 空气区域源项 */
+DEFINE_SOURCE(source_uds0_air, c, t, dS, eqn)
+{
+    real source = -C_UDMI(c, t, 10);
+    dS[eqn] = 0.0;
+    return source;
+}
 
+/* UDS1 空气区域源项 */
+DEFINE_SOURCE(source_uds1_air, c, t, dS, eqn)
+{
+    real source = -C_UDMI(c, t, 11);
+    dS[eqn] = 0.0;
+    return source;
+}
+
+/* 轴向动量源项 */
+DEFINE_SOURCE(z_potential_Vector, c, t, dS, eqn)
+{
+    real source = C_UDMI(c, t, 9);
+    dS[eqn] = 0.0;
+    return source;
+}
+
+/* 径向动量源项 */
+DEFINE_SOURCE(r_potential_Vector, c, t, dS, eqn)
+{
+    real source = C_UDMI(c, t, 8);
+    dS[eqn] = 0.0;
+    return source;
+}
+
+/* 能量焦耳热源 */
+DEFINE_SOURCE(energy_Joule, c, t, dS, eqn)
+{
+    real source = C_UDMI(c, t, 7);
+    dS[eqn] = 0.0;
+    return source;
+}
