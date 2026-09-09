@@ -5,15 +5,32 @@
 /* Electrical conductivity supplied by air_property_0_1atm.c */
 extern real air_electrical_conductivity_0_1atm(real temp);
 
-/* Centerline seed-conductivity scheme (2026-09-08):
-   sigma is patched to 150 S/m inside the axial ignition zone
-   (xc[1] < 0.0375 m) while the gas is still cold (T < 5000 K).
-   This kicks off Joule heating in a wider ~37.5 mm core so the
-   induced current has a usable return path, while the bulk
-   (r >= 0.0375 m) stays on the 0.1 atm table and remains
-   ~insulating so Joule heat concentrates inside the ignited
-   core. As soon as T crosses 5000 K the lookup table takes over
-   and the real plasma conductivity drives the physics. */
+/* ============================================================
+   2026-09-10  SMOOTH SEED-TO-TABLE TRANSITION  (no iteration
+   counter, no "switch-off" step - pure function of T)
+   ------------------------------------------------------------
+   Axial core (r < 0.0375 m):
+     T <= T_BLEND_LO            -> SIGMA_SEED (150 S/m plateau)
+     T_BLEND_LO < T < T_BLEND_HI -> linear blend between seed and
+                                    the real 0.1 atm table value:
+       w      = (T - T_BLEND_LO)/(T_BLEND_HI - T_BLEND_LO)
+       sigma  = (1-w)*SIGMA_SEED + w*sigma_table(T)
+     T >= T_BLEND_HI            -> pure 0.1 atm table lookup
+
+   Bulk (r >= 0.0375 m): pure 0.1 atm table lookup (unchanged).
+
+   Because the seed is a continuous function of temperature there
+   is NO abrupt removal step: the conducting path can never
+   collapse to zero in one iteration (previously power dropped
+   to ~0 the moment the seed was switched off).
+
+   Nothing else in the model is touched.
+
+   Tuning: SIGMA_SEED / T_BLEND_LO / T_BLEND_HI (macros below)
+   ============================================================ */
+#define SIGMA_SEED  150.0    /* seed conductivity [S/m]        */
+#define T_BLEND_LO  5000.0   /* T <= this -> sigma = SIGMA_SEED */
+#define T_BLEND_HI  8000.0   /* T >= this -> pure table lookup */
 
 DEFINE_ADJUST(my_adjust, d)//
 {
@@ -36,24 +53,27 @@ DEFINE_ADJUST(my_adjust, d)//
 			real r = xc[1];
 			if (r < 1e-10) r = 1e-10; /* keep a/r, a/r^2 finite near axis */
 			//UDM0: electrical conductivity.
-			//  - Centerline ignition zone (xc[1] < 0.0375 m, i.e. r < 0.0375):
-			//      T <  5000 K -> 150 S/m (seed, starts Joule heating in
-			//                     the cold axial core).
-			//      T >= 5000 K -> 0.1 atm table lookup (real sigma).
-			//  - Bulk (r >= 0.0375 m): pure 0.1 atm table lookup. Cold gas
-			//    stays ~insulating (2e-8 S/m), so Joule heat stays
-			//    concentrated inside the ignited core.
+			//  Centerline ignition zone (r < 0.0375 m):
+			//    T <= 5000 K            -> 150 S/m (seed plateau)
+			//    5000 K < T < 8000 K    -> smooth blend:
+			//        w = (T-5000)/3000,  sigma = (1-w)*150 + w*sigma_table(T)
+			//    T >= 8000 K            -> pure 0.1 atm table lookup
+			//  Bulk (r >= 0.0375 m): pure 0.1 atm table lookup, unchanged.
 			if (r < 0.0375)
 			{
-				if (temp < 5000.0)
-					C_UDMI(c, t, 0) = 150.0;
-				else
+				if (temp <= T_BLEND_LO)
+					C_UDMI(c, t, 0) = SIGMA_SEED;
+				else if (temp >= T_BLEND_HI)
 					C_UDMI(c, t, 0) = air_electrical_conductivity_0_1atm(temp);
+				else
+				{
+					real w = (temp - T_BLEND_LO) / (T_BLEND_HI - T_BLEND_LO);
+					C_UDMI(c, t, 0) = (1.0 - w) * SIGMA_SEED
+						+ w * air_electrical_conductivity_0_1atm(temp);
+				}
 			}
 			else
-			{
 				C_UDMI(c, t, 0) = air_electrical_conductivity_0_1atm(temp);
-			}
 
 			/***********************************************/
 			C_UDMI(c, t, 1) = C_UDSI_G(c, t, 0)[0]; //ax
