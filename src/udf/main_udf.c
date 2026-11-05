@@ -7,12 +7,15 @@
 extern real air_electrical_conductivity_0_1atm(real temp);
 
 /* ====================== Power control parameters ====================== */
-#define P_TARGET          30000.0
-#define MAX_CURRENT_STEP  0.05
-#define I_MAX             20000.0
-#define T_MAX_PROTECT     10000.0
+#define P_TARGET          30000.0    /* 目标焦耳功率 (W) */
+#define I_MAX             20000.0    /* 电流硬上限 (A) */
+#define T_MAX_PROTECT     10000.0    /* 过温保护阈值 (K) */
 
-static real I_coil = 600;
+static real I_coil = 600;            /* 线圈电流初值 (A) */
+/* 上一步计算功率 P_c^{n-1}，初值取目标功率：使点火初期（实际功率远低于
+   目标）被判为"下降"，从而走小步增电流分支去点火。 */
+static real Pc_prev = P_TARGET;
+static int  log_counter = 0;         /* 打印节流计数器：每 100 步输出一次 */
 /* ===================================================================== */
 
 /* Centerline seed-conductivity scheme:
@@ -27,6 +30,7 @@ DEFINE_ADJUST(my_adjust, d)
 
     real P_total = 0.0;
     real max_temp = 0.0;
+    real beta = 0.0;
 
     /* Calculate conductivity, field quantities, Joule heating,
        and maximum temperature. */
@@ -62,6 +66,9 @@ DEFINE_ADJUST(my_adjust, d)
             C_UDMI(c, t, 2) = C_UDSI_G(c, t, 0)[1];
             C_UDMI(c, t, 3) = C_UDSI_G(c, t, 1)[0];
             C_UDMI(c, t, 4) = C_UDSI_G(c, t, 1)[1];
+
+            /* 把当前线圈电流写入 UDM-5，便于运行中观察电流变化 */
+            C_UDMI(c, t, 5) = I_coil;
 
             C_UDMI(c, t, 6) =
                 C_UDSI(c, t, 0) * C_UDSI(c, t, 0)
@@ -119,47 +126,49 @@ DEFINE_ADJUST(my_adjust, d)
         end_c_loop(c, t)
     }
 
-    /* ====================== Closed-loop power control ====================== */
+    /* ====================== Closed-loop power control (Fig.4 三档 beta) ====================== */
     if (P_total > 1e-6)
     {
-        real I_target;
-        real I_upper;
-        real I_lower;
+        real new_I;
 
-        /* Estimate current from the power ratio */
-        I_target = I_coil * sqrt(P_TARGET / P_total);
+        /* Fig.4：系数 beta 按"当前功率 vs 目标 vs 上一步"三档条件判断 */
+        if (P_total < P_TARGET && P_total < Pc_prev)
+            beta = 0.0001;   /* 低于目标且下降 -> 小步救援 */
+        else if (P_total >= P_TARGET && P_total >= Pc_prev)
+            beta = 1.0;      /* 达标且上升 -> 大步回调 */
+        else
+            beta = 0.0;      /* 趋势向好 -> 冻结 */
 
-        /* Limit each update to +/- 2% */
-        I_upper = I_coil * (1.0 + MAX_CURRENT_STEP);
-        I_lower = I_coil * (1.0 - MAX_CURRENT_STEP);
+        /* 增量式电流更新：I^{n+1} = I^n + beta*(P/Pc^n - 1)*I^n */
+        new_I = I_coil + beta * (P_TARGET / P_total - 1.0) * I_coil;
 
-        if (I_target > I_upper)
-            I_target = I_upper;
+        /* 过温保护（安全网）：温度爆表时电流只许降不许升 */
+        if (max_temp > T_MAX_PROTECT && new_I > I_coil)
+            new_I = I_coil;
 
-        if (I_target < I_lower)
-            I_target = I_lower;
+        /* 硬电流上限 */
+        if (new_I > I_MAX)
+            new_I = I_MAX;
 
-        /* Over-temperature protection:
-           when Tmax > 10000 K, current must not increase. */
-        if (max_temp > T_MAX_PROTECT && I_target > I_coil)
-            I_target = I_coil;
+        /* 安全下限 */
+        if (new_I < 0.0)
+            new_I = 0.0;
 
-        /* Hard current upper limit */
-        if (I_target > I_MAX)
-            I_target = I_MAX;
-
-        /* Safety lower bound */
-        if (I_target < 0.0)
-            I_target = 0.0;
-
-        I_coil = I_target;
+        I_coil = new_I;
     }
 
-    /* Monitoring output */
-    printf("[Power Control] Tmax: %.2f K | "
-        "Joule Power: %.6f W | Target: %.2f W | "
-        "Current: %.3f A\n",
-        max_temp, P_total, P_TARGET, I_coil);
+    /* 记录本步功率，供下一步比较 */
+    Pc_prev = P_total;
+
+    /* 节流打印：每 100 步输出一行，避免刷屏看不清 */
+    log_counter++;
+    if (log_counter >= 100)
+    {
+        printf("[Power Control] Tmax=%.0f K | P=%.1f W | Target=%.0f W | "
+            "beta=%.4f | I=%.1f A\n",
+            max_temp, P_total, P_TARGET, beta, I_coil);
+        log_counter = 0;
+    }
 }
 
 /***********************************************/
