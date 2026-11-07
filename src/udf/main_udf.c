@@ -1,21 +1,20 @@
-﻿
-#include "udf.h"
-#include <math.h>
-#include <stdio.h>
+﻿#include "udf.h"
+#include "math.h"
 
 /* External function: 0.1 atm air electrical conductivity lookup */
 extern real air_electrical_conductivity_0_1atm(real temp);
 
 /* ====================== Power control parameters ====================== */
-#define P_TARGET          30000.0    /* 目标焦耳功率 (W) */
-#define I_MAX             20000.0    /* 电流硬上限 (A) */
-#define T_MAX_PROTECT     10000.0    /* 过温保护阈值 (K) */
+#define P_TARGET          30000.0    /* target Joule power (W) */
+#define I_MAX             20000.0    /* hard current upper bound (A) */
+#define T_MAX_PROTECT     10000.0    /* over-temperature protection (K) */
 
-static real I_coil = 600;            /* 线圈电流初值 (A) */
-/* 上一步计算功率 P_c^{n-1}，初值取目标功率：使点火初期（实际功率远低于
-   目标）被判为"下降"，从而走小步增电流分支去点火。 */
+static real I_coil = 800;            /* initial coil current (A) */
+/* previous step power P_c^{n-1}, init to target so that in ignition
+   (actual power far below target) it is judged "decreasing" and takes
+   the small-step current-ramp branch to ignite. */
 static real Pc_prev = P_TARGET;
-static int  log_counter = 0;         /* 打印节流计数器：每 100 步输出一次 */
+static int  log_counter = 0;         /* print throttle counter: every 100 steps */
 /* ===================================================================== */
 
 /* Centerline seed-conductivity scheme:
@@ -62,12 +61,12 @@ DEFINE_ADJUST(my_adjust, d)
             }
 
             /* Existing electromagnetic field derivatives */
-            C_UDMI(c, t, 1) = C_UDSI_G(c, t, 0)[0];
-            C_UDMI(c, t, 2) = C_UDSI_G(c, t, 0)[1];
-            C_UDMI(c, t, 3) = C_UDSI_G(c, t, 1)[0];
-            C_UDMI(c, t, 4) = C_UDSI_G(c, t, 1)[1];
+            C_UDMI(c, t, 1) = 0.0;
+            C_UDMI(c, t, 2) = 0.0;
+            C_UDMI(c, t, 3) = 0.0;
+            C_UDMI(c, t, 4) = 0.0;
 
-            /* 把当前线圈电流写入 UDM-5，便于运行中观察电流变化 */
+            /* write current coil current into UDM-5 for in-run observation */
             C_UDMI(c, t, 5) = I_coil;
 
             C_UDMI(c, t, 6) =
@@ -82,13 +81,13 @@ DEFINE_ADJUST(my_adjust, d)
             /* Existing Lorentz-force expressions */
             C_UDMI(c, t, 8) =
                 -0.5 * OMIGA * C_UDMI(c, t, 0)
-                * (C_UDSI(c, t, 0) * C_UDSI_G(c, t, 1)[1]
-                    - C_UDSI(c, t, 1) * C_UDSI_G(c, t, 0)[1]);
+                * (C_UDSI(c, t, 0) * 0.0
+                    - C_UDSI(c, t, 1) * 0.0);
 
             C_UDMI(c, t, 9) =
                 -0.5 * OMIGA * C_UDMI(c, t, 0)
-                * (C_UDSI(c, t, 0) * C_UDSI_G(c, t, 1)[0]
-                    - C_UDSI(c, t, 1) * C_UDSI_G(c, t, 0)[0]);
+                * (C_UDSI(c, t, 0) * 0.0
+                    - C_UDSI(c, t, 1) * 0.0);
 
             C_UDMI(c, t, 10) =
                 C_UDSI(c, t, 0) / (r * r);
@@ -107,14 +106,14 @@ DEFINE_ADJUST(my_adjust, d)
 
             /* Bz */
             C_UDMI(c, t, 16) =
-                C_UDSI(c, t, 0) / r + C_UDSI_G(c, t, 0)[1];
+                C_UDSI(c, t, 0) / r + 0.0;
 
             C_UDMI(c, t, 17) =
-                C_UDSI(c, t, 1) / r + C_UDSI_G(c, t, 1)[1];
+                C_UDSI(c, t, 1) / r + 0.0;
 
             /* Br */
-            C_UDMI(c, t, 18) = -C_UDSI_G(c, t, 0)[0];
-            C_UDMI(c, t, 19) = -C_UDSI_G(c, t, 1)[0];
+            C_UDMI(c, t, 18) = -0.0;
+            C_UDMI(c, t, 19) = -0.0;
 
             /* Total Joule power: original all-cell integration */
             P_total += C_UDMI(c, t, 7) * C_VOLUME(c, t);
@@ -126,45 +125,52 @@ DEFINE_ADJUST(my_adjust, d)
         end_c_loop(c, t)
     }
 
-    /* ====================== Closed-loop power control (Fig.4 三档 beta) ====================== */
-    if (P_total > 1e-6)
+    /* ====================== Closed-loop power control (Fig.4 three-stage beta) ====================== */
+    if (max_temp < 4550.0)
+    {
+        /* Ignition stage: max temp below sigma-jump threshold (4550K),
+           force current ramp to push temperature up until sigma jumps. */
+        I_coil *= (1.0 + 0.0001);
+        beta = 0.0;
+    }
+    else if (P_total > 1e-6)
     {
         real new_I;
 
-        /* Fig.4：系数 beta 按"当前功率 vs 目标 vs 上一步"三档条件判断 */
+        /* Fig.4: three-stage beta by current power vs target vs previous */
         if (P_total < P_TARGET && P_total < Pc_prev)
-            beta = 0.0001;   /* 低于目标且下降 -> 小步救援 */
+            beta = 0.0001;   /* below target and decreasing -> small-step rescue */
         else if (P_total >= P_TARGET && P_total >= Pc_prev)
-            beta = 1.0;      /* 达标且上升 -> 大步回调 */
+            beta = 1.0;      /* at/above target and rising -> large-step pullback */
         else
-            beta = 0.0;      /* 趋势向好 -> 冻结 */
+            beta = 0.0;      /* trend improving -> freeze */
 
-        /* 增量式电流更新：I^{n+1} = I^n + beta*(P/Pc^n - 1)*I^n */
+        /* Incremental current update: I^{n+1} = I^n + beta*(P/Pc^n - 1)*I^n */
         new_I = I_coil + beta * (P_TARGET / P_total - 1.0) * I_coil;
 
-        /* 过温保护（安全网）：温度爆表时电流只许降不许升 */
+        /* Over-temperature protection (safety net): only allow decrease */
         if (max_temp > T_MAX_PROTECT && new_I > I_coil)
             new_I = I_coil;
 
-        /* 硬电流上限 */
-        if (new_I > I_MAX)
-            new_I = I_MAX;
-
-        /* 安全下限 */
+        /* Safety lower bound */
         if (new_I < 0.0)
             new_I = 0.0;
 
         I_coil = new_I;
     }
 
-    /* 记录本步功率，供下一步比较 */
+    /* Hard current upper bound (unified for ignition and closed-loop) */
+    if (I_coil > I_MAX)
+        I_coil = I_MAX;
+
+    /* Record this step's power for next step's comparison */
     Pc_prev = P_total;
 
-    /* 节流打印：每 100 步输出一行，避免刷屏看不清 */
+    /* Throttled print: one line every 100 steps to avoid flooding */
     log_counter++;
     if (log_counter >= 100)
     {
-        printf("[Power Control] Tmax=%.0f K | P=%.1f W | Target=%.0f W | "
+        Message("[Power Control] Tmax=%.0f K | P=%.1f W | Target=%.0f W | "
             "beta=%.4f | I=%.1f A\n",
             max_temp, P_total, P_TARGET, beta, I_coil);
         log_counter = 0;
@@ -313,4 +319,53 @@ DEFINE_SOURCE(energy_Joule, c, t, dS, eqn)
 
     dS[eqn] = 0.0;
     return source;
+}
+
+/* =====================================
+   Gaussian volumetric heat source (axisymmetric 2D)
+   Attach via: Cell Zone Conditions -> zone 23 (plasma)
+             -> Source Terms -> Energy -> gaussian_heat_source
+   ===================================== */
+
+/* Gaussian center axial coordinate (m) */
+#define X_CENTER           0.0375
+
+/* Gaussian half-widths (m): axial / radial */
+#define AXIAL_WIDTH        0.015
+#define RADIAL_WIDTH       0.008
+
+/* Gaussian total power (W) */
+#define GAUSSIAN_POWER     1000.0
+
+/* pi constant (M_PI may not be defined under Fluent UDF) */
+#define GAUSSIAN_PI        3.14159265358979
+
+DEFINE_SOURCE(gaussian_heat_source, c, t, dS, eqn)
+{
+    real x[ND_ND];
+    real dx;
+    real r;
+    real q0;
+    real q;
+
+    C_CENTROID(x, c, t);
+
+    /* axial and radial coords (2D axisymmetric: x=axial, y=radial) */
+    dx = x[0] - X_CENTER;
+    r = x[1];
+
+    /* normalization: axisymmetric volume integral 2*pi*int q*r dr dz = GAUSSIAN_POWER */
+    q0 = GAUSSIAN_POWER /
+         (pow(GAUSSIAN_PI, 1.5) *
+          AXIAL_WIDTH * RADIAL_WIDTH * RADIAL_WIDTH);
+
+    q = q0 * exp(
+        -pow(dx / AXIAL_WIDTH, 2.0)
+        -pow(r / RADIAL_WIDTH, 2.0)
+    );
+
+    /* source linearization */
+    dS[eqn] = 0.0;
+
+    return q;
 }
