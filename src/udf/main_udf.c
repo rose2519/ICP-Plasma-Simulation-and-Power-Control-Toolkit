@@ -56,6 +56,15 @@ static real p_prev             = 0.0;
 static real rise               = 0.0;
 static real beta               = 0.0;
 static real dt_peak            = 0.0;
+/* ==== 本轮新增：保护逻辑实验开关（DERATE_MODE=0 时为 E19 原版） ==== */
+static int   derate_mode      = 0;      /* 0=二次(原版) 1=线性 2=线性+功率地板 3=低通滤波+线性 4=滞环+滤波+线性 */
+static real  dt_filter_alpha  = 0.033;  /* 任务书 4.4：约 30 迭代步时间常数 */
+static real  dt_filtered      = 0.0;
+static int   derate_state     = 0;      /* 滞环状态（任务书 4.5） */
+static real  power_floor_frac = 0.85;   /* 任务书 4.3：0.85 待验证工程参数 */
+static real  hyst_exit_frac   = 0.8;    /* 任务书 4.5：低于 0.8*DT_SOFT 退出 */
+static int   derate_active    = 0;      /* 本步保护是否生效（日志用） */
+static real  derate_ratio     = 1.0;    /* 本步降额系数（日志用） */
 static real uds0_max_plasma    = 0.0;
 static real uds1_max_plasma    = 0.0;
 static real I_old              = INITIAL_CURRENT_A;
@@ -154,6 +163,11 @@ static void load_control_config(void)
         else if (strcmp(key, "DT_SOFT") == 0)          dt_soft = v;
         else if (strcmp(key, "Q_GROWTH") == 0)         q_growth = v;
         else if (strcmp(key, "Q_LIMIT") == 0)          q_limit_on = (int)v;
+        else if (strcmp(key, "DERATE_MODE") == 0)      derate_mode = (int)v;
+        else if (strcmp(key, "DT_FILTER_ALPHA") == 0)  dt_filter_alpha = v;
+        else if (strcmp(key, "POWER_FLOOR_FRAC") == 0) power_floor_frac = v;
+        else if (strcmp(key, "HYST_EXIT_FRAC") == 0)   hyst_exit_frac = v;
+        else if (strcmp(key, "RESET_FILTER") == 0)     { if ((int)v) { dt_filtered = 0.0; derate_state = 0; } }
         else if (strcmp(key, "SCALE_MIN") == 0)        scale_min = v;
         else if (strcmp(key, "SCALE_MAX") == 0)        scale_max = v;
     }
@@ -554,13 +568,46 @@ DEFINE_ADJUST(my_adjust, d)
             if (f > 1.0) f = 1.0;
             Pt *= f;
         }
-        /* 温升速率前馈：q_J 正比于功率，失控时 dT/iter 先于 P 超标出现。
-           按 (DT_SOFT/rise)^2 下调功率设定，功率反馈再一步把电流压下去。 */
-        if (temp_guard && dt_soft > 1.0 && rise > dt_soft)
+        /* 温升速率前馈（可配置实验模式）。
+           DERATE_MODE=0 与 E19 原版逐字等价：f=DT_SOFT/rise, Pt*=f*f, 0.05 地板。
+           mode 1/2/3/4 对应任务书 4.2/4.3/4.4/4.5，均为单变量可回退。
+           修改仅涉及保护逻辑，D3 控制律与所有冻结物理模型保持不变。 */
+        derate_active = 0;
+        derate_ratio  = 1.0;
+        if (temp_guard && dt_soft > 1.0)
         {
-            real f = dt_soft / rise;
-            Pt *= f * f;
-            if (Pt < 0.05 * TARGET_POWER_W) Pt = 0.05 * TARGET_POWER_W;
+            real dtr = rise;
+
+            if (derate_mode >= 3)
+            {
+                /* 一阶低通：alpha=0.033 约 30 迭代步时间常数 */
+                dt_filtered = dt_filter_alpha * dtr + (1.0 - dt_filter_alpha) * dt_filtered;
+                dtr = dt_filtered;
+            }
+            if (derate_mode == 4)
+            {
+                /* 滞环：dT>DT_SOFT 进入，dT<0.8*DT_SOFT 退出，中间保持 */
+                if (dtr > dt_soft) derate_state = 1;
+                else if (dtr < hyst_exit_frac * dt_soft) derate_state = 0;
+                if (derate_state) derate_active = 1;
+            }
+            else if (dtr > dt_soft)
+            {
+                derate_active = 1;
+            }
+
+            if (derate_active && dtr > 1.0e-9)
+            {
+                real f = dt_soft / dtr;
+                if (f > 1.0) f = 1.0;
+                if (f < 0.0) f = 0.0;
+                derate_ratio = (derate_mode == 0) ? (f * f) : f;   /* 二次 vs 线性 */
+                Pt *= derate_ratio;
+                /* 原有独立超温保护已先行生效；功率地板只抬下限，不覆盖它 */
+                if (derate_mode == 2 && Pt < power_floor_frac * TARGET_POWER_W)
+                    Pt = power_floor_frac * TARGET_POWER_W;
+                if (Pt < 0.05 * TARGET_POWER_W) Pt = 0.05 * TARGET_POWER_W;
+            }
         }
         p_set_w = Pt;
 
@@ -686,18 +733,19 @@ DEFINE_ADJUST(my_adjust, d)
                     fprintf(fp,
                         "iter,action,I_A,P_plasma_W,P_target_W,err_pct,"
                         "Tmax_global_K,Tmax_plasma_K,dT_K,dI_A,dI_pct,"
-                        "UDS0max,UDS1max,dt_peak_K,beta,sigma_hot,I_ceiling_A,field_scale,sigma_eff,P_set_W\n");
+                        "UDS0max,UDS1max,dt_peak_K,beta,sigma_hot,I_ceiling_A,field_scale,sigma_eff,P_set_W,"
+                        "dT_filtered,protection_active,derating_ratio\n");
                 }
                 fprintf(fp,
                     "%d,%d,%.6f,%.6f,%.3f,%.6f,%.4f,%.4f,%.6f,%.6f,%.6f,"
-                    "%.6e,%.6e,%.6f,%.8f,%.6f,%.3f,%.6f,%.6f,%.3f\n",
+                    "%.6e,%.6e,%.6f,%.8f,%.6f,%.3f,%.6f,%.6f,%.3f,%.6f,%d,%.8f\n",
                     iter_index + iter_offset, ctrl_action, coil_current, plasma_power,
                     TARGET_POWER_W,
                     100.0 * (TARGET_POWER_W - plasma_power) / TARGET_POWER_W,
                     tmax_global, tmax_plasma, rise, dI, dI_pct,
                     uds0_max_plasma, uds1_max_plasma, dt_peak, beta,
                     sigma_hot, i_ceiling, field_scale_last,
-                    sigma_eff, p_set_w);
+                    sigma_eff, p_set_w, dt_filtered, derate_active, derate_ratio);
                 fclose(fp);
             }
         }
