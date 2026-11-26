@@ -252,7 +252,7 @@ DEFINE_ADJUST(my_adjust, d)
         if (coil_current < i_min_a)   coil_current = i_min_a;
     }
 #endif
-    real OMIGA = 10.68e6;
+    real OMIGA = 11.06e6;
 
     Thread* t;
     cell_t c;
@@ -822,7 +822,7 @@ DEFINE_SOURCE(source_uds0_plasma, c, t, dS, eqn)
     real source;
 
     real miu = 1.2567e-6;
-    real OMIGA = 10.68e6;
+    real OMIGA = 11.06e6;
 
     real xc[ND_ND];
 
@@ -872,7 +872,7 @@ DEFINE_SOURCE(source_uds1_plasma, c, t, dS, eqn)
     real source;
 
     real miu = 1.2567e-6;
-    real OMIGA = 10.68e6;
+    real OMIGA = 11.06e6;
 
     real xc[ND_ND];
 
