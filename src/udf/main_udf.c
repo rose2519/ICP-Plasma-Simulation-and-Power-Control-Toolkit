@@ -16,7 +16,7 @@ extern real air_electrical_conductivity_0_1atm(real temp);
 #define PLASMA_ZONE_ID      23
 #define INITIAL_CURRENT_A   350.0
 #define I_MIN_A             100.0
-#define I_MAX_A             2000.0
+#define I_MAX_A             20000.0
 #define LOG_FILE            "control_log.csv"
 #define CONFIG_FILE         "control_config.txt"
 /* 沿用原算例的电导率模型参数，值一字未改 */
@@ -252,7 +252,7 @@ DEFINE_ADJUST(my_adjust, d)
         if (coil_current < i_min_a)   coil_current = i_min_a;
     }
 #endif
-    real OMIGA = 11.06e6;
+    real OMIGA = 10.68e6;
 
     Thread* t;
     cell_t c;
@@ -822,7 +822,7 @@ DEFINE_SOURCE(source_uds0_plasma, c, t, dS, eqn)
     real source;
 
     real miu = 1.2567e-6;
-    real OMIGA = 11.06e6;
+    real OMIGA = 10.68e6;
 
     real xc[ND_ND];
 
@@ -872,7 +872,7 @@ DEFINE_SOURCE(source_uds1_plasma, c, t, dS, eqn)
     real source;
 
     real miu = 1.2567e-6;
-    real OMIGA = 11.06e6;
+    real OMIGA = 10.68e6;
 
     real xc[ND_ND];
 
