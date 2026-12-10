@@ -13,10 +13,11 @@ extern real air_electrical_conductivity_0_1atm(real temp);
    物理模型、UDS 方程、洛伦兹力、电导率表、频率一律不改
    ============================================================ */
 #define TARGET_POWER_W      30000.0
-#define PLASMA_ZONE_ID      23
+#define PLASMA_ZONE_ID      12
 #define INITIAL_CURRENT_A   350.0
-#define I_MIN_A             100.0
-#define I_MAX_A             2000.0
+/* 2026-12-10：配置文件已固化到本文件静态变量，I_MAX/I_MIN 宏同步为 config 值 */
+#define I_MIN_A             1.0
+#define I_MAX_A             30000.0
 #define LOG_FILE            "control_log.csv"
 #define CONFIG_FILE         "control_config.txt"
 /* 沿用原算例的电导率模型参数，值一字未改 */
@@ -56,13 +57,13 @@ static real p_prev             = 0.0;
 static real rise               = 0.0;
 static real beta               = 0.0;
 static real dt_peak            = 0.0;
-/* ==== 本轮新增：保护逻辑实验开关（DERATE_MODE=0 时为 E19 原版） ==== */
-static int   derate_mode      = 0;      /* 0=二次(原版) 1=线性 2=线性+功率地板 3=低通滤波+线性 4=滞环+滤波+线性 */
-static real  dt_filter_alpha  = 0.033;  /* 任务书 4.4：约 30 迭代步时间常数 */
+/* ==== 保护逻辑实验开关（2026-12-10 配置已固化，值与 control_config.txt 一致） ==== */
+static int   derate_mode      = 2;      /* DERATE_MODE=2：线性降额 + 功率地板 */
+static real  dt_filter_alpha  = 0.033;  /* 任务书 4.4：约 30 迭代步时间常数（config 未列，保留） */
 static real  dt_filtered      = 0.0;
 static int   derate_state     = 0;      /* 滞环状态（任务书 4.5） */
-static real  power_floor_frac = 0.85;   /* 任务书 4.3：0.85 待验证工程参数 */
-static real  hyst_exit_frac   = 0.8;    /* 任务书 4.5：低于 0.8*DT_SOFT 退出 */
+static real  power_floor_frac = 0.85;   /* POWER_FLOOR_FRAC=0.85 */
+static real  hyst_exit_frac   = 0.8;    /* 任务书 4.5：低于 0.8*DT_SOFT 退出（config 未列，保留） */
 static int   derate_active    = 0;      /* 本步保护是否生效（日志用） */
 static real  derate_ratio     = 1.0;    /* 本步降额系数（日志用） */
 static real uds0_max_plasma    = 0.0;
@@ -74,54 +75,60 @@ static int  iter_index         = 0;
 static int  ctrl_counter       = 0;
 static int  ctrl_action        = 0;
 static int  state_loaded       = 0;
-static int  iter_offset        = 0;   /* 断点续跑时的绝对迭代号偏移 */
-static int  sigma_guard       = 0;      /* sigma(T) 正反馈前馈限流开关（可热切换） */
-static real i_sigma_ref       = 8000.0; /* sigma=1 时允许的最大电流 A */
-static real sigma_t_margin    = 150.0;  /* 预判温度余量 K */
+static int  iter_offset        = 8000; /* ITER_OFFSET=8000（沿用 E19 断点续跑编号） */
+static int  sigma_guard       = 0;      /* SIGMA_GUARD=0：sigma 前馈限流关闭 */
+static real i_sigma_ref       = 19000.0; /* SIGMA_REF_I=19000 A */
+static real sigma_t_margin    = 100.0;  /* SIGMA_T_MARGIN=100 K */
 static real sigma_hot         = 1.0;
 static real i_ceiling         = 0.0;
-static real t_derate_soft     = 4200.0; /* 温度降额起点 K（保护优先于功率追踪） */
-static real t_derate_band     = 500.0;  /* 降额带宽 K */
+static real t_derate_soft     = 14000.0; /* T_DERATE_SOFT=14000 K */
+static real t_derate_band     = 6000.0;  /* T_DERATE_BAND=6000 K */
 /* E11：线性场缩放（UDS 方程对线圈电流线性） */
-static int  field_follow      = 1;
-static real scale_min         = 0.05;
-static real scale_max         = 20.0;
+static int  field_follow      = 1;      /* FIELD_FOLLOW=1 */
+static real scale_min         = 0.01;   /* SCALE_MIN=0.01 */
+static real scale_max         = 20.0;   /* SCALE_MAX=20.0 */
 static real field_scale_last  = 1.0;
-static int  beta_mode         = 1;      /* 1=稳态二次对象自适应 beta, 0=Fig.4 常数 */
+static int  beta_mode         = 1;      /* BETA_MODE=1：稳态二次对象自适应 beta */
 static real sigma_eff         = 1.0;    /* |A|^2 加权有效电导率 */
 static real p_set_w           = 30000.0;/* 温度保护后的实际功率设定 */
-static real dt_soft           = 120.0;  /* 允许的单迭代温升 K，超出即降功率 */
-static real q_growth          = 1.25;   /* 能量源单迭代最大增幅倍数 */
-static int  q_limit_on        = 1;      /* 局部热源限幅开关 */
+static real dt_soft           = 120.0;  /* DT_SOFT=120 K */
+static real q_growth          = 1.12;   /* Q_GROWTH=1.12 能量源单迭代最大增幅 */
+static int  q_limit_on        = 1;      /* Q_LIMIT=1 局部热源限幅开关 */
 
-/* 运行时可调参数：缺省值即编译默认，读取同目录 control_config.txt 覆盖 */
-static real Kp            = 0.02;    /* 比例增益（每控制动作） */
-static real max_rate      = 0.05;    /* 单次动作最大相对变流幅度 */
-static real p_floor       = 1.0;     /* 平方根反馈的功率下限 W */
-static real t_soft        = 10000.0; /* 温度软上限 K */
-static real t_hard        = 15000.0; /* 温度硬上限 K */
-static real dt_limit      = 20.0;    /* 单控制周期允许温升 K */
-static int  ctrl_interval = 1;       /* 控制周期（迭代数）：D3 原文每时间步更新 */
-static int  temp_guard    = 0;       /* 温度保护开关 */
-/* 运行时可调：点火后 sigma 跃升会使功率暴涨，需要比升流更快的降流能力 */
-static real i_max_a       = I_MAX_A;
-static real i_min_a       = I_MIN_A;
-static real max_down_rate = 0.20;    /* 单次降流上限（相对当前电流） */
+/* ============================================================
+   2026-12-10：control_config.txt 全部参数已固化到源码
+   （原 EXTERN 配置文件读取已停用，改代码即可调参）
+   ============================================================ */
+static real Kp            = 0.02;    /* 未列入 config，保留编译默认 */
+static real max_rate      = 0.05;    /* MAX_RATE=0.05 */
+static real p_floor       = 0.001;   /* P_FLOOR=0.001 W */
+static real t_soft        = 12000.0; /* T_SOFT=12000 K */
+static real t_hard        = 16000.0; /* T_HARD=16000 K */
+static real dt_limit      = 600.0;   /* DT_LIMIT=600 K */
+static int  ctrl_interval = 1;       /* CONTROL_INTERVAL=1 */
+static int  temp_guard    = 1;       /* TEMP_GUARD=1：温度保护启用 */
+/* 点火后 sigma 跃升会使功率暴涨，降流能力必须快于升流 */
+static real i_max_a       = 30000.0; /* I_MAX_A=30000 A */
+static real i_min_a       = 1.0;     /* I_MIN_A=1.0 A */
+static real max_down_rate = 0.95;    /* MAX_DOWN_RATE=0.95 */
 
 /* D3（桌面 D3-2015-PST 论文，§2.4 + Fig.4）控制参数 */
-static real beta_low      = 0.0001;  /* Fig.4 左上分支 */
-static real beta_high     = 1.0;     /* Fig.4 中下分支 */
-static real beta_cold     = 0.0001;  /* 冷态点火段 β（稳态适配） */
-static real ramp_cold     = 0.005;   /* 冷态温和爬升率（每动作） */
-static real p_ignite      = 10.0;    /* 退出冷态点火段的功率阈值 W */
+static real beta_low      = 0.05;    /* BETA_LOW=0.05 */
+static real beta_high     = 0.5;     /* BETA_HIGH=0.5 */
+static real beta_cold     = 0.0001;  /* BETA_COLD=0.0001 */
+static real ramp_cold     = 0.02;    /* RAMP_COLD=0.02 */
+static real p_ignite      = 10.0;    /* P_IGNITE=10 W */
 
 /* ------------------------------------------------------------
-   参数热加载：改 control_config.txt 即可调参，无需重编译 UDF
-   格式：每行 "KEY VALUE"，# 开头为注释，缺文件则用编译默认值
+   2026-12-10：参数已全部固化到本文件静态变量默认值。
+   本函数保留为空操作（no-op），确保遗留 control_config.txt 不再覆盖源码值。
+   调参方式：直接改上方静态变量的初始化值，重新编译 libudf。
    ------------------------------------------------------------ */
 static void load_control_config(void)
 {
 #if !RP_HOST
+    return;  /* 已固化配置，忽略外部文件 */
+#if 0
     FILE *fp = fopen(CONFIG_FILE, "r");
     char line[256], key[64];
     real v;
@@ -183,7 +190,8 @@ static void load_control_config(void)
     if (i_max_a < i_min_a)    i_max_a = I_MAX_A;
     if (i_min_a < 1.0)        i_min_a = I_MIN_A;
     if (p_floor < 1.0e-6)    p_floor = 1.0e-6;
-#endif
+#endif /* 原文件读取逻辑，已禁用 */
+#endif /* !RP_HOST */
 }
 
 
@@ -435,20 +443,13 @@ DEFINE_ADJUST(my_adjust, d)
         end_c_loop(c, t)
     }
 
-    /* ================================================================
-       追加段 A：把当前电流写入 UDM5（纯监测，不改物理）
-       ================================================================ */
-    thread_loop_c(t, d)
-    {
-        begin_c_loop(c, t)
-        {
-            C_UDMI(c, t, 5) = coil_current;
-        }
-        end_c_loop(c, t)
-    }
+    /* 2026-12-10：原"追加段 A"的 UDM5 写入已移至本函数末尾。
+       原因：原位置在控制器更新 coil_current 之前，导致云图/监视器里的
+       UDM5 比 control_log.csv 记录的电流滞后一步（爬升段尤其明显）。
+       现在 UDM5 在控制器更新之后写入，与日志和求解实际使用的电流一致。 */
 
     /* ================================================================
-       追加段 B：只统计 plasma 区(zone 23)的焦耳热积分与温度/UDS 极值
+       追加段 B：只统计 plasma 区(zone 12)的焦耳热积分与温度/UDS 极值
        注意：C_VOLUME 在 2D 轴对称下已含 2*pi*r，不能再乘
        ================================================================ */
     {
@@ -755,6 +756,24 @@ DEFINE_ADJUST(my_adjust, d)
                 iter_index + iter_offset, ctrl_action, coil_current, plasma_power,
                 100.0 * (TARGET_POWER_W - plasma_power) / TARGET_POWER_W,
                 tmax_global, tmax_plasma, rise, dI, dI_pct, sigma_hot, i_ceiling);
+    }
+
+    /* ================================================================
+       追加段 D（2026-12-10 修复）：把本步控制器最终采用的电流写入 UDM5。
+       必须在追加段 C 更新 coil_current 之后执行，保证：
+         UDM5(云图/监视器) == control_log.csv 的 I_A == 求解实际所用电流
+       ================================================================ */
+    {
+        Thread *tm;
+        cell_t cm;
+        thread_loop_c(tm, d)
+        {
+            begin_c_loop(cm, tm)
+            {
+                C_UDMI(cm, tm, 5) = coil_current;
+            }
+            end_c_loop(cm, tm)
+        }
     }
 #endif
 }
