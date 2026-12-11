@@ -24,6 +24,35 @@ extern real air_electrical_conductivity_0_1atm(real temp);
 #define SIGMA_SWITCH_T      4550.0
 #define SIGMA_LOW_TEMP      1.0
 #define TWO_PI             6.283185307179586  /* 2*pi：轴对称体积换算，勿用局部 PI */
+/* ------------------------------------------------------------
+   UDM 命名表（v1.0 新增）
+   数值与 v0.20 完全一致，只是把裸数字换成具名，防止串号。
+   若与旧算例共用 .dat，编号必须保持不变。
+   ------------------------------------------------------------ */
+enum ICP_UDM
+{
+    ICP_UDM_SIGMA      = 0,   /* sigma_eff 有效电导率 [S/m]          */
+    ICP_UDM_DA_DR      = 1,   /* dA_real/dr                          */
+    ICP_UDM_DA_DZ      = 2,   /* dA_real/dz                          */
+    ICP_UDM_DB_DR      = 3,   /* dA_imag/dr                          */
+    ICP_UDM_DB_DZ      = 4,   /* dA_imag/dz                          */
+    ICP_UDM_I_COIL     = 5,   /* 线圈电流 [A]，供云图/监视器          */
+    ICP_UDM_A2         = 6,   /* |A|^2 = a^2 + b^2                   */
+    ICP_UDM_Q_JOULE    = 7,   /* 精确焦耳热 0.5*w^2*sigma*|A|^2 [W/m3]*/
+    ICP_UDM_FR         = 8,   /* 洛伦兹力 径向分量                    */
+    ICP_UDM_FZ         = 9,   /* 洛伦兹力 轴向分量                    */
+    ICP_UDM_A_OVER_R2  = 10,  /* a / r^2                             */
+    ICP_UDM_B_OVER_R2  = 11,  /* b / r^2                             */
+    ICP_UDM_E_RE       = 12,  /* 电场实部 w*b                         */
+    ICP_UDM_E_IM       = 13,  /* 电场虚部 -w*a                        */
+    ICP_UDM_J_RE       = 14,  /* 电流密度实部 sigma*E_re              */
+    ICP_UDM_J_IM       = 15,  /* 电流密度虚部 sigma*E_im              */
+    ICP_UDM_BZ_RE      = 16,  /* 磁感应强度 z 分量 实部 a/r + da/dz     */
+    ICP_UDM_BZ_IM      = 17,  /* 磁感应强度 z 分量 虚部 b/r + db/dz     */
+    ICP_UDM_BR_RE      = 18,  /* 磁感应强度 r 分量 实部 -da/dr          */
+    ICP_UDM_BR_IM      = 19,  /* 磁感应强度 r 分量 虚部 -db/dr          */
+    ICP_UDM_Q_USE      = 20   /* 限幅后进入能量方程的热源 [W/m3]       */
+};
 
 /* ------------------------------------------------------------
    headless(no_gui_or_graphics) 首迭代 UDS 梯度尚未分配，
@@ -203,6 +232,24 @@ static void load_control_config(void)
 DEFINE_ADJUST(my_adjust, d)
 {
 #if !RP_HOST
+    /* ---------- v1.0 新增 A：启动自检（只做一次） ----------
+       UDS/UDM 数量配错时 Fluent 不报错，只会读到越界或未分配的存储，
+       然后一路算到几千步才"看起来不对"。这里第一次调用就中止。
+       只查一次的理由：n_uds / n_udm 在 case 读入后就固定了，没必要每步查；
+       而且不要把 Data_Valid_P() 之类每步都可能为假的条件放在函数入口做
+       early return——一旦返回就会静默跳过整个功率闭环，极难排查。 */
+    {
+        static int icp_checked = 0;
+        if (!icp_checked)
+        {
+            icp_checked = 1;
+            if (n_uds < 2)
+                Internal_Error("ICP v1.0: UDS count < 2, need A_real(A_theta) and A_imag\n");
+            if (n_udm < 21)
+                Internal_Error("ICP v1.0: UDM count < 21, check case settings\n");
+        }
+    }
+
     real I_field_beg;   /* 本次 ADJUST 开始时场对应的线圈电流 */
     /* 断点续跑：从 control_state.txt 恢复上次控制电流（DLL 静态变量会重置） */
     if (!state_loaded)
@@ -297,11 +344,11 @@ DEFINE_ADJUST(my_adjust, d)
 
             if (temp < SIGMA_SWITCH_T)
             {
-                C_UDMI(c, t, 0) = SIGMA_LOW_TEMP;
+                C_UDMI(c, t, ICP_UDM_SIGMA) = SIGMA_LOW_TEMP;
             }
             else
             {
-                C_UDMI(c, t, 0) =
+                C_UDMI(c, t, ICP_UDM_SIGMA) =
                     air_electrical_conductivity_0_1atm(temp);
             }
 
@@ -310,18 +357,18 @@ DEFINE_ADJUST(my_adjust, d)
                UDS gradients
                ================================================= */
 
-            C_UDMI(c, t, 1) = safe_udsg(c, t, 0, 0); /* ax */
-            C_UDMI(c, t, 2) = safe_udsg(c, t, 0, 1); /* ay */
+            C_UDMI(c, t, ICP_UDM_DA_DR) = safe_udsg(c, t, 0, 0); /* ax */
+            C_UDMI(c, t, ICP_UDM_DA_DZ) = safe_udsg(c, t, 0, 1); /* ay */
 
-            C_UDMI(c, t, 3) = safe_udsg(c, t, 1, 0); /* bx */
-            C_UDMI(c, t, 4) = safe_udsg(c, t, 1, 1); /* by */
+            C_UDMI(c, t, ICP_UDM_DB_DR) = safe_udsg(c, t, 1, 0); /* bx */
+            C_UDMI(c, t, ICP_UDM_DB_DZ) = safe_udsg(c, t, 1, 1); /* by */
 
 
             /* =================================================
                A real/imaginary magnitude
                ================================================= */
 
-            C_UDMI(c, t, 6) =
+            C_UDMI(c, t, ICP_UDM_A2) =
                 C_UDSI(c, t, 0) * C_UDSI(c, t, 0)
                 + C_UDSI(c, t, 1) * C_UDSI(c, t, 1);
 
@@ -337,14 +384,14 @@ DEFINE_ADJUST(my_adjust, d)
                抑制 sigma(T) 正反馈导致的单步温度爆跳。稳态两者相等。 */
             {
                 real q_raw = 0.5 * OMIGA * OMIGA
-                           * C_UDMI(c, t, 0) * C_UDMI(c, t, 6);
-                real q_old = C_UDMI(c, t, 20);
+                           * C_UDMI(c, t, ICP_UDM_SIGMA) * C_UDMI(c, t, ICP_UDM_A2);
+                real q_old = C_UDMI(c, t, ICP_UDM_Q_USE);
                 real q_use = q_raw;
 
-                C_UDMI(c, t, 7) = q_raw;
+                C_UDMI(c, t, ICP_UDM_Q_JOULE) = q_raw;
                 if (q_limit_on && q_old > 0.0 && q_raw > q_old * q_growth)
                     q_use = q_old * q_growth;
-                C_UDMI(c, t, 20) = q_use;
+                C_UDMI(c, t, ICP_UDM_Q_USE) = q_use;
             }
 
 
@@ -352,10 +399,10 @@ DEFINE_ADJUST(my_adjust, d)
                Lorentz force
                ================================================= */
 
-            C_UDMI(c, t, 8) =
+            C_UDMI(c, t, ICP_UDM_FR) =
                 -0.5
                 * OMIGA
-                * C_UDMI(c, t, 0)
+                * C_UDMI(c, t, ICP_UDM_SIGMA)
                 *
                 (
                     C_UDSI(c, t, 0)
@@ -366,10 +413,10 @@ DEFINE_ADJUST(my_adjust, d)
                     );
 
 
-            C_UDMI(c, t, 9) =
+            C_UDMI(c, t, ICP_UDM_FZ) =
                 -0.5
                 * OMIGA
-                * C_UDMI(c, t, 0)
+                * C_UDMI(c, t, ICP_UDM_SIGMA)
                 *
                 (
                     C_UDSI(c, t, 0)
@@ -384,10 +431,10 @@ DEFINE_ADJUST(my_adjust, d)
                a/r^2 and b/r^2
                ================================================= */
 
-            C_UDMI(c, t, 10) =
+            C_UDMI(c, t, ICP_UDM_A_OVER_R2) =
                 C_UDSI(c, t, 0) / (r * r);
 
-            C_UDMI(c, t, 11) =
+            C_UDMI(c, t, ICP_UDM_B_OVER_R2) =
                 C_UDSI(c, t, 1) / (r * r);
 
 
@@ -395,10 +442,10 @@ DEFINE_ADJUST(my_adjust, d)
                Electric field
                ================================================= */
 
-            C_UDMI(c, t, 12) =
+            C_UDMI(c, t, ICP_UDM_E_RE) =
                 OMIGA * C_UDSI(c, t, 1);
 
-            C_UDMI(c, t, 13) =
+            C_UDMI(c, t, ICP_UDM_E_IM) =
                 -OMIGA * C_UDSI(c, t, 0);
 
 
@@ -406,24 +453,24 @@ DEFINE_ADJUST(my_adjust, d)
                Current density
                ================================================= */
 
-            C_UDMI(c, t, 14) =
-                C_UDMI(c, t, 0)
-                * C_UDMI(c, t, 12);
+            C_UDMI(c, t, ICP_UDM_J_RE) =
+                C_UDMI(c, t, ICP_UDM_SIGMA)
+                * C_UDMI(c, t, ICP_UDM_E_RE);
 
-            C_UDMI(c, t, 15) =
-                C_UDMI(c, t, 0)
-                * C_UDMI(c, t, 13);
+            C_UDMI(c, t, ICP_UDM_J_IM) =
+                C_UDMI(c, t, ICP_UDM_SIGMA)
+                * C_UDMI(c, t, ICP_UDM_E_IM);
 
 
             /* =================================================
                Bz
                ================================================= */
 
-            C_UDMI(c, t, 16) =
+            C_UDMI(c, t, ICP_UDM_BZ_RE) =
                 C_UDSI(c, t, 0) / r
                 + safe_udsg(c, t, 0, 1);
 
-            C_UDMI(c, t, 17) =
+            C_UDMI(c, t, ICP_UDM_BZ_IM) =
                 C_UDSI(c, t, 1) / r
                 + safe_udsg(c, t, 1, 1);
 
@@ -432,10 +479,10 @@ DEFINE_ADJUST(my_adjust, d)
                Br
                ================================================= */
 
-            C_UDMI(c, t, 18) =
+            C_UDMI(c, t, ICP_UDM_BR_RE) =
                 -safe_udsg(c, t, 0, 0);
 
-            C_UDMI(c, t, 19) =
+            C_UDMI(c, t, ICP_UDM_BR_IM) =
                 -safe_udsg(c, t, 1, 0);
 
         }
@@ -468,7 +515,10 @@ DEFINE_ADJUST(my_adjust, d)
         {
             real tg = 0.0;
 
-            begin_c_loop(cm, tm)
+            /* v1.0 修正：统计量必须只遍历内部单元。
+               begin_c_loop 在并行下含 ghost 单元，配合 PRF_GRSUM1 会把
+               分区边界重复计入，导致 P_plasma 偏高、控制器误判。 */
+            begin_c_loop_int(cm, tm)
             {
                 if (C_T(cm, tm) > tg)
                     tg = C_T(cm, tm);
@@ -480,7 +530,7 @@ DEFINE_ADJUST(my_adjust, d)
 
             if (THREAD_ID(tm) == PLASMA_ZONE_ID)
             {
-                begin_c_loop(cm, tm)
+                begin_c_loop_int(cm, tm)
                 {
                     real a0 = C_UDSI(cm, tm, 0);
                     real a1 = C_UDSI(cm, tm, 1);
@@ -497,9 +547,9 @@ DEFINE_ADJUST(my_adjust, d)
                     /* UDM7 = q_J = 0.5*sigma*omega^2*|A|^2 [W/m^3] */
                     {
                         real cv = C_VOLUME(cm, tm);
-                        real a2 = C_UDMI(cm, tm, 6);
-                        p_local  += C_UDMI(cm, tm, 7) * cv;
-                        sw_local += C_UDMI(cm, tm, 0) * a2 * cv;
+                        real a2 = C_UDMI(cm, tm, ICP_UDM_A2);
+                        p_local  += C_UDMI(cm, tm, ICP_UDM_Q_JOULE) * cv;
+                        sw_local += C_UDMI(cm, tm, ICP_UDM_SIGMA) * a2 * cv;
                         aw_local += a2 * cv;
                     }
                 }
@@ -770,7 +820,7 @@ DEFINE_ADJUST(my_adjust, d)
         {
             begin_c_loop(cm, tm)
             {
-                C_UDMI(cm, tm, 5) = coil_current;
+                C_UDMI(cm, tm, ICP_UDM_I_COIL) = coil_current;
             }
             end_c_loop(cm, tm)
         }
@@ -809,7 +859,7 @@ DEFINE_SOURCE(source_uds0_coil, c, t, dS, eqn)
 
     source =
         miu * Jc
-        - C_UDMI(c, t, 10);
+        - C_UDMI(c, t, ICP_UDM_A_OVER_R2);
 
     dS[eqn] = 0.0;
 
@@ -824,7 +874,7 @@ DEFINE_SOURCE(source_uds1_coil, c, t, dS, eqn)
     real source;
 
     source =
-        -C_UDMI(c, t, 11);
+        -C_UDMI(c, t, ICP_UDM_B_OVER_R2);
 
     dS[eqn] = 0.0;
 
@@ -861,19 +911,19 @@ DEFINE_SOURCE(source_uds0_plasma, c, t, dS, eqn)
 
     source =
         miu
-        * C_UDMI(c, t, 0)
+        * C_UDMI(c, t, ICP_UDM_SIGMA)
         * OMIGA
         * C_UDSI(c, t, 1)
 
-        - C_UDMI(c, t, 10)
+        - C_UDMI(c, t, ICP_UDM_A_OVER_R2)
 
         - miu
-        * C_UDMI(c, t, 0)
+        * C_UDMI(c, t, ICP_UDM_SIGMA)
         *
         (
-            u * C_UDMI(c, t, 1)
+            u * C_UDMI(c, t, ICP_UDM_DA_DR)
             +
-            v * C_UDMI(c, t, 2)
+            v * C_UDMI(c, t, ICP_UDM_DA_DZ)
             +
             v * C_UDSI(c, t, 0) / r
             );
@@ -911,19 +961,19 @@ DEFINE_SOURCE(source_uds1_plasma, c, t, dS, eqn)
 
     source =
         -miu
-        * C_UDMI(c, t, 0)
+        * C_UDMI(c, t, ICP_UDM_SIGMA)
         * OMIGA
         * C_UDSI(c, t, 0)
 
-        - C_UDMI(c, t, 11)
+        - C_UDMI(c, t, ICP_UDM_B_OVER_R2)
 
         - miu
-        * C_UDMI(c, t, 0)
+        * C_UDMI(c, t, ICP_UDM_SIGMA)
         *
         (
-            u * C_UDMI(c, t, 3)
+            u * C_UDMI(c, t, ICP_UDM_DB_DR)
             +
-            v * C_UDMI(c, t, 4)
+            v * C_UDMI(c, t, ICP_UDM_DB_DZ)
             +
             v * C_UDSI(c, t, 1) / r
             );
@@ -941,7 +991,7 @@ DEFINE_SOURCE(source_uds0_air, c, t, dS, eqn)
     real source;
 
     source =
-        -C_UDMI(c, t, 10);
+        -C_UDMI(c, t, ICP_UDM_A_OVER_R2);
 
     dS[eqn] = 0.0;
 
@@ -956,7 +1006,7 @@ DEFINE_SOURCE(source_uds1_air, c, t, dS, eqn)
     real source;
 
     source =
-        -C_UDMI(c, t, 11);
+        -C_UDMI(c, t, ICP_UDM_B_OVER_R2);
 
     dS[eqn] = 0.0;
 
@@ -971,7 +1021,7 @@ DEFINE_SOURCE(z_potential_Vector, c, t, dS, eqn)
     real source;
 
     source =
-        C_UDMI(c, t, 9);
+        C_UDMI(c, t, ICP_UDM_FZ);
 
     dS[eqn] = 0.0;
 
@@ -986,7 +1036,7 @@ DEFINE_SOURCE(r_potential_Vector, c, t, dS, eqn)
     real source;
 
     source =
-        C_UDMI(c, t, 8);
+        C_UDMI(c, t, ICP_UDM_FR);
 
     dS[eqn] = 0.0;
 
@@ -1004,9 +1054,55 @@ DEFINE_SOURCE(energy_Joule, c, t, dS, eqn)
 
     /* 能量方程取数值松弛源；稳态与 UDM7 精确相等 */
     source =
-        C_UDMI(c, t, 20);
+        C_UDMI(c, t, ICP_UDM_Q_USE);
 
     dS[eqn] = 0.0;
 
     return source;
+}
+
+/* ============================================================
+   v1.0 新增 C：UDS / UDM 命名（P1-3）
+   在 Fluent 里手动 Execute On Demand 一次，控制台和结果云图
+   就会显示可读名字，而不是 uds-0 / udm-5。
+   ============================================================ */
+
+DEFINE_ON_DEMAND(icp_name_fields)
+{
+#if !RP_HOST
+    int i;
+    static const char *udm_names[21] = {
+        "sigma_S_per_m",     /* 0  */
+        "dA_dr",             /* 1  */
+        "dA_dz",             /* 2  */
+        "dB_dr",             /* 3  */
+        "dB_dz",             /* 4  */
+        "I_coil_A",          /* 5  */
+        "A2_abs2",           /* 6  */
+        "q_Joule_W_per_m3",  /* 7  */
+        "F_r_N_per_m3",      /* 8  */
+        "F_z_N_per_m3",      /* 9  */
+        "A_over_r2",         /* 10 */
+        "B_over_r2",         /* 11 */
+        "E_re_V_per_m",      /* 12 */
+        "E_im_V_per_m",      /* 13 */
+        "J_re_A_per_m2",     /* 14 */
+        "J_im_A_per_m2",     /* 15 */
+        "Bz_re_T",           /* 16 */
+        "Bz_im_T",           /* 17 */
+        "Br_re_T",           /* 18 */
+        "Br_im_T",           /* 19 */
+        "q_used_W_per_m3"    /* 20 */
+    };
+
+    if (n_uds >= 2)
+    {
+        Set_User_Scalar_Name(0, "A_theta_re");
+        Set_User_Scalar_Name(1, "A_theta_im");
+    }
+    for (i = 0; i < 21 && i < n_udm; i++)
+        Set_User_Memory_Name(i, (char *)udm_names[i]);
+
+    Message("ICP v1.0: UDS/UDM 名称已设置（uds=%d, udm=%d）\n", n_uds, n_udm);
+#endif
 }
