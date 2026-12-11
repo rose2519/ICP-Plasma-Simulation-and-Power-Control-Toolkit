@@ -4,6 +4,8 @@
 >
 > A Fluent UDF toolkit for 2D axisymmetric ICP torch simulation with closed-loop RF power control.
 
+> **接手这个项目的 Agent / 同事**：先读 [`AGENTS.md`](AGENTS.md)——目录结构、版本查找方式、改动纪律、三个必踩的坑都在那里。
+
 ![status](https://img.shields.io/badge/status-archive%20%2F%20v0.x-blue)
 ![solver](https://img.shields.io/badge/solver-Fluent%202024%20R2%20(2ddp)-orange)
 ![model](https://img.shields.io/badge/model-LTE%20single--temperature-lightgrey)
