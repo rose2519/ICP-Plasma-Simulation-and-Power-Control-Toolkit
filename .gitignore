@@ -66,29 +66,10 @@ desktop.ini
 external/*
 !external/README.md
 
-# ===== 历史现场目录（本地归档，不入库）=====
-/00_Original_Backup/
-/01_Working_Cases70kW_base/
-/02_Working_Cases70kW_base_2019/
-/03_9.8/
-/04_onlyairchange/
-/05_9.10/
-/06_10.1/
-/07_10.13/
-/08_11.5/
-/09_Case_E19_30kW/
-/10_NonLTE_Study/
-/11_LTE_Power_Scaling/
-/12_Case_Yu2019_Align/
-/13_Mesh_Capability_Test/
-/14_LTE_Literature_Validation/
-/15_2T_Autonomous_Development/
-/16_Fluent3Coil_E19Rerun/
-/16_JAXA_110kW_Mesh/
-/17_JAXA_110kW/
-/18_Project_Review_20261205/
-/19_case_back/
-/mcp_deploy/
-/mcp_servers/
-/_github_prep/
-/UDF_Fluent_踩坑笔记_20261111.md
+# ===== 本地归档（只在本机，不入库）=====
+# v0/  历史调试现场（2026-04 ~ 2026-12，21 个编号目录，约 3.7 GB）
+# v1/  v1.x 工作台（外部参考项目、未定稿算例）
+# _misc/ 与版本无关的杂物（旧笔记、上仓准备包、MCP 工具链）
+/v0/
+/v1/
+/_misc/
