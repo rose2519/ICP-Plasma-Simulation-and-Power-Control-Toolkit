@@ -1,0 +1,48 @@
+from pathlib import Path
+import csv, numpy as np
+from fields import plt,header,navy,orange,teal,ink
+def read(p):
+    return np.genfromtxt(Path(__file__).resolve().parent/'evidence'/(p.split('/')[0]+'.csv'),delimiter=',',names=True,encoding='utf8')
+def make():
+    z=read('B01/c90.csv')
+    old=read('A01/icp_R2_1.csv')
+    h=read('Hold01/c90.csv')
+    fig=plt.figure(figsize=(13,9))
+    header(fig,'从热场升流量到 1.8 g/s  |  电流与实际沉积功率','B01   /   逐段修改质量流量，继承上一段的温度与流场。横坐标为迭代步，不能换算成物理时间。')
+    def axes(rect,title):
+        ax=fig.add_axes(rect)
+        ax.set_title(title,loc='left',fontsize=12,pad=12)
+        ax.grid(axis='y',alpha=.22)
+        return ax
+    a=axes([.082,.60,.813,.20],'01    电流随热场调整，末 1,000 步降幅已小于 0.04%')
+    b=a.twinx()
+    for i,(l,r,v) in enumerate(zip([0,1200,1700,2200,2700],[1200,1700,2200,2700,5900],['0.5','0.8','1.2','1.5','1.8 g/s'])):
+        a.axvspan(l,r,color=teal,alpha=.034 if i%2==0 else .11)
+        a.text((l+r)/2,592,v,ha='center',color=ink,fontsize=10)
+    a.plot(z['step'],z['I_A'],color=teal,lw=2.2)
+    b.plot(z['step'],z['Tmax_K'],color=orange,lw=1.65)
+    a.set(xlim=(0,5900),ylim=(290,630),ylabel='线圈峰值电流 / A')
+    a.yaxis.label.set_color(teal)
+    b.set(ylim=(8600,11000),ylabel='最高温度 / K')
+    b.yaxis.label.set_color(orange)
+    a.text(5800,495,'530.85 A',ha='right',color=teal,weight='bold')
+    b.text(5800,10500,'10,364 K',ha='right',color=orange,weight='bold')
+    a=axes([.082,.345,.813,.142],'02    进入能量方程的 P20   ·   过渡中限幅造成短时缺口')
+    a.plot(z['step'],z['P20_W']-30000,color=navy,lw=1.35)
+    a.set(xlim=(0,5900),ylim=(-175,25),xlabel='B01 局部步',ylabel='相对目标差值 / W')
+    a.axvspan(4900,5900,color=teal,alpha=.1)
+    a.text(5400,-130,'验收窗口',ha='center',color=teal)
+    a=axes([.082,.086,.36,.135],'03    同一热场起步  ·  前 300 步')
+    a.plot(old['step'],old['P_dep_W']/1000,color=orange,label='R2.1',lw=2)
+    a.plot(z['step'][:300],z['P20_W'][:300]/1000,color=teal,label='C90',lw=2)
+    a.set(xlim=(0,300),xlabel='0.5 g/s 局部步',ylabel='沉积 / kW')
+    a.legend(frameon=False,ncol=2,fontsize=9,loc='upper left')
+    a=axes([.54,.086,.355,.135],'04    独立续算  ·  冻结电流再恢复控功率')
+    a.plot(h['step'],h['P20_W']-30000,color=teal,lw=1.7)
+    a.axvspan(80,480,color=orange,alpha=.10)
+    a.set(xlim=(0,len(h)),xlabel='Hold01 局部步',ylabel='相对目标差值 / W')
+    a.text(.16,.78,'固定 I',color=orange,transform=a.transAxes,fontsize=10)
+    a.text(.63,.78,'恢复控功率',transform=a.transAxes,fontsize=10)
+    fig.savefig('c90_trace.png')
+    plt.close(fig)
+if __name__=='__main__':make()

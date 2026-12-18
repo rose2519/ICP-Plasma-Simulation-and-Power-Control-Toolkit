@@ -1,0 +1,65 @@
+{
+  "version": "v1.3.0",
+  "release_run": "B01",
+  "release_step": 5900,
+  "fluent_completed_iter": 13283,
+  "model": "2ddp axisymmetric swirl, air LTE, steady, 1 compute process",
+  "pressure_Pa": 10000,
+  "frequency_Hz": 1760000,
+  "peak_phasors": true,
+  "source_W": 30000,
+  "ramp_kg_s_steps": [
+    [
+      0.0005,
+      1200
+    ],
+    [
+      0.0008,
+      500
+    ],
+    [
+      0.0012,
+      500
+    ],
+    [
+      0.0015,
+      500
+    ],
+    [
+      0.0018,
+      3200
+    ]
+  ],
+  "local_sha256": {
+    "v1/mesh/1/128.msh": "2a93babc5f742f9e54c64e3279b7484e573fc4fbdb67be610949bda759d8134b",
+    "v1/v1.1.1/inputs/128_chamber_0.8gs_final.cas.h5": "5ea815303b8b170b30e90535a086584d607712583f3fae25499a17e657b3e257",
+    "v1/v1.1.1/inputs/128_chamber_0.8gs_final.dat.h5": "e2fb5b6a4f8c023ed2927632638b465ece5fbe0346dd778e73c0350469380143",
+    "v1/1.3/C90_18/air_property_0_1atm.c": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828",
+    "v1/1.3/C90_18/main_udf.c": "58f59e76ce068d6e218e77831a3156f7e1c62afe1984886cc4ec80011284e4d4",
+    "v1/1.3/C90_18/C90_18.cas.h5": "f6161268cca1102a9d126f5e592a6d72e73f006734d600c3ddd16cdcd625516d",
+    "v1/1.3/C90_18/C90_18.dat.h5": "093cc572091b2da8c2363eb73060d49bb6a17f4517ebe56032754c494d01aaa1",
+    "v1/experiments/C90/B01/c90.csv": "14ef28949ff199e85946b3dd604e55017d176bb8a058695d21c17d99defb64e1",
+    "v1/experiments/C90/B01/main_udf.c": "58f59e76ce068d6e218e77831a3156f7e1c62afe1984886cc4ec80011284e4d4",
+    "v1/experiments/C90/B01/fluent-20261218-172429-37420.trn": "df467b2e254d519dc12009a3dcca2279dad0e041d4cf47eae33a5c20e49ded75",
+    "v1/experiments/C90/Hold01/c90.csv": "695c90ee2ac242caea96a1f19183c392aa38d6dc5d514b59558b943978c9c34f",
+    "v1/experiments/C90/Hold01/main_udf.c": "58f59e76ce068d6e218e77831a3156f7e1c62afe1984886cc4ec80011284e4d4",
+    "v1/experiments/C90/Hold01/fluent-20261218-174417-48828.trn": "e53c35b672b1c195edbc9d7480bd31cf123bd87595cdf97dddc8e123557d583f",
+    "v1/experiments/C90/Restart01/c90.csv": "6d1b3a12ee62ba05bf6d83ad7e49dfeb772e786231cd91f601448169e8cdd531",
+    "v1/experiments/C90/Restart01/main_udf.c": "58f59e76ce068d6e218e77831a3156f7e1c62afe1984886cc4ec80011284e4d4",
+    "v1/experiments/C90/Restart01/fluent-20261218-174310-32104.trn": "41543531637fe240062b9967dc808fa7dbe2b22811bb6c010b60f8e4fa05ebd5",
+    "v1/experiments/C90/A01/icp_R2_1.csv": "bd17cf30505941c1716974501c5f220df4c30f65ad92b0ce71ac868a7eebfe27",
+    "v1/experiments/C90/A01/main_udf.c": "7cc23dc7fa5a923d0bf4058817400a30c5ca5378806bf97f739d435a60825e31",
+    "v1/experiments/C90/A01/fluent-20261218-171839-41516.trn": "7e012185a0f84d81404ba4b969ef05eedfa1057b8532323974389d49a9c1630c",
+    "v1/experiments/C90/B01/m18_3200.cas.h5": "f6161268cca1102a9d126f5e592a6d72e73f006734d600c3ddd16cdcd625516d",
+    "v1/experiments/C90/B01/m18_3200.dat.h5": "093cc572091b2da8c2363eb73060d49bb6a17f4517ebe56032754c494d01aaa1",
+    "v1/experiments/C90/Restart01/restart.cas.h5": "657f5fdea806b643dfc98895a7c4a2fc6ea7ba9fea81d806d7adde9139c6e52a",
+    "v1/experiments/C90/Restart01/restart.dat.h5": "252e89ca03f1b3ef92d7fd5926d5bbfe80557be5cada05b3aea2a928762bc6c5",
+    "v1/experiments/C90/Hold01/icp_hold_current.cas.h5": "8dac2652da5c9b826467cf58874bca516db28c02c90facd4b86ba0c9663ae146",
+    "v1/experiments/C90/Hold01/icp_hold_current.dat.h5": "85736d3075f3411fc70922d960e264e036ba87010b0ebe7891bd25863677b049",
+    "v1/experiments/C90/Hold01/icp_resume.cas.h5": "bf9cecb1c5b23121a5a9330f367d4acce3d25b66a905baac47eea0178f73f34a",
+    "v1/experiments/C90/Hold01/icp_resume.dat.h5": "fd17a1774f816579cb22002ab77b6d314a93cc741059a607ddc56f0febf760e0",
+    "v1/experiments/C90/A01/reference.cas.h5": "e616a71b81c3f7839cf59b430e484dc50d9336943c448c37245987570ee29bbb",
+    "v1/experiments/C90/A01/reference.dat.h5": "d9f4bffbe7d38f78cc92a3e4193716ddc867e842a10d5ec355f75ed557084a5a"
+  },
+  "evidence_note": "B01 steps 1-300, every fifth thereafter plus selected transitions. A01, Hold01 and Restart01 full rows, selected columns. B01_balance before on-demand failure."
+}

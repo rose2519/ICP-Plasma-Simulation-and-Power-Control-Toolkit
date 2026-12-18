@@ -1,5 +1,3 @@
-# cases/
+# 算例索引
 
-每个子目录是一份**算例配方**：`control_config.txt` + `journal.jou` + 说明（几何、zone/UDM/UDS 编号对照）。
-
-`*.cas.h5 / *.dat.h5 / *.msh` 不入库（见根目录 `.gitignore`），需要时从 Releases 下载或自行生成。
+[C90 后腔体单温空气](C90/README.md)是当前运行入口。二进制文件只存本地，输入和交付指纹见 [C90 清单](C90/manifest.json)。旧 E19 配方与本版 UDF 不混用。

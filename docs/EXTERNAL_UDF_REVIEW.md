@@ -1,5 +1,7 @@
 # 外部 UDF 对照评审（2026-12-11）
 
+> 历史版本记录。仅适用于文中对应的试验。当前配置与续算入口见[项目状态](CURRENT_STATUS.md)。
+
 对照对象：`D:\Research\plasma_github` 下三个开源项目
 对照基准：本项目 `src/udf/main_udf.c`（v0.20，1012 行，2D 轴对称 LTE ICP）
 
