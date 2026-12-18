@@ -1,5 +1,7 @@
 # ICP 交接状态 · 2026-12-18
 
+后续单温试验、文献测点和 110 kW 分支见[单温空气研究记录](SINGLE_TEMPERATURE_STUDY.md)。本机图文入口为 `v1/RESULTS/INDEX.html`。
+
 **当前基线为 v1.3.0，试验 C90 / B01，使用带后腔体的 128 网格。** 已用 Fluent 2024 R2 单计算进程跑通稳态热启动。先读[实测报告](C90_REPORT.md)和[续算说明](../cases/C90/README.md)。
 
 | 去哪里 | 要取什么 |
