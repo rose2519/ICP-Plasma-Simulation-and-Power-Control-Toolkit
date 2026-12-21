@@ -1,0 +1,38 @@
+[
+  {
+    "case": "R1FrozenHeat",
+    "I_span_pct": 0.0,
+    "Tmax_span_pct": 8.6408430911093e-09,
+    "Umax_span_pct": 0.0,
+    "Hout_span_pct": 3.3375960335077734e-05,
+    "native_heat_gap_W": 1.8116181e-05,
+    "native_mass_gap_kg_s": 1.8026206e-13
+  },
+  {
+    "case": "R2Stabilized5000",
+    "I_span_pct": 0.0,
+    "Tmax_span_pct": 7.935018566110909e-09,
+    "Umax_span_pct": 3.1881392108497044e-08,
+    "Hout_span_pct": 0.0,
+    "native_heat_gap_W": 2.2782915e-06,
+    "native_mass_gap_kg_s": 6.1678787e-13
+  },
+  {
+    "case": "R3LiveCoupled",
+    "I_span_pct": 4.25154845783472,
+    "Tmax_span_pct": 0.28846661728009754,
+    "Umax_span_pct": 13.42112550669613,
+    "Hout_span_pct": 9.70824666378226,
+    "native_heat_gap_W": 248.44584,
+    "native_mass_gap_kg_s": 3.3964958e-06
+  },
+  {
+    "case": "R3RF1",
+    "I_span_pct": 4.640695052179476,
+    "Tmax_span_pct": 0.43122572022492595,
+    "Umax_span_pct": 13.973181254759,
+    "Hout_span_pct": 10.184776005082911,
+    "native_heat_gap_W": 384.66278,
+    "native_mass_gap_kg_s": 5.7339565e-06
+  }
+]
