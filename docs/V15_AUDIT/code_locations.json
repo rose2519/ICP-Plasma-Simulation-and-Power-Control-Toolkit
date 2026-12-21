@@ -1,0 +1,52 @@
+[
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 177,
+    "code": "if(peak<4550.||peak>16000.){fail90(\"hot start required or overtemperature\");return 0;}"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 178,
+    "code": "for(id=0;id<n;id++)drive[id]*=3./vol;"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 186,
+    "code": "unit90+=PI90*OM90*OM90*(a*a+b*b)*C_UDMI(c,t,SIG)*C_VOLUME(c,t);"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 190,
+    "code": "if(!(unit90>P90/(2000.*2000.) && unit90<1e5)){fail90(\"load outside supported range\");return 0;}"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 210,
+    "code": "C_UDMI(c,t,FRAD)=g*(b*ar-a*br);"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 211,
+    "code": "C_UDMI(c,t,FAX)=g*(b*ax-a*bx);"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 226,
+    "code": "qu=prev+EM_RELAX*(q-prev);cap=Q_GROWTH*prev+2.e5;"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/main_udf.c",
+    "line": 237,
+    "code": "if(peak<4550.||peak>16000.){fail90(\"controlled thermal range\");return;}"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/air_property_0_1atm.c",
+    "line": 643,
+    "code": "cp_value = air_interp(T, air_cp);"
+  },
+  {
+    "file": "src/udf/c90_full_inlet/air_property_0_1atm.c",
+    "line": 653,
+    "code": "*h = h_value - h_ref;"
+  }
+]

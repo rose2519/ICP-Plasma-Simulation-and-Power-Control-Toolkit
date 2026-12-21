@@ -1,0 +1,37 @@
+{
+  "states": [
+    {
+      "case": "C90FullR",
+      "stem": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90FullR\\resumed400",
+      "files": {
+        ".cas.h5": "40229ff23753a1eb6adf6d4d17f9a32c4a1747c5ce3a85e869b0fad80961fc0a",
+        ".dat.h5": "6d4bc3c31c30a86d5a0d2766469844b5711730ba06597f5f0185283e8e3a8d9f"
+      }
+    },
+    {
+      "case": "G0AR",
+      "stem": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0AR\\step5000",
+      "files": {
+        ".cas.h5": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+        ".dat.h5": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80"
+      }
+    },
+    {
+      "case": "EM01_saved3000",
+      "stem": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM01\\step3000",
+      "files": {
+        ".cas.h5": "600ac756827caa7ea66639e3396efb51f7b7eb5739ba7d73c1382cb5a67e90e7",
+        ".dat.h5": "7e24f44f523cc41b0b857037af5491b6ac0929b1ad6a6f31ef72794f2ab4ea27"
+      }
+    },
+    {
+      "case": "EM02_saved5000",
+      "stem": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM02\\step5000",
+      "files": {
+        ".cas.h5": "c9ad8a018768a66c98e404be0f1d2baa305c514af000a49b6c12b856f284cc80",
+        ".dat.h5": "062defc27c3ad1b49180326804ed9edbe1543e592af632e99aef260501635856"
+      }
+    }
+  ],
+  "scope": "Frozen temperature, same RF geometry/coil/formula; conductivity table crossover only, not coupled CFD and not ignition"
+}
