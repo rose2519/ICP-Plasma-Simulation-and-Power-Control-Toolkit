@@ -1,0 +1,12 @@
+{
+  "parent": "v1.3.0/C90_18",
+  "child": "C90FullR",
+  "differences": {
+    "Tmax_K": 45.01170261537118,
+    "Tnear_x662_K": 16.208085867247064,
+    "current_peak_A": -27.521105429238787,
+    "wall_loss_W": 296.8113514398283,
+    "backflow_kg_s": 7.888113289989535e-06
+  },
+  "scope": "Original C90 single intervention; cannot transfer this causal attribution to Q01 with different source/properties/closure"
+}

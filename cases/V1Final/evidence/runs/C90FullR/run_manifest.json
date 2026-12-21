@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "label": "C90FullR",
+    "source": "em",
+    "viscous": "original",
+    "thermo": "original",
+    "power": 30000,
+    "mass": 0.0018,
+    "cfl": 200.0,
+    "temperature_relaxation": 0.5,
+    "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90Full\\resumed400",
+    "steps": 5000,
+    "seed": false,
+    "wall": "original",
+    "damped": false,
+    "reuse_source": true,
+    "inlet": "full"
+  },
+  "parent_hashes": {
+    ".cas.h5": "bb593f611a49553a88ca6c703b14f13f03e45346ffce57e343b86cf34df143f0",
+    ".dat.h5": "c485451913f354d28660307b0100cbff6420cc921301f99df6709517254a155e"
+  },
+  "sources": {
+    "main_udf.c": "715596806c19114ce6cabf98388889ef2042b92ff838d5c70c9eabb9ab736be6",
+    "air_property_0_1atm.c": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828"
+  }
+}

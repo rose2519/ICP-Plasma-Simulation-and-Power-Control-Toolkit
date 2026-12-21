@@ -1,0 +1,32 @@
+{
+  "model": "em",
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90FullR\\resumed400",
+  "recipe": {
+    "source_directory": "src/udf/c90_full_inlet",
+    "source_hashes": {
+      "main_udf.c": "715596806c19114ce6cabf98388889ef2042b92ff838d5c70c9eabb9ab736be6",
+      "air_property_0_1atm.c": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828"
+    },
+    "input_hashes": {
+      ".cas.h5": "40229ff23753a1eb6adf6d4d17f9a32c4a1747c5ce3a85e869b0fad80961fc0a",
+      ".dat.h5": "6d4bc3c31c30a86d5a0d2766469844b5711730ba06597f5f0185283e8e3a8d9f"
+    },
+    "input_origin": "v1/experiments/Chamber15/C90FullR/resumed400",
+    "notes": "Original material table, 30 kW, full mean inlet; numerical baseline, not LTE transport validation"
+  },
+  "steps": 5000,
+  "runner_sha256": "1ad20572ab0ae47518e5c9b8dac0daf12a17c7510dabed2b34fa696b5b439e03",
+  "completed_steps": 5000,
+  "output_hashes": {
+    "step1000.cas.h5": "685c1305923ed8357fc1c7e27db0deb272efeff1e334335bc95492456b3b20fe",
+    "step1000.dat.h5": "2ad3822d0793079ac491eaaa639ed5fe24af6680c793b49f309fa49455ebd0cc",
+    "step2000.cas.h5": "7a0398642fa0e2b377a7e902aa8d65df810a9ddc2dc4d1f9241d52d5de789fb2",
+    "step2000.dat.h5": "5f535e47e906d946dbcbcc93bcb181ecbd00e5fa789db1ef61d46635e2b3a521",
+    "step3000.cas.h5": "e05afd064bb6b34fd2c0e650207e2685342122a1c584045671d067f908ea38de",
+    "step3000.dat.h5": "b4d19a5cef386c46d54aefcd40d0682ab8f51e74241f364e996b977c943f89ae",
+    "step4000.cas.h5": "41dcec45af7a74e09c9dbaafaa577d11ac2c3c8250d33a13adb68a5dae9a382b",
+    "step4000.dat.h5": "a3252576f1d1d400b631ce8c2143c97308def2f009058a72e48321f3cbd16bed",
+    "step5000.cas.h5": "7c392603fb1bb52cd7142252efe0b9e1d2e6eb38ff5dbc78bc4b5bf340359e42",
+    "step5000.dat.h5": "b607c738e6bc557d88f92952bc38f68a7e08b2b9535a1cd13db0180511c66713"
+  }
+}

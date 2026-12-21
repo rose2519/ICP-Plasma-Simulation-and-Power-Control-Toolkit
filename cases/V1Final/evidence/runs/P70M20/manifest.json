@@ -1,0 +1,25 @@
+{
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\P90M20\\step5000",
+  "parent_hash": {
+    "step5000.cas.h5": "ef3e9d3a7ba879979087fda9481dafb869cd225f0dc184b95f8cb5e88e8c880c",
+    "step5000.dat.h5": "039a98dff19940537e2cf25771f27dffb8cd6bd6c02f78f973628cc58b7c1b5b"
+  },
+  "sources": {
+    "main_udf.c": "042f65c8da6b4ae628afa09f2457cbe90f8449b07d7dba3fd35e6af893671b0e",
+    "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+  },
+  "runner_sha256": "60561d84788216419804b7b3bb81d61476b09eea8947b2058e1a9506678c745d",
+  "vars": {
+    "label": "P70M20",
+    "inlet": "full",
+    "flow": 0.002,
+    "power": 70.0,
+    "wall": "radiation",
+    "steps": 5000,
+    "refine": false,
+    "model": "prescribed",
+    "viscous": "laminar",
+    "damped": false
+  },
+  "interpretation": "Teacher accepted full-left-section mean inlet on 2026-12-21; prescribed heating, no RF feedback"
+}

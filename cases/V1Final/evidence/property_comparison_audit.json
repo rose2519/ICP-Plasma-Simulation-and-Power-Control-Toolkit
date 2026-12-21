@@ -1,0 +1,6 @@
+{
+  "historical_max_abs_dH_over_cp_error_pct": 14.286715216736635,
+  "method": "Analytic slope of each piecewise-linear H interval, sampled at 11 interior points; no gas identity inferred",
+  "historical_source_sha256": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828",
+  "LTE_source_sha256": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+}

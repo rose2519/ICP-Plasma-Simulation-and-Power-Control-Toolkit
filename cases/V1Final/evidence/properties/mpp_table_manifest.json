@@ -1,0 +1,42 @@
+{
+  "command": [
+    "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\transportdeps\\mpp-build\\src\\apps\\Release\\mppequil.exe",
+    "--no-header",
+    "--scientific",
+    "15",
+    "--thermo-db",
+    "NASA-9",
+    "-T",
+    "300:50:16000",
+    "-P",
+    "10000",
+    "-m",
+    "0,3,9,10,32,33,34,40",
+    "air_11"
+  ],
+  "mutation_commit": "40267651f7057609f8b1e9fb9de9b0764befc9a1",
+  "local_portability_patch": "Four VLA files use scoped heap arrays; one missing standard iterator header added; numerical formulas unchanged",
+  "pressure_Pa": 10000,
+  "composition": "N2:0.79,O2:0.21 mole",
+  "species": [
+    "e-",
+    "N+",
+    "O+",
+    "NO+",
+    "N2+",
+    "O2+",
+    "N",
+    "O",
+    "NO",
+    "N2",
+    "O2"
+  ],
+  "thermo": "NASA-9",
+  "transport": "Chapmann-Enskog_LDLT; equilibrium total conductivity includes reactive term",
+  "cantera_version": "3.2.0",
+  "max_rho_relative_difference": 1.1670804688224123e-05,
+  "max_H_relative_difference": 1.1671424224089982e-05,
+  "minimum_interpolated_cp_JkgK": 1011.431646929606,
+  "sha256": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+  "thermo_and_transport_limit": "LTE at fixed 10 kPa; no finite-rate kinetics, non-LTE, radiation or pressure-dependent composition in the UDF"
+}

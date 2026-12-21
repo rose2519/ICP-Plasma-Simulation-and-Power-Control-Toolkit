@@ -1,0 +1,7 @@
+/mesh/quality
+Mesh Quality:
+
+Minimum Orthogonal Quality =  4.39418e-01 cell 992 on zone 11 (ID: 1090 on partition: 0) at location ( 1.23658e-01,  4.42800e-02)
+
+
+Maximum Aspect Ratio =  4.78107e+00 cell 11290 on zone 11 (ID: 11388 on partition: 0) at location ( 1.90854e-04,  4.17592e-02)

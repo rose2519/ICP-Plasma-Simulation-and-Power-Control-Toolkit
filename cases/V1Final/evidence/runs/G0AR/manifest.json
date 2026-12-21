@@ -1,0 +1,39 @@
+{
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0A\\step5000",
+  "parent_hash": {
+    "step5000.cas.h5": "515195ce851f5fcbc83b9b9f0d883ae1d22f383d38f9e70ae1f7a449cbb14144",
+    "step5000.dat.h5": "17b66cb6ca1d5a0b1825fa64f1ce3ff78465b559e2d32fe80275de7febad6e6e"
+  },
+  "sources": {
+    "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+    "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+  },
+  "runner_sha256": "dd22af25ca4d0054ed71776a89bbd9c1d473a38d0700c8440b771be9f7d1c0f3",
+  "vars": {
+    "label": "G0AR",
+    "inlet": "full",
+    "flow": 0.0018,
+    "power": 90.0,
+    "wall": "radiation",
+    "steps": 5000,
+    "refine": false,
+    "model": "prescribed",
+    "viscous": "laminar",
+    "damped": false
+  },
+  "interpretation": "Teacher accepted full-left-section mean inlet on 2026-12-21; prescribed heating, no RF feedback",
+  "completed_steps": 5000,
+  "elapsed_s": 640.7970000000023,
+  "output_hashes": {
+    "step1000.cas.h5": "bf98aa308589165162b1d0e547cff9a553d3cdac70befe363eb78b90ab7ca877",
+    "step1000.dat.h5": "8d4afbaa193fc8e1bd6bbfcba593bb261ee69d1b605f44042decea1cd3fd080d",
+    "step2000.cas.h5": "45769aa486b481c5d1bdce3059017360b5c4e70983aaf143b83771e664794559",
+    "step2000.dat.h5": "84b2ae23157d414df69b0287c640f03aab81c4904ee987a3d9f8372d443ce10e",
+    "step3000.cas.h5": "d571985f909473ea501050de5889eccbee2b8884a1f5854ff1d0142d4b75490f",
+    "step3000.dat.h5": "e2dba16a0334a0057464a780a7b208ca3243330d75aa702022f18923ad04aad6",
+    "step4000.cas.h5": "ec94874df58e469cd74de848bc423d57d81fb463de47588b208265acde5e1512",
+    "step4000.dat.h5": "fe05fd1872aa26395f5f52e4afe00c19094a9c8a83b40d89395056f5cac04e58",
+    "step5000.cas.h5": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+    "step5000.dat.h5": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80"
+  }
+}

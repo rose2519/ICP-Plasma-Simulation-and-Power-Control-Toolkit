@@ -1,0 +1,242 @@
+[
+  {
+    "case": "G0A",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.3504617466735755e-10,
+    "energy_relative_gap": 1.453844123278503e-13,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 4.433094551575543e-08
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "G0AR",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.6195800005897664e-10,
+    "energy_relative_gap": 8.987155053074713e-14,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 4.433094551948938e-08
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "G1",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.0816424761070365e-05,
+    "energy_relative_gap": 0.002746017619008112,
+    "last1000_span_pct": {
+      "Tmax_K": 0.00028425627619442013,
+      "Umax_ms": 0.0003554011961574741,
+      "P20_W": 0.0,
+      "back_kg_s": 0.09856041479969115
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "G1R",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 5.710502479833797e-09,
+    "energy_relative_gap": 9.77503076919001e-07,
+    "last1000_span_pct": {
+      "Tmax_K": 8.90470872107342e-09,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 0.0001272614907215144
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "G2",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": false,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.7646188021605246e-06,
+    "energy_relative_gap": 0.0010654013614917791,
+    "last1000_span_pct": {
+      "Tmax_K": 0.1110896710439982,
+      "Umax_ms": 0.10271918944735844,
+      "P20_W": 0.0,
+      "back_kg_s": 0.021799121678244143
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "G2R",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.0261576359086062e-07,
+    "energy_relative_gap": 0.0022752028625304607,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0022884167698606155,
+      "Umax_ms": 0.0009569734783932448,
+      "P20_W": 0.0,
+      "back_kg_s": 0.003349319813475482
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "EM01",
+    "checkpoint": "step3000",
+    "passed_numeric_screen": false,
+    "failed_or_interrupted": true,
+    "mass_relative_gap": 0.000591749435334145,
+    "energy_relative_gap": 0.3409382828452761,
+    "last1000_span_pct": {
+      "Tmax_K": 7.5702032614040045,
+      "Umax_ms": 51.29129418109068,
+      "P20_W": 3.513372447759581,
+      "back_kg_s": 808.6021626787834
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "EM02",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": false,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 0.0003911528012777078,
+    "energy_relative_gap": 0.7672616371809312,
+    "last1000_span_pct": {
+      "Tmax_K": 17.829312321134566,
+      "Umax_ms": 69.22355355070005,
+      "P20_W": 0.6808572930435457,
+      "back_kg_s": 31.174645642887405
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "EM03",
+    "checkpoint": "step1000",
+    "passed_numeric_screen": false,
+    "failed_or_interrupted": true,
+    "mass_relative_gap": 0.0007324261027419066,
+    "energy_relative_gap": 0.14019109608322158,
+    "last1000_span_pct": {
+      "Tmax_K": 23.705547079908087,
+      "Umax_ms": 27.07240691088582,
+      "P20_W": 31.629321554808108,
+      "back_kg_s": 103.29058547900813
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "C90Full",
+    "checkpoint": "resumed400",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 3.633041013090872e-11,
+    "energy_relative_gap": 8.799965144135058e-10,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 1.0000003385136891e-08,
+      "back_kg_s": 4.088938977115837e-06
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "C90FullR",
+    "checkpoint": "resumed400",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 6.135488047404665e-11,
+    "energy_relative_gap": 5.848657262201111e-13,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 0.0
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "EFullLTE",
+    "checkpoint": "checkpoint1000",
+    "passed_numeric_screen": false,
+    "failed_or_interrupted": true,
+    "mass_relative_gap": 0.0005869568917380098,
+    "energy_relative_gap": 0.06814027049391819,
+    "last1000_span_pct": {
+      "Tmax_K": 11.551461583696298,
+      "Umax_ms": 25.82985961956963,
+      "P20_W": 0.27128858882776613,
+      "back_kg_s": 47.08702361689722
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "P90M20",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.2455422977730729e-10,
+    "energy_relative_gap": 3.229245151117168e-10,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 1.6590952586607563e-06
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "P70M20A",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 5.336443092973655e-13,
+    "energy_relative_gap": 1.4480056485072488e-10,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 4.66479931537517e-07
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "EMRepro",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 3.002770196843437e-11,
+    "energy_relative_gap": 4.91976000679036e-13,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 0.0
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  },
+  {
+    "case": "PRepro",
+    "checkpoint": "step5000",
+    "passed_numeric_screen": true,
+    "failed_or_interrupted": false,
+    "mass_relative_gap": 1.2781707598194836e-10,
+    "energy_relative_gap": 1.452496723720321e-13,
+    "last1000_span_pct": {
+      "Tmax_K": 0.0,
+      "Umax_ms": 0.0,
+      "P20_W": 0.0,
+      "back_kg_s": 4.433094551954833e-08
+    },
+    "criterion_origin": "Agent numerical screening: >=5000 steps, <0.1% spans/mass gap, <0.5% energy gap; not physical validation or user-prescribed acceptance limits"
+  }
+]

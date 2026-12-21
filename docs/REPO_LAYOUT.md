@@ -18,3 +18,7 @@
 | v1/reference、_misc | 本地隔离材料 | 前者含三套第三方工程。后者为 old_notes、github_prep、mcp_tools |
 
 v0、v1、_misc 均未入库。代码仓库不能代替数据备份。桌面来源与历史现场不改名，避免破坏引用链。每个新试验应放入独立目录，另行备份配对场文件、日志和输入指纹。
+
+## v1.4.0最终入口
+
+`v1/START_HERE.html`与`v1/README.md`是本机导航；`v1/FINAL`按01–06编号区分正式指定源、电磁对照、中/细网格和2.0 g/s两工况。`src/udf/README.md`区分三套源码（含原v1.3.0顶层）。`cases/V1Final`包含指纹、复算、证据与分析恢复映射；Git不含大场。完整报告为`docs/V1_FINAL_REPORT.html/pdf`，源图在`docs/assets/v1final`。原目录和引用链保留，不按历史同名文件猜版本。

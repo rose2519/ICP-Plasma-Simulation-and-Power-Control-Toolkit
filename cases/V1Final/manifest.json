@@ -1,0 +1,155 @@
+{
+  "status": "final v1.4.0 numerical baseline delivery",
+  "accepted_models": {
+    "em": {
+      "source_directory": "src/udf/c90_full_inlet",
+      "source_hashes": {
+        "main_udf.c": "715596806c19114ce6cabf98388889ef2042b92ff838d5c70c9eabb9ab736be6",
+        "air_property_0_1atm.c": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828"
+      },
+      "input_hashes": {
+        ".cas.h5": "40229ff23753a1eb6adf6d4d17f9a32c4a1747c5ce3a85e869b0fad80961fc0a",
+        ".dat.h5": "6d4bc3c31c30a86d5a0d2766469844b5711730ba06597f5f0185283e8e3a8d9f"
+      },
+      "input_origin": "v1/experiments/Chamber15/C90FullR/resumed400",
+      "notes": "Original material table, 30 kW, full mean inlet; numerical baseline, not LTE transport validation",
+      "deposited_power_W": 30000.0
+    },
+    "prescribed": {
+      "source_directory": "src/udf/q01_prescribed",
+      "source_hashes": {
+        "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+        "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+      },
+      "input_hashes": {
+        ".cas.h5": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+        ".dat.h5": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80"
+      },
+      "input_origin": "v1/experiments/V1Final/G0AR/step5000",
+      "deposited_power_W": 27000.0,
+      "notes": "Q01 prescribed heating, full mean inlet, 10 kPa LTE properties, laminar; RF and Lorentz forces not solved"
+    }
+  },
+  "report": {
+    "pdf_pages": 134,
+    "independent_figures": 131,
+    "saved_cases": 16,
+    "effective_records": 72456
+  },
+  "local_packages": [
+    {
+      "package": "01_Q01_Prescribed_Stable",
+      "case": "G0AR",
+      "checkpoint": "step5000",
+      "numeric_screen_passed": true,
+      "model": "prescribed",
+      "deposited_power_W": 27000.0,
+      "inlet_kg_s": 0.0017999999999999995,
+      "origin": "v1/experiments/V1Final/G0AR/step5000",
+      "files": {
+        "Q01_Prescribed_Coarse.cas.h5": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+        "Q01_Prescribed_Coarse.dat.h5": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80",
+        "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+        "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+        "native_balance.txt": "f99a6dcd083d1c3127ec9ccabf0c7e4de36597b731c9ffaf6f9790ac326a13b7",
+        "origin_manifest.json": "4a93291aad7f81c3f26f6804cc007ba7383dc43341a2ce7ce5f8b6bab35cc1c2",
+        "iteration_history.csv": "323dfad9912ac4f235bb64dcf714d42de26faa2b97af0dd4b2da4544b85aee01"
+      }
+    },
+    {
+      "package": "02_C90_FullInlet_EM_Stable",
+      "case": "C90FullR",
+      "checkpoint": "resumed400",
+      "numeric_screen_passed": true,
+      "model": "em",
+      "deposited_power_W": 30000.0,
+      "inlet_kg_s": 0.0017999999999999997,
+      "origin": "v1/experiments/Chamber15/C90FullR/resumed400",
+      "files": {
+        "C90_FullInlet_EM.cas.h5": "40229ff23753a1eb6adf6d4d17f9a32c4a1747c5ce3a85e869b0fad80961fc0a",
+        "C90_FullInlet_EM.dat.h5": "6d4bc3c31c30a86d5a0d2766469844b5711730ba06597f5f0185283e8e3a8d9f",
+        "main_udf.c": "715596806c19114ce6cabf98388889ef2042b92ff838d5c70c9eabb9ab736be6",
+        "air_property_0_1atm.c": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828",
+        "native_balance.txt": "6c88c959929b21dac9d28363c4e35a55d478377e38e8641ccc8a4b462fe6f228",
+        "origin_manifest.json": "6c27d93060d0c3a0cec108b18a3f62f29203709f7b667fbe133bf270f908d295",
+        "iteration_history.csv": "eee2595f4d038a9912a648982b7542b34fd950f108f8e560a794a167bf2b3830"
+      }
+    },
+    {
+      "package": "03_Q01_Medium_Grid",
+      "case": "G1R",
+      "checkpoint": "step5000",
+      "numeric_screen_passed": true,
+      "model": "prescribed",
+      "deposited_power_W": 27000.0,
+      "inlet_kg_s": 0.0018,
+      "origin": "v1/experiments/V1Final/G1R/step5000",
+      "files": {
+        "Q01_Prescribed_Medium.cas.h5": "399c8ac63d2da2d759de73c60332c602377551fc90d7552c571f8efe72feef44",
+        "Q01_Prescribed_Medium.dat.h5": "b8aa46c0969462237943fd94ec6cf6d6bfa3139b7f7688e25fbab8459a1f4190",
+        "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+        "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+        "native_balance.txt": "50971c106937fcc14c686087b65f4ed221a408671a8481d591cfd3562e5b3450",
+        "origin_manifest.json": "73ae58695602ea42597100dd5b786a850b403e379702ef9ad5623567f88359fb",
+        "iteration_history.csv": "6574a7ddd036efe2af8f443ecd08f5697e9cf16809420719e8da1b49ef4533c6"
+      }
+    },
+    {
+      "package": "04_Q01_Fine_Grid",
+      "case": "G2R",
+      "checkpoint": "step5000",
+      "numeric_screen_passed": true,
+      "model": "prescribed",
+      "deposited_power_W": 27000.0,
+      "inlet_kg_s": 0.0018000000000000004,
+      "origin": "v1/experiments/V1Final/G2R/step5000",
+      "files": {
+        "Q01_Prescribed_Fine.cas.h5": "8ae071b68b018cfc73fd249fb06d9cd5cba0c17eca94245a16a3f2fdde14be4c",
+        "Q01_Prescribed_Fine.dat.h5": "d932cb71e7c525798492ce17f28c782e5a5781378c1008f6130140ea5f10bdd1",
+        "main_udf.c": "0bcf357130d1c0f3e12163dcbe202631c0853bdad099df9ff8e1aebd94486139",
+        "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+        "native_balance.txt": "e7f9be497c84e98277efabb8488bf783f86db5de5ef9bb79e1e56ff2f75814c3",
+        "origin_manifest.json": "b66fa48090a26958c1a98426c44902399441d86b259b85113a67ff6316e78198",
+        "iteration_history.csv": "90b3e4e33f035279d1991f28c6489329a0f259cadb8da385283eae6599437176"
+      }
+    },
+    {
+      "package": "05_Paper_90kW_2gs",
+      "case": "P90M20",
+      "checkpoint": "step5000",
+      "numeric_screen_passed": true,
+      "model": "prescribed",
+      "deposited_power_W": 27000.0,
+      "inlet_kg_s": 0.001999999999999999,
+      "origin": "v1/experiments/V1Final/P90M20/step5000",
+      "files": {
+        "Paper90_2gs.cas.h5": "ef3e9d3a7ba879979087fda9481dafb869cd225f0dc184b95f8cb5e88e8c880c",
+        "Paper90_2gs.dat.h5": "039a98dff19940537e2cf25771f27dffb8cd6bd6c02f78f973628cc58b7c1b5b",
+        "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+        "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+        "native_balance.txt": "eb4af1d06bf02bec0a7086ce609c626099d3edd1e6ecb7ad8f9d597ad3d5f364",
+        "origin_manifest.json": "a637be26f677c8a1123b9414a179ae350944ddc7a2a07f93c85f9a425e51284d",
+        "iteration_history.csv": "1df4a52d8a41fe02e74c9c3a414474007dfd99019a1ac3ccc72582365a589bf8"
+      }
+    },
+    {
+      "package": "06_Paper_70kW_2gs",
+      "case": "P70M20A",
+      "checkpoint": "step5000",
+      "numeric_screen_passed": true,
+      "model": "prescribed",
+      "deposited_power_W": 21000.0,
+      "inlet_kg_s": 0.001999999999999999,
+      "origin": "v1/experiments/V1Final/P70M20A/step5000",
+      "files": {
+        "Paper70_2gs.cas.h5": "f32a734b9f82045d02ad8a9b3eea2a420c2bce6e1541a18c44851fa972f8d1a7",
+        "Paper70_2gs.dat.h5": "84fe9d2848a057022c33b74ea7c32577882c6b391b654093d7acff5ce11957f0",
+        "main_udf.c": "2f76542c690556b27fc28cae33724b57ccac8aef8e19b5357cc0214d21977442",
+        "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+        "native_balance.txt": "39b772ecf087f9d6c878649197ae6987b6841700b31c8203479a5a7c2148d423",
+        "origin_manifest.json": "1630811cc5909c2892643ca27b4042a21d483c93e5a2ae9369b61b8952d0eb8e",
+        "iteration_history.csv": "209ce006c61a7dc4e2ee9846b89b92c842a47baf5933d055c736b9dffe83573c"
+      }
+    }
+  ]
+}

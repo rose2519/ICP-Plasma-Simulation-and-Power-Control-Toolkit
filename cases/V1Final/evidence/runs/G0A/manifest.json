@@ -1,0 +1,36 @@
+{
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Yu14Match\\QWallR\\step5000",
+  "parent_hash": {
+    "step5000.cas.h5": "ee06e61fda7781e90cda0bfc9be605da0417a5e08d05bd5a54279085ed62b1d2",
+    "step5000.dat.h5": "0c8561911ece267a373e475e5c62e9cf469041ed5491211d262c6a7a9f7c9fd3"
+  },
+  "sources": {
+    "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+    "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+  },
+  "vars": {
+    "label": "G0A",
+    "inlet": "full",
+    "flow": 0.0018,
+    "power": 90,
+    "wall": "radiation",
+    "steps": 5000,
+    "refine": false,
+    "model": "prescribed"
+  },
+  "interpretation": "Teacher accepted full-left-section mean inlet on 2026-12-21; prescribed 27 kW, no RF feedback",
+  "completed_steps": 5000,
+  "elapsed_s": 605.9529999999977,
+  "output_hashes": {
+    "step1000.cas.h5": "bbdf3a3c6008a851c67662f778976dee93b4b6a9b11c6c0d7536f058eb74a007",
+    "step1000.dat.h5": "7f5056cf809d79d457b2271263983cb8f3d9b9dd89068cdad1e7eb0c7e0bd846",
+    "step2000.cas.h5": "ec5190c835624777af0d80e64624237cf5fc700b9848dfe13f70a2cede869d2f",
+    "step2000.dat.h5": "5c254d144cba3b035fbcdc401d7b6db78285fa6fd195eb7e78e30fbfbf8848c7",
+    "step3000.cas.h5": "b61c6d0f5fea8b0625c0d9d7d083b86cdaecffde0a8291e065c49d6b9b1bcb3a",
+    "step3000.dat.h5": "b1d3b8cf3a1bfdd41bd8192ddfd6c0d8ba8a6d714c8ff53294f1f85980fcbe2a",
+    "step4000.cas.h5": "2418fc288b574c520bdfc3b7e7f1db4f651e4b714def1474564de53b91801b05",
+    "step4000.dat.h5": "7ae34c9cf63e9ed9290ab122a2ac837fd39bcd99b5552766ef48c41309a4b961",
+    "step5000.cas.h5": "515195ce851f5fcbc83b9b9f0d883ae1d22f383d38f9e70ae1f7a449cbb14144",
+    "step5000.dat.h5": "17b66cb6ca1d5a0b1825fa64f1ce3ff78465b559e2d32fe80275de7febad6e6e"
+  }
+}

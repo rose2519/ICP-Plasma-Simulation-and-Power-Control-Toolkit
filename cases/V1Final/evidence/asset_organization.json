@@ -1,0 +1,576 @@
+{
+  "used_images": [
+    {
+      "path": "figures/geometry_conditions.png",
+      "sha256": "7482e071223b8b1f128276cfd8dfb67effebd10ccdeb1d5e95ac54bf03bfda6d"
+    },
+    {
+      "path": "figures/only_inlet_temperature.png",
+      "sha256": "e4bf6cd78ec61df57ebdd9b7f854421e5b95793b5290640e0fe1a058656aaf3e"
+    },
+    {
+      "path": "figures/air_properties.png",
+      "sha256": "43237a57e692484022c9886a2cca0a10d7715b51a1b7b39e4cf1d7578e8189d7"
+    },
+    {
+      "path": "figures/property_table_comparison.png",
+      "sha256": "19a4bbda0ad538efeb29fc453c889a29476e2118d33c8c26f97ed0dd18f9f805"
+    },
+    {
+      "path": "figures/historical_cp_h_derivative.png",
+      "sha256": "cdd1b6254e14147491fcd4d82da77ccb0cd1261758e13154870cd5ff43259724"
+    },
+    {
+      "path": "figures/G0A_history.png",
+      "sha256": "9eaed4094d22d017455520078ba3ab40862afe24bdac09bd326783f866cb9c5f"
+    },
+    {
+      "path": "figures/G0AR_history.png",
+      "sha256": "777d42457ba73746bc0288b53717c4d14d7595f50f20877459a44c279cb9cf23"
+    },
+    {
+      "path": "figures/G1_history.png",
+      "sha256": "6edbfac535429a15133e208aa3a18c09fa6a0dcdd640257b6b1c568f655461d9"
+    },
+    {
+      "path": "figures/G1R_history.png",
+      "sha256": "a73e856224e49de8e0a2e02e055943b4f4b84d897de56dd15500006290fc9435"
+    },
+    {
+      "path": "figures/G2_history.png",
+      "sha256": "62c71fcacec0882bee5e5de3d5e404158b95d9e82f41f353ebe0352444cd04ff"
+    },
+    {
+      "path": "figures/G2R_history.png",
+      "sha256": "a08b34d725c0fbf901fc162ab2a0f19d52b2633c479af9dddf08c71038bd67a1"
+    },
+    {
+      "path": "figures/EM01_history.png",
+      "sha256": "14867300b6972a694fce4ff2f9ba58e135ecf45c77c52f80cb174c851f9ef8a5"
+    },
+    {
+      "path": "figures/EM02_history.png",
+      "sha256": "dbb43db969756a1631507428349cd1f053a1d744ab8cf905f16f1c5c8f7d1686"
+    },
+    {
+      "path": "figures/EM03_history.png",
+      "sha256": "26e8d2c3faa34cb7dd475040f46e1a363f29e27a01074d526d2a58af8c400b87"
+    },
+    {
+      "path": "figures/C90Full_history.png",
+      "sha256": "f2e39b6581478c916bc9d64aa7cfd72abad1a50d2b08e19969a2c692cfe4a088"
+    },
+    {
+      "path": "figures/C90FullR_history.png",
+      "sha256": "d0df50692e588cb301a6b399b9181bb4f45d3291c3e60e0c63e6ae0f7e22ddd0"
+    },
+    {
+      "path": "figures/EFullLTE_history.png",
+      "sha256": "b4160c31e92d5309f14472b69a525022a64dadc269644f9f186d1467413c0ac5"
+    },
+    {
+      "path": "figures/P90M20_history.png",
+      "sha256": "d30b057bf66e3da0a07839d9ed99429cd26856de68f38f8606dbde4676928551"
+    },
+    {
+      "path": "figures/P70M20A_history.png",
+      "sha256": "360ac3b917063d016469e7730ee5c7f52527666db347c96a271bb5934d7d6ac5"
+    },
+    {
+      "path": "figures/EMRepro_history.png",
+      "sha256": "64db31df0ae259261159fdfdc9a27d1f8d8fddfb8eec3e0ed305c93bbf872a32"
+    },
+    {
+      "path": "figures/PRepro_history.png",
+      "sha256": "7776b96fd4ce2b0cd7d520ad9d081b78c915aa88b18e301c15506148e0427e78"
+    },
+    {
+      "path": "figures/G0A_residuals.png",
+      "sha256": "7cd51f94712cf1e0acdc35cf6e0949a3118d56a3bb82e0c69234617e1ca44ad4"
+    },
+    {
+      "path": "figures/G0AR_residuals.png",
+      "sha256": "ef49561a6d26d41f18b2b499231061ef5a63cd7db159520617c01f4c2acb121e"
+    },
+    {
+      "path": "figures/G1_residuals.png",
+      "sha256": "51d298243b7a1a4ca4e13dcabab5c9dfe93fe5b7d0ec80a5ee63e585e6c8ea3f"
+    },
+    {
+      "path": "figures/G1R_residuals.png",
+      "sha256": "b552dc8d454e461023486eb9138de0a3765f257b7a102f2c921d63c73172373f"
+    },
+    {
+      "path": "figures/G2_residuals.png",
+      "sha256": "769f040ab860df68858054e207f66b7e8bd61c58c69d65bf6f41df0fc874a765"
+    },
+    {
+      "path": "figures/G2R_residuals.png",
+      "sha256": "7c3e5544e204aa34321d7a83079dd89a94b5e2d23d1984ef1faf72f2fed0d331"
+    },
+    {
+      "path": "figures/EM01_residuals.png",
+      "sha256": "27416028fc292d19f5d77ed95b90f5dd49de4fdde6849b0bd2297805f55798da"
+    },
+    {
+      "path": "figures/EM02_residuals.png",
+      "sha256": "b1b0e94e9ce4f54cee294b1ac9102a4d81764f97cd75ee1c9b1f67e2ac499d71"
+    },
+    {
+      "path": "figures/EM03_residuals.png",
+      "sha256": "031886aff5b5620149c85a02ab137ea9f93f78680b01219111f454cc2d7ecbe8"
+    },
+    {
+      "path": "figures/C90Full_residuals.png",
+      "sha256": "fa283b744d9e9a347fe18f0c59f94f953cc568c0563a5a9fc8154e383a6f8b75"
+    },
+    {
+      "path": "figures/C90FullR_residuals.png",
+      "sha256": "ca7dbb33f3f0a2b0b9a56a6f2763999baa421efbfaa5049ad56766fd0925ccb0"
+    },
+    {
+      "path": "figures/EFullLTE_residuals.png",
+      "sha256": "1ef778313f3f8d52bb9fce7582e9eaddb0921cb284a95e6c34d2466c224f4aaa"
+    },
+    {
+      "path": "figures/P90M20_residuals.png",
+      "sha256": "42188d525a3f78636b992101ab8dfc2ad9a22be75a278c27aa3e91d66fec2dcb"
+    },
+    {
+      "path": "figures/P70M20A_residuals.png",
+      "sha256": "7b53fbd337556e21980dfdce03c7396bc01e07e68d8b68effc20872bb3fc612d"
+    },
+    {
+      "path": "figures/EMRepro_residuals.png",
+      "sha256": "4ce199cd9cac0d502e25a4a484d2d44de0e62639d549d2f52b3578f87c5e7130"
+    },
+    {
+      "path": "figures/PRepro_residuals.png",
+      "sha256": "f2e3f9874128abdb7a3696d55ee0f792ff2445e113edb0aaa59b82f35a39de9f"
+    },
+    {
+      "path": "figures/grid_profiles.png",
+      "sha256": "f0a8013248cfa76f47723ddd77963f4b829f279ea660a2d4c42c94291b37740d"
+    },
+    {
+      "path": "figures/grid_metric_trends.png",
+      "sha256": "6759f5c37121a64748bfc11c0150d7704a6e83efb8425e07619892cfb59626cd"
+    },
+    {
+      "path": "figures/G0A_mesh.png",
+      "sha256": "2f59d851e44b82fd8aed0ea2b9d036302e333b4518aa0347070121436cf8a0f3"
+    },
+    {
+      "path": "figures/G1_mesh.png",
+      "sha256": "a7ef2ea7889782493066a81daa46eedbc5cfcc6abd1b32514bfe2e778014c3eb"
+    },
+    {
+      "path": "figures/G2_mesh.png",
+      "sha256": "ef17b7200a25a85f79ca3d3afaa7eb609103ea8a45bb95a6b287530e0d8b0b29"
+    },
+    {
+      "path": "figures/benchmark_662.png",
+      "sha256": "558024311983d1d31e99d6a0a10746abd2e5593108a3eb205bad2883067eff3e"
+    },
+    {
+      "path": "figures/benchmark_bias.png",
+      "sha256": "261334cd713f3d2ba19b0f67c96075f61398dd846e74a443891353a91b013e16"
+    },
+    {
+      "path": "figures/benchmark_enthalpy.png",
+      "sha256": "9503ec95c4b4bc0d6cb30861968f629c6c97e7d19835ec2b56cc6f76a289cbec"
+    },
+    {
+      "path": "figures/holdout_fig13.png",
+      "sha256": "026f7440fc5e224ab4f054142209294264451ceabcedb8544a0ebb8c51a2ab66"
+    },
+    {
+      "path": "figures/holdout_fig14.png",
+      "sha256": "2f7095feea12d034c7f1728743f7e878ef9986deb4b6db80bd4d33085c5d9c72"
+    },
+    {
+      "path": "figures/budget_backflow.png",
+      "sha256": "7705ce0367190545697da17ed1bd9329b1624fa3abcb5bda69a25f73394d0aa3"
+    },
+    {
+      "path": "figures/axial_heat_force_integrals.png",
+      "sha256": "ec1670376141e90b805339a163c0abfe2a2e7904f0a7ec91e2993bac6e0334a5"
+    },
+    {
+      "path": "figures/axis_profiles.png",
+      "sha256": "6e16493fbf89423dbb0ab9b6a5de4e3c1018177582f70e665a5638b668dabc43"
+    },
+    {
+      "path": "figures/G0AR_velocity_vectors.png",
+      "sha256": "ce35aa51285de99ea9c194de8fc2431de8fc5830185b7176d5439b82bfd34345"
+    },
+    {
+      "path": "figures/G2R_velocity_vectors.png",
+      "sha256": "7000abe47557531ac16d537ac3fcdee825acd49e44a8a42fc889d3d8fe233e2e"
+    },
+    {
+      "path": "figures/C90FullR_velocity_vectors.png",
+      "sha256": "be3b7ab0a834bf88d95859dada857b559cba953e48b53a4c11d3755223d47498"
+    },
+    {
+      "path": "figures/G0AR_Temperature.png",
+      "sha256": "ad3bec71029d764570786cf38760816fca8a83e82730401ffcb9af880557b2ec"
+    },
+    {
+      "path": "figures/G0AR_Pressure.png",
+      "sha256": "4fc2c827543a59ba860a0292c714b12384cb0d7a31784d6e0c768d3b41fce7d7"
+    },
+    {
+      "path": "figures/G0AR_Pressure_excess.png",
+      "sha256": "8933d3bf3b6ab9aacb02e143eb96d3b5e9535fcf51b92f9cfa007383a560da5c"
+    },
+    {
+      "path": "figures/G0AR_Axial_velocity.png",
+      "sha256": "3b7b54c8b6d663a07c6bf7d024e4940605c3a36e299707ed38d17aec5c07e72d"
+    },
+    {
+      "path": "figures/G0AR_Radial_velocity.png",
+      "sha256": "9c70db877eabd905fa7760a71c538b253647ebb725fafde370ea5400b9a69191"
+    },
+    {
+      "path": "figures/G0AR_Speed.png",
+      "sha256": "8f26a9cb0095d8a19f10287a9e949b90892549843b55b2e929868a96e1b078b8"
+    },
+    {
+      "path": "figures/G0AR_Enthalpy.png",
+      "sha256": "ecf9f3eab6a6df7efcd49d1682dfbd190068aa9aaeb9d97aa4ea2911e59347aa"
+    },
+    {
+      "path": "figures/G0AR_Applied_heat.png",
+      "sha256": "1f95827a01f9fc97127748987acf2d946066ac4c70b7a749f0277ffd25965fa6"
+    },
+    {
+      "path": "figures/G0AR_Conductivity.png",
+      "sha256": "afb64a92bee6f73d94f1406e21467ee6c5ab21a158659bcb83beace1af814ce4"
+    },
+    {
+      "path": "figures/G0AR_Density.png",
+      "sha256": "939a49674844da057aa237e2a39fee4b8345070eaaf08448774c85919b7bfb1c"
+    },
+    {
+      "path": "figures/G0AR_Viscosity.png",
+      "sha256": "f71d49dd637ed02cf1ea9bce7d6b1c8e5f24a9803c445ad8221f208c8673128a"
+    },
+    {
+      "path": "figures/G2R_Temperature.png",
+      "sha256": "98500d71dd7ae19ce73207b4a9cc3d6936d9fc7778d6fe1971c152bc355f14ce"
+    },
+    {
+      "path": "figures/G2R_Pressure.png",
+      "sha256": "5c58e1e83fbc17295f0197c5c5429b345a62e3c43bdfec8f9abe83d2032929f5"
+    },
+    {
+      "path": "figures/G2R_Pressure_excess.png",
+      "sha256": "190f54b9ab811ceb9fbd38afb8e2a80c5c6c1ec902a51fc4afc9bcf4d4f27d70"
+    },
+    {
+      "path": "figures/G2R_Axial_velocity.png",
+      "sha256": "026dac66e7bb95e51f488956ed81d41db63da0b18739ae953218dda622bc452b"
+    },
+    {
+      "path": "figures/G2R_Radial_velocity.png",
+      "sha256": "334a209817621e8d4997c3aee4a23844837317e13ec98ae5e05bc0888df3a6a9"
+    },
+    {
+      "path": "figures/G2R_Speed.png",
+      "sha256": "84ffa8dfecde9ffbfb59384f1d52ae56366c8b10c3b9cffbaf46a3396e4043c3"
+    },
+    {
+      "path": "figures/G2R_Enthalpy.png",
+      "sha256": "27f0423c318c393a100ea938956494460940f55f1703daa0b5ab8d79b9f46756"
+    },
+    {
+      "path": "figures/G2R_Applied_heat.png",
+      "sha256": "1181441f81cd43609f2b59d0a705eae4284fa21f891f72e93908cc1b06802912"
+    },
+    {
+      "path": "figures/G2R_Conductivity.png",
+      "sha256": "6671df288c985f4f5d37ac5f126abc395ca556643092f2227f7141ccd9c5a7a5"
+    },
+    {
+      "path": "figures/G2R_Density.png",
+      "sha256": "cc082d40471efa4bf8133298717ba262c437c62db859bbbfca8de451517f09f7"
+    },
+    {
+      "path": "figures/G2R_Viscosity.png",
+      "sha256": "f209c668eb90b937cce97d6a8b9b1c0816e64c93a09ad4dc93313db18814c137"
+    },
+    {
+      "path": "figures/C90FullR_Temperature.png",
+      "sha256": "3aa567751e060df79879475ec34aa4ca6cdda3578fe8017617f61db92e0898e3"
+    },
+    {
+      "path": "figures/C90FullR_Pressure.png",
+      "sha256": "676ce993a3700d623da98a8a60ebce991d65730ad799891f84e0a0109720d0df"
+    },
+    {
+      "path": "figures/C90FullR_Pressure_excess.png",
+      "sha256": "82c2d800f202df10dd092e19ac5f1d91d1659727599cd6522c56556db1d9d3f6"
+    },
+    {
+      "path": "figures/C90FullR_Axial_velocity.png",
+      "sha256": "dcce16f27ac0ba43382e309b0c43e12c3471e02ab002122b888a332331bd579a"
+    },
+    {
+      "path": "figures/C90FullR_Radial_velocity.png",
+      "sha256": "38a82d3dbae2159fd2cb4aea712a54f442ce7754a934b97da64d1403917bf909"
+    },
+    {
+      "path": "figures/C90FullR_Speed.png",
+      "sha256": "41e93e8002671c11ef899c21801e7b2841044090db7c41d037b8bd41c33684a4"
+    },
+    {
+      "path": "figures/C90FullR_Enthalpy.png",
+      "sha256": "aaa898ecf0a473cdf6d63ada8cd22b78717132a84ce8e25d7a1142ef584fc95f"
+    },
+    {
+      "path": "figures/C90FullR_Applied_heat.png",
+      "sha256": "8c9c6da148c8409f4e45f143a33b040527cd7688d34d2a164922956cafa9d101"
+    },
+    {
+      "path": "figures/C90FullR_Conductivity.png",
+      "sha256": "1da5f2f8fbe214ee1a2b1a7e16e4126e843f475b4b1471f44ff1ad9307ab3b5f"
+    },
+    {
+      "path": "figures/C90FullR_Lorentz_radial.png",
+      "sha256": "05a1e61a207c12950be7fd24f7087b55155ee479441bb9ba0dc3fc76fa1b272f"
+    },
+    {
+      "path": "figures/C90FullR_Lorentz_axial.png",
+      "sha256": "e24bea96c012b81d5745e4687ddfd85505cc793453a61e2697ccfc250f9c8a7d"
+    },
+    {
+      "path": "figures/C90FullR_Density.png",
+      "sha256": "806db888089c9b9fce8987f939ed0a0bb09dfb560eb827cdff03eb01a5a696e6"
+    },
+    {
+      "path": "figures/C90FullR_Viscosity.png",
+      "sha256": "df4bf5312d943e4bc72fba4621e6c18f05559de525649ca1ec542866bb7caea3"
+    },
+    {
+      "path": "figures/C90FullR_Etheta_peak.png",
+      "sha256": "84f344fa2654805917f740d00032b3e1ab97ebe6c818b98fd0012ae4e582cb9b"
+    },
+    {
+      "path": "figures/C90FullR_Jtheta_peak.png",
+      "sha256": "0d5c3b3dc8d1fa2f200833658125f05e9501bbd526d22182a11b7dafdc3d7aa6"
+    },
+    {
+      "path": "figures/C90FullR_B_peak.png",
+      "sha256": "af7968b4dcb7fdfccbf9a6543a7a96680ff2d1824ee41a946884a9c99bd04ddc"
+    },
+    {
+      "path": "figures/C90FullR_Bx_peak.png",
+      "sha256": "468c259afa214b57a4ed81541cd5f17c7f3a58632c6c273e0e1a4d184d763138"
+    },
+    {
+      "path": "figures/C90FullR_Br_peak.png",
+      "sha256": "99229491f5a536f65d3d0a19e6788dfb2e8ba31534a34dcb95b8d8dd5f4aa725"
+    },
+    {
+      "path": "figures/C90FullR_Raw_heat.png",
+      "sha256": "b92ba2987a5141ad2d8e6134e9f484defe725d475f6aa308ee379d0cc2f3bad5"
+    },
+    {
+      "path": "figures/C90FullR_A_real.png",
+      "sha256": "a7a9c0f93a8b1ffdf1ac6934f0d32b10353ed3e98d72b75631bd456b946b3789"
+    },
+    {
+      "path": "figures/C90FullR_A_imag.png",
+      "sha256": "6b90ad5ff26ccc831e753e46facabb408dcfbe98bcdc443dbc4cc91747cfc0a6"
+    },
+    {
+      "path": "figures/C90FullR_A_magnitude.png",
+      "sha256": "e192237c6f2a72ee39044e9f2afc4ef791e6dc189c5d94967d2ebb4fea246783"
+    },
+    {
+      "path": "figures/frozen_rf_profiles.png",
+      "sha256": "ce61d09ff1484486894e2b3a31cf1650dfeddbb5831124175618926b11f6b115"
+    },
+    {
+      "path": "figures/electromagnetic_radial_profiles.png",
+      "sha256": "ad2fd7f02fb29dcc6e0fa46fe5df5818836eb4c6aadbc1b61e729c113d49519a"
+    },
+    {
+      "path": "figures/EM01_Temperature.png",
+      "sha256": "78ad7f106f438785c196c1a12e5a4b6020822eec03af1d4ef718d88f3f2a520f"
+    },
+    {
+      "path": "figures/EM01_Applied_heat.png",
+      "sha256": "a77aa10bb2c6a1642576e19c74fa3ca3bad304712edb595b29323fb13023b6f3"
+    },
+    {
+      "path": "figures/EM01_Lorentz_radial.png",
+      "sha256": "44726b5185f875d1341423e191e880fc16b868eaf4e989b75337575bc5573ebf"
+    },
+    {
+      "path": "figures/EM01_Lorentz_axial.png",
+      "sha256": "bf4ef1c629bc07b1a714256de81c6cb9f5bbb010d9d20d270c6d78729880012b"
+    },
+    {
+      "path": "figures/EM02_Temperature.png",
+      "sha256": "be1869eb093cdca4519d6842aa22f5a9ea2caefbc97381751838304ec4e4933b"
+    },
+    {
+      "path": "figures/EM02_Applied_heat.png",
+      "sha256": "4694d163e0ad310111e191b687200d5cb988f30424c9a3acc0d81abbbd0911ca"
+    },
+    {
+      "path": "figures/EM02_Lorentz_radial.png",
+      "sha256": "78234006b3714800bab67308aba74d867860b25ec53ffafb6ba9bc027d6b61b2"
+    },
+    {
+      "path": "figures/EM02_Lorentz_axial.png",
+      "sha256": "2bd560439ac6743980aef6b316c20b84ecfc78f9e4420b0eeb79bf9643a0f294"
+    },
+    {
+      "path": "figures/EM03_Temperature.png",
+      "sha256": "8ae282aeb38f2d22bbac24a0933424325a578e834a7f6e49bfd94fb106febe23"
+    },
+    {
+      "path": "figures/EM03_Applied_heat.png",
+      "sha256": "d4eb15c0421ecd980caaca295be7727c119c8d6c05df6c8e6561750ecbe289c3"
+    },
+    {
+      "path": "figures/EM03_Lorentz_radial.png",
+      "sha256": "3dba61a2c1aa65634dbbed856008bb47bc0bb94d39cadf00b53a3438393a2009"
+    },
+    {
+      "path": "figures/EM03_Lorentz_axial.png",
+      "sha256": "5194c130349e0a223c68d5e4c742bfeaa17cabbeaca458c3e590d9700789856f"
+    },
+    {
+      "path": "figures/EFullLTE_Temperature.png",
+      "sha256": "947a549c8671e501a1ff46431927e41d22d5d29275522503d8d7e47946bd3fe0"
+    },
+    {
+      "path": "figures/EFullLTE_Applied_heat.png",
+      "sha256": "b0ac1fef43c329e298e482f37077eeda3bd089e081306a1c4b71b8696e430cd4"
+    },
+    {
+      "path": "figures/EFullLTE_Lorentz_radial.png",
+      "sha256": "56f299c64e54e030c47a907754461b7cf09fe4ded4315c8d20d810ba22ab123b"
+    },
+    {
+      "path": "figures/EFullLTE_Lorentz_axial.png",
+      "sha256": "f299950dc185325f9fab7901f755995695206299b961d4163d0e0ed7b6eeb4f3"
+    },
+    {
+      "path": "figures/profiles_68_thermal_flow.png",
+      "sha256": "30099ffc50c3a7815a61e9ffe0b375a4158be911aa4b873a648ae9c5e6efac09"
+    },
+    {
+      "path": "figures/profiles_68_source_force.png",
+      "sha256": "a7f0d0288115138c8197700e93add59a1b8d565e6b6d13cf0488e3544b00839f"
+    },
+    {
+      "path": "figures/profiles_75_thermal_flow.png",
+      "sha256": "0a9f88ba99c3f722f70888a5e168c0f191804caea14ada6ca78f3a6079e2d694"
+    },
+    {
+      "path": "figures/profiles_75_source_force.png",
+      "sha256": "230a1e018f3f5b7e3ab51057d8e13ed2f5f7a768e040c4c8239e9c71d8f89822"
+    },
+    {
+      "path": "figures/profiles_84_thermal_flow.png",
+      "sha256": "1eae4778268db30acf87794fd458eed64832cffa2ccd75729ff0529723b570c0"
+    },
+    {
+      "path": "figures/profiles_84_source_force.png",
+      "sha256": "5dc72615d29211eaf68785e7f06a972562711e55f8f7432dc101c4ccce7427bc"
+    },
+    {
+      "path": "figures/profiles_110_thermal_flow.png",
+      "sha256": "d18391101ee20e0882659c3e7194c33e38a8e127b100791a39a182d5300e0e9c"
+    },
+    {
+      "path": "figures/profiles_110_source_force.png",
+      "sha256": "5918f5ff6794b513a6b1ab964e19db27cfda144aecfc4c38bc86e499b338e6c1"
+    },
+    {
+      "path": "figures/profiles_249_thermal_flow.png",
+      "sha256": "1b99cf813e984181bdeb15bf128c71655922b8aeb25b0a979e16491c6dafda30"
+    },
+    {
+      "path": "figures/profiles_249_source_force.png",
+      "sha256": "933a45f2e5482500089f3b75ef7789e692b7db5af8a2bd5ee26b7a5fb849bcf5"
+    },
+    {
+      "path": "figures/profiles_460_thermal_flow.png",
+      "sha256": "2ddd0eab2a413436ed9022e7f18dbc9cecda92be519a664db489ec89392074c1"
+    },
+    {
+      "path": "figures/profiles_460_source_force.png",
+      "sha256": "4c288c7b5dc5d0bdb2b5a22acc1797a3f55a3867abd462ed96cfe05f1bd03f87"
+    },
+    {
+      "path": "figures/profiles_662_thermal_flow.png",
+      "sha256": "1ace868d6f25b25df7d42e04fcf614ec13943a09d9760fc525af6e76c5c33948"
+    },
+    {
+      "path": "figures/profiles_662_source_force.png",
+      "sha256": "8b76bb26b15509a997d10e32b025aef7aef2b22a325b68cb66d1f3466a6e509f"
+    },
+    {
+      "path": "figures/profiles_811_thermal_flow.png",
+      "sha256": "b7c67533f695158a1a74192d80e6ebe4644d33eea58a9d62464558134c60a0e4"
+    },
+    {
+      "path": "figures/profiles_811_source_force.png",
+      "sha256": "3fe21cbaf6e45837ec949ac39015b26e34b795a861a5090829fc57aacbde1ac7"
+    }
+  ],
+  "removed_generated_draft_images": [
+    {
+      "path": "P70M20A_Applied_heat.png",
+      "bytes": 103267,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P70M20A_Enthalpy.png",
+      "bytes": 157671,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P70M20A_Pressure.png",
+      "bytes": 145060,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P70M20A_Temperature.png",
+      "bytes": 155872,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P90M20_Applied_heat.png",
+      "bytes": 105695,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P90M20_Enthalpy.png",
+      "bytes": 161662,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P90M20_Pressure.png",
+      "bytes": 147725,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    },
+    {
+      "path": "P90M20_Temperature.png",
+      "bytes": 157996,
+      "reason": "Superseded generated draft figure; paired raw fields and source retained"
+    }
+  ],
+  "released_bytes": 1134948,
+  "earlier_pass": {
+    "removed_generated_draft_images": 75,
+    "source": "First organization tool log at 22:52",
+    "detail": "Earlier per-image list was replaced by the second rendering pass; all were campaign-generated previews, not raw fields or original paper images"
+  }
+}

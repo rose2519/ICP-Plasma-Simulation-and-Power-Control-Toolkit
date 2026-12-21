@@ -1,0 +1,32 @@
+[
+  {
+    "figure": "14",
+    "power_panel_kW": 90,
+    "points_selected": 520,
+    "source_sha256": "377f4a5f5b420da651a96acc6cab68d1c42c7fa533a1ff1b0734bcc49c39fb17",
+    "calibration": "x:146.5..705.5 px ->0..500 mm; y:484.8..22.5 px ->0..14000 K",
+    "estimated_reading_uncertainty_K": 60,
+    "estimated_reading_uncertainty_mm": 1,
+    "meaning": "Digitized calculated Ttr line, gaps interpolated; not experimental data"
+  },
+  {
+    "figure": "14",
+    "power_panel_kW": 70,
+    "points_selected": 435,
+    "source_sha256": "377f4a5f5b420da651a96acc6cab68d1c42c7fa533a1ff1b0734bcc49c39fb17",
+    "calibration": "x:146.5..705.5 px ->0..500 mm; y:484.8..22.5 px ->0..14000 K",
+    "estimated_reading_uncertainty_K": 60,
+    "estimated_reading_uncertainty_mm": 1,
+    "meaning": "Digitized calculated Ttr line, gaps interpolated; not experimental data"
+  },
+  {
+    "figure": "13",
+    "power_panel_kW": 90,
+    "points_selected": 344,
+    "source_sha256": "b0dda30bb218ff28716b8f635384cfad080652b11827c5d10c50ace075768826",
+    "calibration": "x191.8..691.7 px ->0..40 mm; y505.7..29.7 px ->0..12000 K; black dashed curve, approximate guide-band selection; experimental marker at17mm excluded",
+    "estimated_reading_uncertainty_K": 100,
+    "estimated_reading_uncertainty_mm": 0.5,
+    "meaning": "Digitized calculated Ttr line; not measured electron temperature"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0AR\\step5000",
+  "parent_hash": {
+    ".cas.h5": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+    ".dat.h5": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80"
+  },
+  "sources": {
+    "main_udf.c": "306c06cebb91c516868d1c232b891f9293524ad6bafa65174f82b642a157a71e",
+    "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+  },
+  "vars": {
+    "label": "PRepro",
+    "inlet": "full",
+    "flow": 0.0018,
+    "power": 27000.0,
+    "model": "prescribed",
+    "viscous": "laminar",
+    "steps": 5000
+  },
+  "runner_sha256": "1ad20572ab0ae47518e5c9b8dac0daf12a17c7510dabed2b34fa696b5b439e03",
+  "purpose": "Published canonical source and fingerprinted-input hot restart interoperability check",
+  "completed_steps": 5000,
+  "output_hashes": {
+    "step1000.cas.h5": "3397579f2799a26880b97493f698732c25dfc42f078c4e9d00bfb7bc7ea8cce2",
+    "step1000.dat.h5": "de13f6e6f1de6eed9ab3366d7206abd233b8d455f5d2cdf9398b9db8b087e343",
+    "step2000.cas.h5": "e351ef128795889fc58467809088e666cc297651692e688d19f4f4bc91e792c8",
+    "step2000.dat.h5": "c8c0800c2663a68d108616afadd2fdf88bb97e0e6fceee00e3629e30414376f1",
+    "step3000.cas.h5": "a2eef22352b1930731d1383158e3c5d5dcb0006a59bbe396d2dd7bc028044d15",
+    "step3000.dat.h5": "1dae76576ffd5a5e5ddae62bcf94841f4e6e0db527fe0093d1a3d539644ffda6",
+    "step4000.cas.h5": "0192a82f6fdfbad2510155aeb2877fd3938fae6a4ed7bdc8a1e552abdff1627e",
+    "step4000.dat.h5": "3efd3131b99ca9d1ab49fa81b69004728f761d2fa4b414327be22c35289e600d",
+    "step5000.cas.h5": "cd9b554aa0b1ce98a91c62a53b08ccf26dc0ba8f71c7e47de31a172552c756dc",
+    "step5000.dat.h5": "1fa00dbf7df6c979a919555b2214339f711e7b687d60f6564b7e4f5656404b8f"
+  }
+}

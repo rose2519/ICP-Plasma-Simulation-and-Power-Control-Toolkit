@@ -1,0 +1,679 @@
+{
+  "pages": 134,
+  "images_in_html": 131,
+  "pdf_bytes": 24710982,
+  "characters": 39324,
+  "CJK_extraction_passed": true,
+  "page_inventory": [
+    {
+      "page": 1,
+      "characters": 399,
+      "images": 0
+    },
+    {
+      "page": 2,
+      "characters": 1526,
+      "images": 0
+    },
+    {
+      "page": 3,
+      "characters": 496,
+      "images": 0
+    },
+    {
+      "page": 4,
+      "characters": 1414,
+      "images": 0
+    },
+    {
+      "page": 5,
+      "characters": 589,
+      "images": 1
+    },
+    {
+      "page": 6,
+      "characters": 154,
+      "images": 1
+    },
+    {
+      "page": 7,
+      "characters": 1334,
+      "images": 0
+    },
+    {
+      "page": 8,
+      "characters": 1078,
+      "images": 0
+    },
+    {
+      "page": 9,
+      "characters": 145,
+      "images": 1
+    },
+    {
+      "page": 10,
+      "characters": 157,
+      "images": 1
+    },
+    {
+      "page": 11,
+      "characters": 173,
+      "images": 1
+    },
+    {
+      "page": 12,
+      "characters": 1590,
+      "images": 0
+    },
+    {
+      "page": 13,
+      "characters": 1171,
+      "images": 0
+    },
+    {
+      "page": 14,
+      "characters": 121,
+      "images": 1
+    },
+    {
+      "page": 15,
+      "characters": 122,
+      "images": 1
+    },
+    {
+      "page": 16,
+      "characters": 120,
+      "images": 1
+    },
+    {
+      "page": 17,
+      "characters": 121,
+      "images": 1
+    },
+    {
+      "page": 18,
+      "characters": 121,
+      "images": 1
+    },
+    {
+      "page": 19,
+      "characters": 122,
+      "images": 1
+    },
+    {
+      "page": 20,
+      "characters": 123,
+      "images": 1
+    },
+    {
+      "page": 21,
+      "characters": 123,
+      "images": 1
+    },
+    {
+      "page": 22,
+      "characters": 123,
+      "images": 1
+    },
+    {
+      "page": 23,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 24,
+      "characters": 127,
+      "images": 1
+    },
+    {
+      "page": 25,
+      "characters": 127,
+      "images": 1
+    },
+    {
+      "page": 26,
+      "characters": 125,
+      "images": 1
+    },
+    {
+      "page": 27,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 28,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 29,
+      "characters": 125,
+      "images": 1
+    },
+    {
+      "page": 30,
+      "characters": 289,
+      "images": 2
+    },
+    {
+      "page": 31,
+      "characters": 287,
+      "images": 2
+    },
+    {
+      "page": 32,
+      "characters": 287,
+      "images": 2
+    },
+    {
+      "page": 33,
+      "characters": 290,
+      "images": 2
+    },
+    {
+      "page": 34,
+      "characters": 293,
+      "images": 2
+    },
+    {
+      "page": 35,
+      "characters": 298,
+      "images": 2
+    },
+    {
+      "page": 36,
+      "characters": 295,
+      "images": 2
+    },
+    {
+      "page": 37,
+      "characters": 295,
+      "images": 2
+    },
+    {
+      "page": 38,
+      "characters": 923,
+      "images": 0
+    },
+    {
+      "page": 39,
+      "characters": 225,
+      "images": 2
+    },
+    {
+      "page": 40,
+      "characters": 127,
+      "images": 1
+    },
+    {
+      "page": 41,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 42,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 43,
+      "characters": 539,
+      "images": 1
+    },
+    {
+      "page": 44,
+      "characters": 459,
+      "images": 2
+    },
+    {
+      "page": 45,
+      "characters": 902,
+      "images": 0
+    },
+    {
+      "page": 46,
+      "characters": 391,
+      "images": 1
+    },
+    {
+      "page": 47,
+      "characters": 712,
+      "images": 1
+    },
+    {
+      "page": 48,
+      "characters": 1217,
+      "images": 1
+    },
+    {
+      "page": 49,
+      "characters": 864,
+      "images": 1
+    },
+    {
+      "page": 50,
+      "characters": 141,
+      "images": 1
+    },
+    {
+      "page": 51,
+      "characters": 140,
+      "images": 1
+    },
+    {
+      "page": 52,
+      "characters": 139,
+      "images": 1
+    },
+    {
+      "page": 53,
+      "characters": 144,
+      "images": 1
+    },
+    {
+      "page": 54,
+      "characters": 357,
+      "images": 1
+    },
+    {
+      "page": 55,
+      "characters": 139,
+      "images": 1
+    },
+    {
+      "page": 56,
+      "characters": 146,
+      "images": 1
+    },
+    {
+      "page": 57,
+      "characters": 145,
+      "images": 1
+    },
+    {
+      "page": 58,
+      "characters": 146,
+      "images": 1
+    },
+    {
+      "page": 59,
+      "characters": 136,
+      "images": 1
+    },
+    {
+      "page": 60,
+      "characters": 139,
+      "images": 1
+    },
+    {
+      "page": 61,
+      "characters": 143,
+      "images": 1
+    },
+    {
+      "page": 62,
+      "characters": 143,
+      "images": 1
+    },
+    {
+      "page": 63,
+      "characters": 138,
+      "images": 1
+    },
+    {
+      "page": 64,
+      "characters": 140,
+      "images": 1
+    },
+    {
+      "page": 65,
+      "characters": 141,
+      "images": 1
+    },
+    {
+      "page": 66,
+      "characters": 138,
+      "images": 1
+    },
+    {
+      "page": 67,
+      "characters": 145,
+      "images": 1
+    },
+    {
+      "page": 68,
+      "characters": 144,
+      "images": 1
+    },
+    {
+      "page": 69,
+      "characters": 145,
+      "images": 1
+    },
+    {
+      "page": 70,
+      "characters": 135,
+      "images": 1
+    },
+    {
+      "page": 71,
+      "characters": 138,
+      "images": 1
+    },
+    {
+      "page": 72,
+      "characters": 142,
+      "images": 1
+    },
+    {
+      "page": 73,
+      "characters": 142,
+      "images": 1
+    },
+    {
+      "page": 74,
+      "characters": 137,
+      "images": 1
+    },
+    {
+      "page": 75,
+      "characters": 139,
+      "images": 1
+    },
+    {
+      "page": 76,
+      "characters": 146,
+      "images": 1
+    },
+    {
+      "page": 77,
+      "characters": 143,
+      "images": 1
+    },
+    {
+      "page": 78,
+      "characters": 150,
+      "images": 1
+    },
+    {
+      "page": 79,
+      "characters": 149,
+      "images": 1
+    },
+    {
+      "page": 80,
+      "characters": 150,
+      "images": 1
+    },
+    {
+      "page": 81,
+      "characters": 140,
+      "images": 1
+    },
+    {
+      "page": 82,
+      "characters": 143,
+      "images": 1
+    },
+    {
+      "page": 83,
+      "characters": 147,
+      "images": 1
+    },
+    {
+      "page": 84,
+      "characters": 147,
+      "images": 1
+    },
+    {
+      "page": 85,
+      "characters": 149,
+      "images": 1
+    },
+    {
+      "page": 86,
+      "characters": 148,
+      "images": 1
+    },
+    {
+      "page": 87,
+      "characters": 142,
+      "images": 1
+    },
+    {
+      "page": 88,
+      "characters": 144,
+      "images": 1
+    },
+    {
+      "page": 89,
+      "characters": 146,
+      "images": 1
+    },
+    {
+      "page": 90,
+      "characters": 146,
+      "images": 1
+    },
+    {
+      "page": 91,
+      "characters": 141,
+      "images": 1
+    },
+    {
+      "page": 92,
+      "characters": 142,
+      "images": 1
+    },
+    {
+      "page": 93,
+      "characters": 142,
+      "images": 1
+    },
+    {
+      "page": 94,
+      "characters": 143,
+      "images": 1
+    },
+    {
+      "page": 95,
+      "characters": 141,
+      "images": 1
+    },
+    {
+      "page": 96,
+      "characters": 141,
+      "images": 1
+    },
+    {
+      "page": 97,
+      "characters": 146,
+      "images": 1
+    },
+    {
+      "page": 98,
+      "characters": 1499,
+      "images": 0
+    },
+    {
+      "page": 99,
+      "characters": 420,
+      "images": 2
+    },
+    {
+      "page": 100,
+      "characters": 369,
+      "images": 1
+    },
+    {
+      "page": 101,
+      "characters": 125,
+      "images": 1
+    },
+    {
+      "page": 102,
+      "characters": 127,
+      "images": 1
+    },
+    {
+      "page": 103,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 104,
+      "characters": 124,
+      "images": 1
+    },
+    {
+      "page": 105,
+      "characters": 125,
+      "images": 1
+    },
+    {
+      "page": 106,
+      "characters": 127,
+      "images": 1
+    },
+    {
+      "page": 107,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 108,
+      "characters": 124,
+      "images": 1
+    },
+    {
+      "page": 109,
+      "characters": 125,
+      "images": 1
+    },
+    {
+      "page": 110,
+      "characters": 127,
+      "images": 1
+    },
+    {
+      "page": 111,
+      "characters": 126,
+      "images": 1
+    },
+    {
+      "page": 112,
+      "characters": 128,
+      "images": 1
+    },
+    {
+      "page": 113,
+      "characters": 129,
+      "images": 1
+    },
+    {
+      "page": 114,
+      "characters": 131,
+      "images": 1
+    },
+    {
+      "page": 115,
+      "characters": 289,
+      "images": 1
+    },
+    {
+      "page": 116,
+      "characters": 487,
+      "images": 1
+    },
+    {
+      "page": 117,
+      "characters": 133,
+      "images": 1
+    },
+    {
+      "page": 118,
+      "characters": 133,
+      "images": 1
+    },
+    {
+      "page": 119,
+      "characters": 133,
+      "images": 1
+    },
+    {
+      "page": 120,
+      "characters": 133,
+      "images": 1
+    },
+    {
+      "page": 121,
+      "characters": 133,
+      "images": 1
+    },
+    {
+      "page": 122,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 123,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 124,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 125,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 126,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 127,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 128,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 129,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 130,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 131,
+      "characters": 134,
+      "images": 1
+    },
+    {
+      "page": 132,
+      "characters": 2448,
+      "images": 0
+    },
+    {
+      "page": 133,
+      "characters": 869,
+      "images": 0
+    },
+    {
+      "page": 134,
+      "characters": 818,
+      "images": 0
+    }
+  ]
+}

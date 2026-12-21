@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\Research\01_Fluent_ICP_Project\v1\experiments\V1Final\run.py", line 76, in main
+    save('stopped');raise RuntimeError('STOP, missing diagnostics or thermal/inlet anomaly')
+RuntimeError: STOP, missing diagnostics or thermal/inlet anomaly

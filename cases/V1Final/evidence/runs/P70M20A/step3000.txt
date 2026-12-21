@@ -1,0 +1,19 @@
+/report/fluxes/heat-transfer no inlet outlet wall_0 wall_interface-shadow interior-zone_air-zone_plasma-shadow () no
+        Total Heat Transfer Rate                  [W]
+-------------------------------- --------------------
+                           inlet           0.48234051
+interior-zone_air-zone_plasma-shadow       -9.4506005e-07
+                          outlet           -18823.198
+                          wall_0            3.2599566
+           wall_interface-shadow           -2179.7808
+              User Energy Source                21000
+                ---------------- --------------------
+                             Net           0.76385746
+/report/fluxes/mass-flow no inlet wall_0 outlet () no
+                  Mass Flow Rate               [kg/s]
+-------------------------------- --------------------
+                           inlet        0.00025777778
+                          outlet        -0.0019999998
+                          wall_0         0.0017422222
+                ---------------- --------------------
+                             Net        1.9296224e-10

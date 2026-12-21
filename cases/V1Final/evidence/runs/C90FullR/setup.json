@@ -1,0 +1,943 @@
+{
+  "models": {
+    "multiphase": {
+      "models": "none",
+      "number_of_phases": 0
+    },
+    "energy": {
+      "enabled": true,
+      "viscous_dissipation": false,
+      "pressure_work": false,
+      "kinetic_energy": false,
+      "inlet_diffusion": true
+    },
+    "viscous": {
+      "model": "k-epsilon",
+      "k_epsilon_model": "standard",
+      "near_wall_treatment": {
+        "wall_treatment": "standard-wall-fn"
+      },
+      "options": {
+        "viscous_heating": false,
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": false
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "thermal_p_function": true
+      },
+      "user_defined": {
+        "turb_visc_func": "none",
+        "tke_prandtl": "none",
+        "tdr_prandtl": "none",
+        "energy_prandtl": "none",
+        "wall_prandtl": "none"
+      }
+    },
+    "radiation": {
+      "model": "none",
+      "solar_load": {
+        "sun_direction_vector_definition": {}
+      }
+    },
+    "species": {
+      "model": {
+        "option": "off",
+        "number_vol_spec": false
+      }
+    },
+    "discrete_phase": {
+      "general_settings": {
+        "interaction": {
+          "enabled": false
+        },
+        "contour_plotting": "none"
+      },
+      "physical_models": {
+        "pressure_gradient_force": {},
+        "saffman_lift_force_enabled": false,
+        "pressure_force_enabled": false,
+        "virtual_mass_force": {
+          "enabled": false
+        },
+        "thermophoretic_force_enabled": false,
+        "erosion_accretion_enabled": false
+      },
+      "tracking": {
+        "max_num_steps": 50000,
+        "step_size_controls": {
+          "option": "step-length-factor",
+          "step_length_factor": 5
+        },
+        "expert": {
+          "randomize_every_iteration": true,
+          "randomize_every_timestep": true,
+          "verbosity": 1,
+          "reference_frame": "relative"
+        }
+      },
+      "numerics": {
+        "tracking": {
+          "accuracy_control": {
+            "enabled": true,
+            "tolerance": 1e-05,
+            "max_num_refinements": 20,
+            "step_size_fraction": 1.0
+          },
+          "option": "automatic",
+          "low_order_scheme": "implicit",
+          "high_order_scheme": "trapezoidal"
+        },
+        "node_based_averaging": {
+          "enabled": false
+        },
+        "dynamic_interaction_range_enabled": false,
+        "high_res_tracking": {
+          "enabled": true,
+          "always_use_face_centroid_with_periodics": true,
+          "flow_interpolation": {
+            "specific_heat_enabled": false,
+            "density_enabled": false,
+            "gradients_enabled": true,
+            "viscosity_enabled": false,
+            "temperature_enabled": false,
+            "wall_zero_vel_enabled": false
+          },
+          "boundary_layer_tracking_enabled": true,
+          "subtet_validity_checking_enabled": false,
+          "auto_intersect_tol_enabled": true,
+          "barycentric_intersection_enabled": false,
+          "particle_relocation": {
+            "enhanced_method_enabled": false,
+            "support_for_std_track_data_read_enabled": false,
+            "overset_robustness_level": 1,
+            "legacy_method_enabled": false
+          },
+          "stuck_particle_removal_enabled": true,
+          "barycentric_sampling_enabled": false,
+          "quad_face_centroid_enabled": false
+        }
+      },
+      "parallel": {
+        "option": "hybrid",
+        "hybrid": {
+          "dpm_domain": {
+            "enabled": false
+          }
+        },
+        "expert": {
+          "parallel_verbosity_level": 0
+        }
+      },
+      "user_defined_functions": {
+        "body_force": "none",
+        "source_terms": "none",
+        "output": "none",
+        "scalar_update": "none",
+        "dpm_time_step_size": "none",
+        "flow_interpolation": "none",
+        "number_of_scalars": 0,
+        "max_num_udf_species": 50
+      },
+      "injections": {}
+    },
+    "structure": {
+      "model": "off"
+    },
+    "echemistry": {
+      "potential": false
+    },
+    "sofc": {
+      "enabled": false
+    },
+    "pemfc": {
+      "enabled": false
+    }
+  },
+  "boundaries": {
+    "axis": {
+      "axis": {
+        "name": "axis"
+      }
+    },
+    "interior": {
+      "interior-zone_air": {
+        "name": "interior-zone_air",
+        "interior": {}
+      },
+      "interior-zone_air-zone_coil": {
+        "name": "interior-zone_air-zone_coil",
+        "interior": {}
+      },
+      "interior-zone_coil": {
+        "name": "interior-zone_coil",
+        "interior": {}
+      },
+      "interior-zone_plasma": {
+        "name": "interior-zone_plasma",
+        "interior": {}
+      }
+    },
+    "mass_flow_inlet": {
+      "inlet": {
+        "name": "inlet",
+        "momentum": {
+          "reference_frame": "Absolute",
+          "mass_flow_specification": "Mass Flow Rate",
+          "mass_flow_rate": {
+            "option": "value",
+            "value": 0.00023200000000000016
+          },
+          "supersonic_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "direction_specification": "Normal to Boundary"
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.05,
+          "turbulent_viscosity_ratio": 10
+        },
+        "thermal": {
+          "total_temperature": {
+            "option": "value",
+            "value": 300
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Specified Flux",
+            "User Scalar 1": "Specified Flux"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "wall_0": {
+        "name": "wall_0",
+        "momentum": {
+          "reference_frame": "Absolute",
+          "mass_flow_specification": "Mass Flow Rate",
+          "mass_flow_rate": {
+            "option": "value",
+            "value": 0.0015679999999999997
+          },
+          "supersonic_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "direction_specification": "Normal to Boundary"
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.05,
+          "turbulent_viscosity_ratio": 10
+        },
+        "thermal": {
+          "total_temperature": {
+            "option": "value",
+            "value": 300
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Specified Flux",
+            "User Scalar 1": "Specified Flux"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      }
+    },
+    "pressure_outlet": {
+      "outlet": {
+        "name": "outlet",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 10000
+          },
+          "pressure_profile_multiplier": 1,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.05,
+          "backflow_turbulent_viscosity_ratio": 10
+        },
+        "thermal": {
+          "backflow_total_temperature": {
+            "option": "value",
+            "value": 300
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Specified Flux",
+            "User Scalar 1": "Specified Flux"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      }
+    },
+    "wall": {
+      "interior-zone_air-zone_plasma": {
+        "name": "interior-zone_air-zone_plasma",
+        "momentum": {},
+        "turbulence": {},
+        "thermal": {
+          "thermal_condition": "Coupled",
+          "material": "aluminum",
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Coupled Boundary",
+            "User Scalar 1": "Coupled Boundary"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "interior-zone_air-zone_plasma-shadow": {
+        "name": "interior-zone_air-zone_plasma-shadow",
+        "momentum": {
+          "wall_motion": "Stationary Wall",
+          "shear_condition": "No Slip"
+        },
+        "turbulence": {
+          "roughness_height": {
+            "option": "value",
+            "value": 0
+          },
+          "roughness_const": {
+            "option": "value",
+            "value": 0.5
+          }
+        },
+        "thermal": {
+          "thermal_condition": "Coupled",
+          "material": "aluminum",
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Coupled Boundary",
+            "User Scalar 1": "Coupled Boundary"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "wall_coil": {
+        "name": "wall_coil",
+        "momentum": {},
+        "turbulence": {},
+        "thermal": {
+          "thermal_condition": "Coupled",
+          "material": "aluminum",
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Coupled Boundary",
+            "User Scalar 1": "Coupled Boundary"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "wall_coil-shadow": {
+        "name": "wall_coil-shadow",
+        "momentum": {},
+        "turbulence": {},
+        "thermal": {
+          "thermal_condition": "Coupled",
+          "material": "aluminum",
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Coupled Boundary",
+            "User Scalar 1": "Coupled Boundary"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "wall_farfield": {
+        "name": "wall_farfield",
+        "momentum": {},
+        "turbulence": {},
+        "thermal": {
+          "thermal_condition": "Heat Flux",
+          "material": "aluminum",
+          "heat_flux": {
+            "option": "value",
+            "value": 0
+          },
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Specified Flux",
+            "User Scalar 1": "Specified Flux"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "wall_interface": {
+        "name": "wall_interface",
+        "momentum": {},
+        "turbulence": {},
+        "thermal": {
+          "thermal_condition": "Coupled",
+          "material": "aluminum",
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Coupled Boundary",
+            "User Scalar 1": "Coupled Boundary"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      },
+      "wall_interface-shadow": {
+        "name": "wall_interface-shadow",
+        "momentum": {
+          "wall_motion": "Stationary Wall",
+          "shear_condition": "No Slip"
+        },
+        "turbulence": {
+          "roughness_height": {
+            "option": "value",
+            "value": 0
+          },
+          "roughness_const": {
+            "option": "value",
+            "value": 0.5
+          }
+        },
+        "thermal": {
+          "thermal_condition": "Coupled",
+          "material": "aluminum",
+          "wall_thickness": {
+            "option": "value",
+            "value": 0
+          },
+          "heat_generation_rate": {
+            "option": "value",
+            "value": 0
+          },
+          "caf": {
+            "option": "value",
+            "value": 1
+          }
+        },
+        "uds": {
+          "uds_bc": {
+            "User Scalar 0": "Coupled Boundary",
+            "User Scalar 1": "Coupled Boundary"
+          },
+          "uds": {
+            "User Scalar 0": {
+              "option": "value",
+              "value": 0
+            },
+            "User Scalar 1": {
+              "option": "value",
+              "value": 0
+            }
+          }
+        }
+      }
+    },
+    "non_reflecting_bc": {
+      "general_nrbc": {
+        "sigma": 0.15,
+        "sigma2": 5.0
+      },
+      "turbo_sepcific_nrbc": {
+        "enable": false
+      }
+    },
+    "perforated_wall": {
+      "setup_method": "None",
+      "model_setup": {
+        "ninjections": 1,
+        "urf": 1,
+        "injection": [
+          {
+            "injection_thread": false,
+            "coupled": true,
+            "extraction_thread": false,
+            "uniform": true,
+            "static": false,
+            "formulation": 0,
+            "dynamic_setup": {
+              "method": -1
+            }
+          }
+        ]
+      }
+    },
+    "settings": {
+      "mass_flow": true,
+      "pressure_outlet": {
+        "blending_factor": 0.0,
+        "bin_count": 65,
+        "average_pressure": false
+      },
+      "target_mass_flow_rate_settings": {
+        "under_relaxation_factor": 0.05,
+        "verbosity": false
+      },
+      "advanced": {
+        "delay_model_change_update": false,
+        "batch_thread_update": false
+      }
+    }
+  },
+  "zones": {
+    "fluid": {
+      "zone_plasma": {
+        "name": "zone_plasma",
+        "general": {
+          "material": "air",
+          "laminar": false
+        },
+        "reference_frame": {
+          "frame_motion": false
+        },
+        "mesh_motion": {
+          "enable": false
+        },
+        "zonal_models": {},
+        "porous_zone": {
+          "porous": false
+        },
+        "sources": {
+          "enable": true,
+          "terms": {
+            "energy": [
+              {
+                "option": "udf",
+                "udf": "energy_Joule::libudf"
+              }
+            ],
+            "epsilon": [],
+            "k": [],
+            "mass": [],
+            "uds-0": [
+              {
+                "option": "udf",
+                "udf": "source_uds0_plasma::libudf"
+              }
+            ],
+            "uds-1": [
+              {
+                "option": "udf",
+                "udf": "source_uds1_plasma::libudf"
+              }
+            ],
+            "x-momentum": [
+              {
+                "option": "udf",
+                "udf": "z_potential_Vector::libudf"
+              }
+            ],
+            "y-momentum": [
+              {
+                "option": "udf",
+                "udf": "r_potential_Vector::libudf"
+              }
+            ],
+            "z-momentum": []
+          }
+        },
+        "fixed_values": {
+          "enable": false
+        }
+      }
+    },
+    "solid": {
+      "zone_air": {
+        "name": "zone_air",
+        "general": {
+          "material": "aluminum"
+        },
+        "reference_frame": {
+          "frame_motion": false
+        },
+        "mesh_motion": {
+          "enable": false
+        },
+        "solid_motion": {
+          "enable": false
+        },
+        "sources": {
+          "enable": true,
+          "terms": {
+            "energy": [],
+            "uds-0": [
+              {
+                "option": "udf",
+                "udf": "source_uds0_air::libudf"
+              }
+            ],
+            "uds-1": [
+              {
+                "option": "udf",
+                "udf": "source_uds1_air::libudf"
+              }
+            ]
+          }
+        },
+        "fixed_values": {
+          "enable": true,
+          "variables": {
+            "Temperature": {
+              "option": "value",
+              "value": 300
+            },
+            "User Scalar 0": {
+              "option": "none"
+            },
+            "User Scalar 1": {
+              "option": "none"
+            }
+          }
+        },
+        "material_orientation": {}
+      },
+      "zone_coil": {
+        "name": "zone_coil",
+        "general": {
+          "material": "aluminum"
+        },
+        "reference_frame": {
+          "frame_motion": false
+        },
+        "mesh_motion": {
+          "enable": false
+        },
+        "solid_motion": {
+          "enable": false
+        },
+        "sources": {
+          "enable": true,
+          "terms": {
+            "energy": [],
+            "uds-0": [
+              {
+                "option": "udf",
+                "udf": "source_uds0_coil::libudf"
+              }
+            ],
+            "uds-1": [
+              {
+                "option": "udf",
+                "udf": "source_uds1_coil::libudf"
+              }
+            ]
+          }
+        },
+        "fixed_values": {
+          "enable": true,
+          "variables": {
+            "Temperature": {
+              "option": "value",
+              "value": 300
+            },
+            "User Scalar 0": {
+              "option": "none"
+            },
+            "User Scalar 1": {
+              "option": "none"
+            }
+          }
+        },
+        "material_orientation": {}
+      }
+    }
+  },
+  "controls": {
+    "p_v_controls": {
+      "flow_courant_number": 200.0,
+      "explicit_pressure_under_relaxation": 0.5,
+      "explicit_momentum_under_relaxation": 0.5
+    },
+    "under_relaxation": {
+      "body-force": 1.0,
+      "density": 1,
+      "epsilon": 0.8,
+      "k": 0.8,
+      "temperature": 0.5,
+      "turb-viscosity": 1,
+      "uds-0": 0.4000000059604645,
+      "uds-1": 0.300000011920929,
+      "w-swirl": 0.9
+    },
+    "equations": {
+      "flow": true,
+      "ke": true,
+      "temperature": true,
+      "uds-0": false,
+      "uds-1": false,
+      "w-swirl": true
+    },
+    "limits": {
+      "min_pressure": 1,
+      "max_pressure": 50000000000.0,
+      "min_temperature": 1,
+      "max_temperature": 25000.0,
+      "min_tke": 1e-14,
+      "min_epsilon": 1e-20,
+      "max_turb_visc_ratio": 100000.0
+    },
+    "advanced": {
+      "multi_grid": {
+        "mg_controls": {
+          "epsilon": {
+            "cycle_type": "flexible-cycle",
+            "termination_criteria": 0.1,
+            "residual_reduction_tolerance": 0.7
+          },
+          "k": {
+            "cycle_type": "flexible-cycle",
+            "termination_criteria": 0.1,
+            "residual_reduction_tolerance": 0.7
+          },
+          "pressure-coupled": {
+            "cycle_type": "f-cycle",
+            "termination_criteria": 0.1,
+            "stabilization": "none"
+          },
+          "temperature": {
+            "cycle_type": "f-cycle",
+            "termination_criteria": 0.1,
+            "stabilization": "none"
+          },
+          "uds-0": {
+            "cycle_type": "flexible-cycle",
+            "termination_criteria": 0.1,
+            "residual_reduction_tolerance": 0.7
+          },
+          "uds-1": {
+            "cycle_type": "flexible-cycle",
+            "termination_criteria": 0.1,
+            "residual_reduction_tolerance": 0.7
+          },
+          "w-swirl": {
+            "cycle_type": "flexible-cycle",
+            "termination_criteria": 0.1,
+            "residual_reduction_tolerance": 0.7
+          }
+        },
+        "amg_controls": {
+          "scalar_parameters": {
+            "fixed_cycle_parameters": {
+              "pre_sweeps": 0,
+              "post_sweeps": 1,
+              "max_cycle": 30
+            },
+            "coarsening_parameters": {
+              "max_coarse_levels": 40,
+              "coarsen_by_interval": 2,
+              "conservative_coarsening": true,
+              "aggressive_coarsening": true,
+              "laplace_coarsening": false
+            },
+            "smoother_type": "Gauss-Seidel"
+          },
+          "coupled_parameters": {
+            "fixed_cycle_parameters": {
+              "pre_sweeps": 0,
+              "post_sweeps": 3,
+              "max_cycle": 10
+            },
+            "coarsening_parameters": {
+              "max_coarse_levels": 40,
+              "coarsen_by_interval": 4,
+              "conservative_coarsening": true,
+              "aggressive_coarsening": true,
+              "laplace_coarsening": false
+            },
+            "smoother_type": "ILU"
+          },
+          "flexible_cycle_parameters": {
+            "max_fine_relaxations": 30,
+            "max_coarse_relaxations": 50
+          },
+          "options": {
+            "verbosity": 0
+          }
+        }
+      },
+      "expert": {
+        "spatial_discretization_limiter": {
+          "limiter_type": "default",
+          "cell_to_limiting": "cell-to-face",
+          "limiter_filter": false
+        }
+      },
+      "relaxation_method": "gauss-seidel",
+      "anisotropic_solid_heat_transfer": {
+        "relaxation": 1,
+        "flux": "boundary-stabilized-implicit",
+        "gradient": "standard"
+      }
+    }
+  }
+}

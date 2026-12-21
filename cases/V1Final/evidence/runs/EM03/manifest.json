@@ -1,0 +1,25 @@
+{
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Yu14Match\\QWallR\\step5000",
+  "parent_hash": {
+    "step5000.cas.h5": "ee06e61fda7781e90cda0bfc9be605da0417a5e08d05bd5a54279085ed62b1d2",
+    "step5000.dat.h5": "0c8561911ece267a373e475e5c62e9cf469041ed5491211d262c6a7a9f7c9fd3"
+  },
+  "sources": {
+    "main_udf.c": "25fe83a02dee1276a282a2cf6fde4417560cad57c680722d2d67d0c8cd5c4a24",
+    "air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+  },
+  "runner_sha256": "013877198092b955de0d9af85f9fd4c8afa4293b2a9c32aca2b3d460f7aeb1a7",
+  "vars": {
+    "label": "EM03",
+    "inlet": "full",
+    "flow": 0.0018,
+    "power": 90.0,
+    "wall": "radiation",
+    "steps": 5000,
+    "refine": false,
+    "model": "em",
+    "viscous": "rans",
+    "damped": true
+  },
+  "interpretation": "Teacher accepted full-left-section mean inlet on 2026-12-21; prescribed 27 kW, no RF feedback"
+}

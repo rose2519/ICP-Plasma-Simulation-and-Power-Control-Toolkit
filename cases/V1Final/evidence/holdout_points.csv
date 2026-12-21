@@ -1,0 +1,6 @@
+﻿case,figure,panel_kW,flow_g_s,x_mm,r_mm,experimental_kind,experiment_K,single_T_K,difference_K,interpretation
+P90M20,Fig13,90,2,75,0,Te,10480.0,9413.332635995916,-1066.6673640040844,Different temperature definitions; conditional LTE comparison
+P90M20,Fig13,90,2,75,17,Te,8230.0,6150.064319103817,-2079.935680896183,Different temperature definitions; conditional LTE comparison
+P70M20A,Fig13,70,2,110,0,Tvib,8990.0,7166.220857002962,-1823.7791429970384,Different temperature definitions; conditional LTE comparison
+P70M20A,Fig13,70,2,110,17,Tvib,5990.0,5965.270300902481,-24.729699097519187,Different temperature definitions; conditional LTE comparison
+P90M20,Fig14,90,2,460,0,Ttr,6010.0,5664.454239702635,-345.5457602973647,Near-axis sample; original figure approximately +/-500 K

@@ -1,0 +1,43 @@
+{
+  "parent": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90FullR\\resumed400",
+  "rows": [
+    {
+      "level": 1,
+      "auxiliary_nodes": 11147,
+      "K_W_A2": 0.11841612632470275,
+      "required_peak_I_A": 503.33276509617116,
+      "linear_residual": 4.6379676591905904e-14,
+      "q_integral_W": 30000.0,
+      "q_difference_vs_stored_relative": 2.2580775083047268e-14,
+      "Fr_difference_vs_stored_relative": 2.1751595952479885e-14,
+      "Fx_difference_vs_stored_relative": 2.3262919690950453e-13,
+      "q_peak_Wm3": 810535251.598804,
+      "q_peak_x_mm": 72.28728318048894,
+      "q_peak_r_mm": 16.025610238728948,
+      "wall_distance_mm": 21.474389761271052,
+      "Fr_min_Nm3": -9824.942765885786,
+      "Fx_integral_N": 0.009565856966746255,
+      "interpretation": "Frozen sigma on original Fluent cells; enlarged auxiliary domain fixed, RF refinement only; not a recoupled CFD solution"
+    },
+    {
+      "level": 2,
+      "auxiliary_nodes": 44133,
+      "K_W_A2": 0.11728234448060328,
+      "required_peak_I_A": 505.7598013116998,
+      "linear_residual": 1.5689672894953564e-13,
+      "q_integral_W": 29999.999999999996,
+      "q_difference_vs_stored_relative": 0.008785297630028999,
+      "Fr_difference_vs_stored_relative": 0.02172617936446666,
+      "Fx_difference_vs_stored_relative": 0.12250022660007351,
+      "q_peak_Wm3": 808708432.4687505,
+      "q_peak_x_mm": 72.28728318048894,
+      "q_peak_r_mm": 16.025610238728948,
+      "wall_distance_mm": 21.474389761271052,
+      "Fr_min_Nm3": -9844.01141302778,
+      "Fx_integral_N": 0.009716425966166984,
+      "interpretation": "Frozen sigma on original Fluent cells; enlarged auxiliary domain fixed, RF refinement only; not a recoupled CFD solution"
+    }
+  ],
+  "stored_field_reconstruction_passed": true,
+  "limit": "RF sampling on the original CFD cells; does not establish RF-fluid nonlinear convergence or full mesh independence"
+}

@@ -1,0 +1,5 @@
+﻿case,area_average_h_MJkg,positive_mass_average_h_MJkg,near_axis_h_MJkg,paper_computed_MJkg,paper_experimental_MJkg,paper_experimental_halfwidth,reference
+G0AR,11.591812664398187,11.655253623030598,13.57088020420461,13.31,13.7,1.1,Fluent sensible enthalpy relative to material reference; not spectroscopic total enthalpy equivalence
+G1R,11.507045307798236,11.560650355860329,13.460808186764122,13.31,13.7,1.1,Fluent sensible enthalpy relative to material reference; not spectroscopic total enthalpy equivalence
+G2,11.46741979941887,11.520840501079222,13.439220556879892,13.31,13.7,1.1,Fluent sensible enthalpy relative to material reference; not spectroscopic total enthalpy equivalence
+G2R,11.48376480284152,11.537139268643154,13.455464774842163,13.31,13.7,1.1,Fluent sensible enthalpy relative to material reference; not spectroscopic total enthalpy equivalence

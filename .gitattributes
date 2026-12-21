@@ -8,3 +8,6 @@
 *.jou  text eol=lf
 *.png  binary
 *.pdf  binary
+
+# Published report fingerprint includes its original serialized HTML bytes.
+docs/V1_FINAL_REPORT.html -text

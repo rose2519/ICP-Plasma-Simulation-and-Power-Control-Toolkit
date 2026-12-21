@@ -1,0 +1,152 @@
+{
+  "draft": false,
+  "cases": 16,
+  "figures": 131,
+  "field_sources": [
+    {
+      "case": "G0A",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0A\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0A\\step5000.dat.h5",
+      "case_sha256": "515195ce851f5fcbc83b9b9f0d883ae1d22f383d38f9e70ae1f7a449cbb14144",
+      "data_sha256": "17b66cb6ca1d5a0b1825fa64f1ce3ff78465b559e2d32fe80275de7febad6e6e",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "G0AR",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0AR\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G0AR\\step5000.dat.h5",
+      "case_sha256": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+      "data_sha256": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "G1",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G1\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G1\\step5000.dat.h5",
+      "case_sha256": "31eefb33878edfd39acb7876f43e02b3e306c55bf70339a846a3fdf6f3075fad",
+      "data_sha256": "f4869778fd6884b45462cf2e5eaa9f8d6ce7adf3cfbd762e90bbb37ea2f78068",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "G1R",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G1R\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G1R\\step5000.dat.h5",
+      "case_sha256": "399c8ac63d2da2d759de73c60332c602377551fc90d7552c571f8efe72feef44",
+      "data_sha256": "b8aa46c0969462237943fd94ec6cf6d6bfa3139b7f7688e25fbab8459a1f4190",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "G2",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G2\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G2\\step5000.dat.h5",
+      "case_sha256": "648a7b17bab83fcc1fbc3dd3010c8cad5c36bd05bb121e35e4369a82b10e5cd1",
+      "data_sha256": "2e48e260a561572a7555733954a0a9de9e9a9808a2516a39ba25c2f996b181c2",
+      "passed_numeric_screen": false
+    },
+    {
+      "case": "G2R",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G2R\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\G2R\\step5000.dat.h5",
+      "case_sha256": "8ae071b68b018cfc73fd249fb06d9cd5cba0c17eca94245a16a3f2fdde14be4c",
+      "data_sha256": "d932cb71e7c525798492ce17f28c782e5a5781378c1008f6130140ea5f10bdd1",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "EM01",
+      "checkpoint": "step3000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM01\\step3000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM01\\step3000.dat.h5",
+      "case_sha256": "600ac756827caa7ea66639e3396efb51f7b7eb5739ba7d73c1382cb5a67e90e7",
+      "data_sha256": "7e24f44f523cc41b0b857037af5491b6ac0929b1ad6a6f31ef72794f2ab4ea27",
+      "passed_numeric_screen": false
+    },
+    {
+      "case": "EM02",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM02\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM02\\step5000.dat.h5",
+      "case_sha256": "c9ad8a018768a66c98e404be0f1d2baa305c514af000a49b6c12b856f284cc80",
+      "data_sha256": "062defc27c3ad1b49180326804ed9edbe1543e592af632e99aef260501635856",
+      "passed_numeric_screen": false
+    },
+    {
+      "case": "EM03",
+      "checkpoint": "step1000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM03\\step1000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EM03\\step1000.dat.h5",
+      "case_sha256": "fe85655d81fe99b633fe22077d7c14e8cd552f1524534c64b2182d9cacaf58f2",
+      "data_sha256": "b567de7417469f282c14c7291effba7d4074d163aced6df769f43a445c7b25df",
+      "passed_numeric_screen": false
+    },
+    {
+      "case": "C90Full",
+      "checkpoint": "resumed400",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90Full\\resumed400.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90Full\\resumed400.dat.h5",
+      "case_sha256": "bb593f611a49553a88ca6c703b14f13f03e45346ffce57e343b86cf34df143f0",
+      "data_sha256": "c485451913f354d28660307b0100cbff6420cc921301f99df6709517254a155e",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "C90FullR",
+      "checkpoint": "resumed400",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90FullR\\resumed400.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\C90FullR\\resumed400.dat.h5",
+      "case_sha256": "40229ff23753a1eb6adf6d4d17f9a32c4a1747c5ce3a85e869b0fad80961fc0a",
+      "data_sha256": "6d4bc3c31c30a86d5a0d2766469844b5711730ba06597f5f0185283e8e3a8d9f",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "EFullLTE",
+      "checkpoint": "checkpoint1000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\EFullLTE\\checkpoint1000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\Chamber15\\EFullLTE\\checkpoint1000.dat.h5",
+      "case_sha256": "18e5dab531bed6b0d901d14c2ea947fb21142dd3bebe911948b4eee91a518e05",
+      "data_sha256": "b27d67dc7241abf5e20d646b72e9faa307048c86b62655cb142cfe226b7afb0d",
+      "passed_numeric_screen": false
+    },
+    {
+      "case": "P90M20",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\P90M20\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\P90M20\\step5000.dat.h5",
+      "case_sha256": "ef3e9d3a7ba879979087fda9481dafb869cd225f0dc184b95f8cb5e88e8c880c",
+      "data_sha256": "039a98dff19940537e2cf25771f27dffb8cd6bd6c02f78f973628cc58b7c1b5b",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "P70M20A",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\P70M20A\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\P70M20A\\step5000.dat.h5",
+      "case_sha256": "f32a734b9f82045d02ad8a9b3eea2a420c2bce6e1541a18c44851fa972f8d1a7",
+      "data_sha256": "84fe9d2848a057022c33b74ea7c32577882c6b391b654093d7acff5ce11957f0",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "EMRepro",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EMRepro\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\EMRepro\\step5000.dat.h5",
+      "case_sha256": "7c392603fb1bb52cd7142252efe0b9e1d2e6eb38ff5dbc78bc4b5bf340359e42",
+      "data_sha256": "b607c738e6bc557d88f92952bc38f68a7e08b2b9535a1cd13db0180511c66713",
+      "passed_numeric_screen": true
+    },
+    {
+      "case": "PRepro",
+      "checkpoint": "step5000",
+      "case_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\PRepro\\step5000.cas.h5",
+      "data_path": "D:\\Research\\01_Fluent_ICP_Project\\v1\\experiments\\V1Final\\PRepro\\step5000.dat.h5",
+      "case_sha256": "cd9b554aa0b1ce98a91c62a53b08ccf26dc0ba8f71c7e47de31a172552c756dc",
+      "data_sha256": "1fa00dbf7df6c979a919555b2214339f711e7b687d60f6564b7e4f5656404b8f",
+      "passed_numeric_screen": true
+    }
+  ],
+  "sections": 14
+}

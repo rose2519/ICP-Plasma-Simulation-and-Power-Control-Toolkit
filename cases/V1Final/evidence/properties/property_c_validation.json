@@ -1,0 +1,7 @@
+{
+  "samples": 630,
+  "max_numerical_dH_over_cp_error": 4.089774185978001e-09,
+  "max_H_relative_error_vs_cantera": 1.1961897381547951e-05,
+  "source_sha256": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+  "note": "Compiled actual C callback with signature-only SDK stub; Fluent compilation and coupled runs are separate checks."
+}

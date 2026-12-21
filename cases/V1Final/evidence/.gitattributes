@@ -1,0 +1,2 @@
+# Raw numerical evidence is kept byte-for-byte, including its original newlines.
+* -text -whitespace

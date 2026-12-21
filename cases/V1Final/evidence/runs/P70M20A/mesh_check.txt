@@ -1,0 +1,16 @@
+/mesh/check
+ Domain Extents:
+   x-coordinate: min (m) = 0.000000e+00, max (m) = 8.160000e-01
+   y-coordinate: min (m) = 0.000000e+00, max (m) = 4.050000e-01
+ Volume statistics:
+   minimum volume (m3): 7.026814e-09
+   maximum volume (m3): 8.721870e-05
+     total volume (m3): 3.013069e-01
+   minimum 2d volume (m3): 5.260890e-07
+   maximum 2d volume (m3): 4.815847e-05
+ Face area statistics:
+   minimum face area (m2): 8.987165e-04
+   maximum face area (m2): 7.623739e-03
+ Checking mesh.............................
+Done.
+ 

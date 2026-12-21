@@ -1,0 +1,165 @@
+{
+  "files": [
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/post.py",
+      "restore": "v1/experiments/V1Final/post.py",
+      "sha256": "290543c2be4c09e82cd1b1652530371e7d66c97aa7916b2453d57b4b5ea3f069"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/extra.py",
+      "restore": "v1/experiments/V1Final/extra.py",
+      "sha256": "8bf12ece93bf89a227dd294449ef1ef284c64bc22a120ba90fb62908b0aff70b"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/convergence.py",
+      "restore": "v1/experiments/V1Final/convergence.py",
+      "sha256": "f77afe4774b86f7f3d8277329d2320b6408132e86bc20eea68d5dba67c30968f"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/flowfig.py",
+      "restore": "v1/experiments/V1Final/flowfig.py",
+      "sha256": "3ed63b05ee0f1c8d9ddc142d8bbb03686b38db689d55f3eb22969ff460801590"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/build_report.py",
+      "restore": "v1/experiments/V1Final/build_report.py",
+      "sha256": "33beaf1229f9c0d5dacef9a50ecc25b7b8d27f541418dc9e50f7048d92633c3b"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/print_report.py",
+      "restore": "v1/experiments/V1Final/print_report.py",
+      "sha256": "5f75b8b795e0b0abe57117365245ff5a603832bc4748ea16e5f4fde27f29303d"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/property_compare.py",
+      "restore": "v1/experiments/V1Final/property_compare.py",
+      "sha256": "9cb8aaff6c316b34508c2792755ddf8efa3a3bf817dbc17afbc3951f949c3390"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/frozen_rf.py",
+      "restore": "v1/experiments/V1Final/frozen_rf.py",
+      "sha256": "43abd2c658ad4450376cd706335a91544398e3542fc612a7ad2bfeeffefa6d53"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/physical_figures.py",
+      "restore": "v1/experiments/V1Final/physical_figures.py",
+      "sha256": "fa02218b801ff178d1698f67efbad38dab7b611ff7fdb9871846edcd36db6652"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/residuals.py",
+      "restore": "v1/experiments/V1Final/residuals.py",
+      "sha256": "ac401f909f4b26c22dd77e1cb76da980ca1280df59da0356905517ab5619352f"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/inlet_effect.py",
+      "restore": "v1/experiments/V1Final/inlet_effect.py",
+      "sha256": "69cf1759aa71787027c47fe231d82bd7a948729e5f5bb64b439c254831c2c814"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/digitize_more.py",
+      "restore": "v1/experiments/V1Final/digitize_more.py",
+      "sha256": "9b02a78a4c1c9ba5445946235dcc7065f3395cb11cddf00fc516abfb5f6a7a36"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/V1Final/organize_report_assets.py",
+      "restore": "v1/experiments/V1Final/organize_report_assets.py",
+      "sha256": "1c078952d346ba90e1ef99de7ae1903946060ccf2327ab1164bed50c551d1fb6"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Yu14Match/analyze.py",
+      "restore": "v1/experiments/Yu14Match/analyze.py",
+      "sha256": "d3304cb4052c06d124b0f7bf84b218fe76425abbf2ba47b024e80ae16a58f341"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/1.3/C90_18/SHA256SUMS.txt",
+      "restore": "v1/1.3/C90_18/SHA256SUMS.txt",
+      "sha256": "48dff4687cd4485375cbd3eceea5b56fe5b4c5fd19f598fd0207f33a243a2e40"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Chamber15/collect.py",
+      "restore": "v1/experiments/Chamber15/collect.py",
+      "sha256": "9838e63604db0a6bd9e63ac69a59b3afc443b5f51125c8778ef29df751373c68"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Chamber15/frozen_compare.py",
+      "restore": "v1/experiments/Chamber15/frozen_compare.py",
+      "sha256": "99216845ac62bbb3841d9cf573d4075962ef9ba5dead62224eb6e0c826d7d9f1"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Chamber15/fem.py",
+      "restore": "v1/experiments/Chamber15/fem.py",
+      "sha256": "d643f50258fcdc60cdbc00b54e59fd19126a039b9ec9ad0f520d870470982859"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Paper14/fujita2008_fig11_air_temperature.csv",
+      "restore": "v1/experiments/Paper14/fujita2008_fig11_air_temperature.csv",
+      "sha256": "a79d1176b9349df2ce6c08d61f2f7f7bc9cf0df7aab86f401a8d09909511e949"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Paper14/yu2014_experimental_temperature.csv",
+      "restore": "v1/experiments/Paper14/yu2014_experimental_temperature.csv",
+      "sha256": "673216ed348fa4c2e49bbb67c965e89da3d50b61de2ff7cc406baa2ea27649b1"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Paper14/fujita2009_fig4b_air_temperature.csv",
+      "restore": "v1/experiments/Paper14/fujita2009_fig4b_air_temperature.csv",
+      "sha256": "fd9d3d695bd273542484049bc3c633e8561c5645af31e42c6f8f689c116df11f"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/experiments/Paper14/fujita2009_fig4b_air_enthalpy.csv",
+      "restore": "v1/experiments/Paper14/fujita2009_fig4b_air_enthalpy.csv",
+      "sha256": "7edff4567065ea2d98c4d5b6e43358ff9577c051362ac0cb1fedbd53e1e2aa98"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/Chamber15/mpp_reference.csv",
+      "restore": "v1/RESULTS/Chamber15/mpp_reference.csv",
+      "sha256": "761aa610af8a69a8fa97f74f6e1ca69ed2f9b02234c3071bb597d3f84c3f9fa4"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/fujita2008_fig11_air_temperature.csv",
+      "restore": "v1/RESULTS/fujita2008_fig11_air_temperature.csv",
+      "sha256": "a79d1176b9349df2ce6c08d61f2f7f7bc9cf0df7aab86f401a8d09909511e949"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/Yu14Match/yu2014_fig12_computed.csv",
+      "restore": "v1/RESULTS/Yu14Match/yu2014_fig12_computed.csv",
+      "sha256": "e54326ca20909d5810adb6812c9147ae5ff4d27d4598ecd401edcdaf01cf263e"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/Yu14Match/yu2014_fig13_70_computed.csv",
+      "restore": "v1/RESULTS/Yu14Match/yu2014_fig13_70_computed.csv",
+      "sha256": "4082cf1cd81da0dced22d46463e2d85196b9b5d1412f504c1c5c80809d0c0bb2"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/V1Final/yu2014_fig13_calculated_90.csv",
+      "restore": "v1/RESULTS/V1Final/yu2014_fig13_calculated_90.csv",
+      "sha256": "d6964fc0faab923d196956c7519735180e6e6e73d75d25d485392f412297ca70"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/V1Final/yu2014_fig14_calculated_70.csv",
+      "restore": "v1/RESULTS/V1Final/yu2014_fig14_calculated_70.csv",
+      "sha256": "4b1aaea53ef1404267e289e6cb6f7378371ae0b2ad6e24688b6958a0df55724b"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/V1Final/yu2014_fig14_calculated_90.csv",
+      "restore": "v1/RESULTS/V1Final/yu2014_fig14_calculated_90.csv",
+      "sha256": "e138fedc0b1f4c754dd82371d57cd5c3c6a30f6f4036ed57b6d6a5d7bce3e8a2"
+    },
+    {
+      "snapshot": "analysis_snapshot/v1/RESULTS/V1Final/digitization_metadata.json",
+      "restore": "v1/RESULTS/V1Final/digitization_metadata.json",
+      "sha256": "80efb251a4e118cea7f36e93759609189602c6069ffd217e04718e56ede84184"
+    },
+    {
+      "snapshot": "../../src/udf/q01_prescribed/air_property_0_1atm.c",
+      "restore": "v1/experiments/V1Final/air_property_0_1atm.c",
+      "sha256": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+    },
+    {
+      "snapshot": "../../src/udf/air_property_0_1atm.c",
+      "restore": "v1/1.3/C90_18/air_property_0_1atm.c",
+      "sha256": "2b44c2482acf728c6f06acbf16e70c20a0fcfedd6bcbce617fe831b86498c828"
+    }
+  ],
+  "scope": "Analysis-only own project code and numeric figure/property data; no experimental C trial, third-party implementation, mesh, field, compiled library or original paper image included"
+}
