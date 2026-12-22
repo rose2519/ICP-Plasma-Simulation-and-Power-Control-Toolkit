@@ -1,6 +1,6 @@
 # ICP v1.6　冷态起跑与实时电磁耦合
 
-[先看问题复盘](00_REVIEW/REPORT.md) · [图文版](00_REVIEW/REPORT.html)，核对已验证方法和剩余问题。
+[先看问题复盘](00_REVIEW/REPORT.md) · [图文版](00_REVIEW/REPORT.html)，核对已验证方法和剩余问题。[39项CSV台账](00_REVIEW/ISSUE_REGISTER.csv)供执行者筛选。
 
 **当前为任务书阶段，尚无已验收的 v1.6 算例。** 本次没有启动 Fluent。原有 v1.5 结果保留。
 
