@@ -8,6 +8,7 @@
   - [`Extend27/README.md`](Extend27/README.md)：给其他 Agent 的最短导读、算例来源/区别、复算命令
   - [`Extend27/CASE_MATRIX.csv`](Extend27/CASE_MATRIX.csv)：工况矩阵
   - `analysis/`、`data/`、`figures/`、`logs/`、`code/`
+- **可直接打开查看的全实时场（不稳定，仅形态/失败证据）**：[`R3LiveCoupled_Unstable/`](R3LiveCoupled_Unstable/README.md)（已整理为一对 `R3LiveCoupled_Final.cas.h5` / `.dat.h5` + UDF + 冻结基准源，明确标注约 760 步极限环、严格验收未通过）。
 - **可直接运行的稳定入口**：不在本目录，而是已按 FINAL 规范打包到 [`../FINAL/07_Extend27_FrozenRF_Stable_27kW/`](../FINAL/07_Extend27_FrozenRF_Stable_27kW/README.md)（冻结 RF 热＋冻结力，Case+Data+UDF 齐全）。
 - **原始配对场**：本机 `../experiments/Extend27/`（不入 Git）。
 - **返回**：[v1 总体导览](../README.md) · [当前状态](../../docs/CURRENT_STATUS.md)。
