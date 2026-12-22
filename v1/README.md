@@ -1,6 +1,12 @@
 # v1 总体导览：版本、算例、UDF、报告怎么找
 
-> **一句话：要运行最新严格验收通过的稳定算例，直接进 [`FINAL/07_Extend27_FrozenRF_Stable_27kW/`](FINAL/07_Extend27_FrozenRF_Stable_27kW/README.md)——一个文件夹内已配齐 Case、Data、两份 UDF、冻结 RF 源与网格清单。** 它是 v1.5 的“冻结 RF 热＋冻结洛伦兹力”稳定分支（27 kW、单温 LTE、层流），不是全实时 σ(T) 反馈；全实时 R3 仍有约 760 步极限环、严格验收未通过，不要当稳定算例跑。
+> **一句话：要运行最新通过数值验收的冻结源算例，直接进 [`FINAL/07_Extend27_FrozenRF_Stable_27kW/`](FINAL/07_Extend27_FrozenRF_Stable_27kW/README.md)——一个文件夹内已配齐 Case、Data、两份 UDF、冻结 RF 源与网格清单。** 它是 v1.5 的“冻结 RF 热＋冻结洛伦兹力”稳定分支（27 kW、单温 LTE、层流），不是全实时 σ(T) 反馈；全实时 R3 仍有约 760 次稳态迭代的重复起伏、严格验收未通过，不要当稳定算例跑。
+
+## 最新复盘与 v1.6
+
+[后腔延伸与高流率点火复盘](1.6/00_REVIEW/REPORT.md) · [图文版](1.6/00_REVIEW/REPORT.html)记录问题、处理方法、证据和未解决项。[v1.6 入口](1.6/README.md)提供 29 页冷起与抗振荡任务书。v1.6 尚无已验收算例。旧 live_omega=0.2 试验存在写入缺口，需要重验。
+
+冻结分支恢复后腔并不等于完整实时反馈与高流率冷起已完成。持续振荡属于主线验收项。主线完成后，再执行两篇论文的独立对标。
 
 ## 快速入口
 
@@ -50,7 +56,7 @@
 | `04_Q01_Fine_Grid` | v1.4 | G2R/step5000 | 指定源，细网格 | 27 kW / 1.8 g/s | 网格研究 |
 | `05_Paper_90kW_2gs` | v1.4 | P90M20/step5000 | 指定源，2.0 g/s 论文工况 | 27 kW / 2.0 g/s | 初筛通过 |
 | `06_Paper_70kW_2gs` | v1.4 | P70M20A/step5000 | 指定源，2.0 g/s 论文工况 | 21 kW / 2.0 g/s | 初筛通过 |
-| **`07_Extend27_FrozenRF_Stable_27kW`** | **v1.5** | **R2Stabilized5000** | **冻结 RF 焦耳热＋冻结洛伦兹力（mode2，非实时 σ(T)）** | **27 kW / 1.8 g/s** | **严格验收通过（L5000=813.3 mm、RMSE 155.5 K、4/5 落棒）** |
+| **`07_Extend27_FrozenRF_Stable_27kW`** | **v1.5** | **R2Stabilized5000** | **冻结 RF 焦耳热＋冻结洛伦兹力（mode2，非实时 σ(T)）** | **27 kW / 1.8 g/s** | **主目标与数值验收通过，网格验证及局部温度对照未全通过** |
 
 > v1.5 另有两个“通过了但不同层级”的分支：`R1FrozenHeat`（冻结 RF 热、无力，RMSE 107.2 K、5/5 落棒）留在 `experiments/Extend27/R1FrozenHeat/`；`R3LiveCoupled`（全实时 σ(T) 反馈，RMSE 125.7 K、4/5 落棒）在 `experiments/Extend27/R3LiveCoupled/`，**严格验收未通过，不作稳定运行入口**。
 
