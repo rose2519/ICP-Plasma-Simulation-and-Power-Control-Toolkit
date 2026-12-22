@@ -77,7 +77,7 @@ G0AR 同源独立5000步已通过，规范指定源与正常电磁两对源已�
 
 ## 2026-12-22 Extend27 27 kW RF 分步恢复电磁验收（严格验收部分通过）
 
-任务书《恢复电磁后，热流能否深入后腔？》的 27 kW 单温 LTE/层流试验已完成并归档到 [docs/EXTEND27/README.md](EXTEND27/README.md) 与 [docs/EXTEND27/REPORT.html](EXTEND27/REPORT.html)；原始场仍在本地 `v1/experiments/Extend27/`。
+任务书《恢复电磁后，热流能否深入后腔？》的 27 kW 单温 LTE/层流试验已完成并归档到 [v1/1.5/Extend27/README.md](EXTEND27/README.md) 与 [v1/1.5/Extend27/REPORT.html](EXTEND27/REPORT.html)；原始场仍在本地 `v1/experiments/Extend27/`。
 
 R0 零改动对照与 G0AR 一致（I=560.59 A、K=0.085915 W/A²、旁路 RF q 峰 855.7 MW/m³）。R1（冻结 RF 热形状、无力）把 5000 K 连通区延伸到 813.3 mm，662 mm RMSE 107.2 K、5/5 落棒，原生热差≈0，壁损 84–110 mm 仅 1.04 W、110–249 mm 1145 W；R1Restart5000 同源重启 5000 步与 R1 末步关键量差 <2e-6 K，复算通过。R2 初轮冻结全量力周期振荡；2×2 与轴向/径向拆分指向径向力是触发因素，CFL2/pv URF0.2/body-force URF0.2 稳定化后的 R2Stabilized5000 在 5000 步内原生热差≈0、质量差 6.2e-13 kg/s、末 1000 步跨度≈0，L=813.3 mm，RMSE 155.5 K、4/5 落棒。
 

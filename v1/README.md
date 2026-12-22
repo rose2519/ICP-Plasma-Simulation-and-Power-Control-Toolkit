@@ -1,5 +1,7 @@
 # v1 从这里找算例、UDF 和报告
 
+> **最新内部迭代 v1.5（2026-12-22，Extend27）：** 27 kW 单温 LTE/层流从指定源恢复到 RF 电磁耦合的验收包，见 [v1.5/Extend27/README.md](1.5/Extend27/README.md) / [REPORT.html](1.5/Extend27/REPORT.html)。R1（冻结 RF 热、无力）与 R2（冻结 RF 热＋冻结洛伦兹力，稳定化后）通过下游/守恒/稳定验收；R3 全实时 σ(T) 反馈下游达标但仍有约 760 步极限环，严格验收未通过，未发布 `src/udf`。v1.4.0 仍是当前对外基线。
+
 **本轮已收尾归档，发布v1.4.0。** 打开 [START_HERE.html](START_HERE.html)。报告为 [HTML](RESULTS/V1Final/REPORT.html) / [PDF](RESULTS/V1Final/REPORT.pdf)，134页、131幅独立图、16组保存场、72,456条有效迭代记录。
 
 ## 六套本地配对场
