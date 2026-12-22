@@ -1,24 +1,62 @@
-# v1 从这里找算例、UDF 和报告
+# v1 总体导览：版本、算例、UDF、报告怎么找
 
-> **最新内部迭代 v1.5（2026-12-22，Extend27）：** 27 kW 单温 LTE/层流从指定源恢复到 RF 电磁耦合的验收包，见 [v1.5/Extend27/README.md](1.5/Extend27/README.md) / [REPORT.html](1.5/Extend27/REPORT.html)。R1（冻结 RF 热、无力）与 R2（冻结 RF 热＋冻结洛伦兹力，稳定化后）通过下游/守恒/稳定验收；R3 全实时 σ(T) 反馈下游达标但仍有约 760 步极限环，严格验收未通过，未发布 `src/udf`。v1.4.0 仍是当前对外基线。
+> **一句话：要运行最新严格验收通过的稳定算例，直接进 [`FINAL/07_Extend27_FrozenRF_Stable_27kW/`](FINAL/07_Extend27_FrozenRF_Stable_27kW/README.md)——一个文件夹内已配齐 Case、Data、两份 UDF、冻结 RF 源与网格清单。** 它是 v1.5 的“冻结 RF 热＋冻结洛伦兹力”稳定分支（27 kW、单温 LTE、层流），不是全实时 σ(T) 反馈；全实时 R3 仍有约 760 步极限环、严格验收未通过，不要当稳定算例跑。
 
-**本轮已收尾归档，发布v1.4.0。** 打开 [START_HERE.html](START_HERE.html)。报告为 [HTML](RESULTS/V1Final/REPORT.html) / [PDF](RESULTS/V1Final/REPORT.pdf)，134页、131幅独立图、16组保存场、72,456条有效迭代记录。
+## 快速入口
 
-## 六套本地配对场
+| 我想…… | 去哪里 |
+|---|---|
+| 运行最新稳定算例（v1.5） | [`FINAL/07_Extend27_FrozenRF_Stable_27kW/`](FINAL/07_Extend27_FrozenRF_Stable_27kW/README.md)（Case+Data+UDF+冻结源齐全） |
+| 看 v1.5 报告与算例来源/区别 | [`1.5/Extend27/README.md`](1.5/Extend27/README.md) · [`REPORT.html`](1.5/Extend27/REPORT.html) · [`REPORT.md`](1.5/Extend27/REPORT.md) · [`CASE_MATRIX.csv`](1.5/Extend27/CASE_MATRIX.csv) |
+| 运行 v1.4 对外基线（27 kW 指定源 Q01） | [`FINAL/01_Q01_Prescribed_Stable/`](FINAL/01_Q01_Prescribed_Stable/README.md) |
+| 看 v1.4 对外报告 | [`RESULTS/V1Final/REPORT.html`](RESULTS/V1Final/REPORT.html) · [`REPORT.pdf`](RESULTS/V1Final/REPORT.pdf) · 总入口 [`START_HERE.html`](START_HERE.html) |
+| 查最新状态/决策 | [`../docs/CURRENT_STATUS.md`](../docs/CURRENT_STATUS.md) · [`../docs/VERSION_HISTORY.md`](../docs/VERSION_HISTORY.md) |
+| 查原始试验、未归档配对场 | [`experiments/README.md`](experiments/README.md)（原始证据；仍在本机，二进制场不入 Git） |
+| 查 UDF 规范源 | [`../src/udf/README.md`](../src/udf/README.md)（目前仍为 v1.4 的 `q01_prescribed`、`c90_full_inlet`；R3 未通过，未发布新规范源） |
 
-以下均在`FINAL/`，每套自带同名前缀cas/dat、两份C、原生收支、完整迭代与哈希，不带libudf。
+## 目录地图（谁是谁）
 
-| 文件夹 | 来源 | 模型 | 沉积kW | 进气kg/s | 数值状态 |
-|---|---|---|---:|---:|---|
-| `01_Q01_Prescribed_Stable` | G0AR / step5000 | prescribed | 27 | 0.0018 | 通过初筛 |
-| `02_C90_FullInlet_EM_Stable` | C90FullR / resumed400 | em | 30 | 0.0018 | 通过初筛 |
-| `03_Q01_Medium_Grid` | G1R / step5000 | prescribed | 27 | 0.0018 | 通过初筛 |
-| `04_Q01_Fine_Grid` | G2R / step5000 | prescribed | 27 | 0.0018 | 通过初筛 |
-| `05_Paper_90kW_2gs` | P90M20 / step5000 | prescribed | 27 | 0.002 | 通过初筛 |
-| `06_Paper_70kW_2gs` | P70M20A / step5000 | prescribed | 21 | 0.002 | 通过初筛 |
+| 目录 | 是什么 | 状态/入口 |
+|---|---|---|
+| `1.0/` | 最早期 v1.0 工作台：旧 case、`main_udf_v1.c`、`air_property_0_1atm.c`、编译/运行日志与 `report/V1.0_REPORT.md` | 历史只读；[`1.0/README.md`](1.0/README.md) |
+| `1.1/` | v1.1 工作台：case、udf、run、diag、logs、report、dist | 历史只读；[`1.1/README.md`](1.1/README.md) |
+| `1.3/` | v1.3 C90 交付快照：`C90_18/` 可续算包、`output/` PDF、`C90.html`、`comparison.csv` 等 | 历史交付；[`1.3/README.md`](1.3/README.md) |
+| `v1.1.1/` | 朋友 R1/R2.1/R3.1 三版与 12 个旧试验的本地归档（目录名，不是正式标签，旧通道缺后腔体） | 仅历史比较；[`v1.1.1/README.md`](v1.1.1/README.md) |
+| `1.5/` | **最新内部迭代 v1.5**：`Extend27/` 验收包（报告、图、分析 JSON、关键 c90、脚本、算例矩阵） | 当前内部；[`1.5/README.md`](1.5/README.md) / [`Extend27/README.md`](1.5/Extend27/README.md) |
+| `FINAL/` | **可直接运行的交付算例包**：01–06 是 v1.4 六套配对场，07 是 v1.5 冻结 RF 稳定包；每包自带 Case+Data+两份 C+收支/哈希/README | 运行入口；[`FINAL/README.md`](FINAL/README.md) |
+| `RESULTS/` | 各阶段报告、图、CSV/JSON 数值证据；`V1Final/` 是 v1.4 对外报告，`V1.5_*` 见 `1.5/Extend27/` | 看结果；[`RESULTS/README.md`](RESULTS/README.md) |
+| `experiments/` | 全部原始试验目录（含 C90、Chamber15、Extend27、Mesh14/16、Paper14、Study14、UDS14、V15Audit、V1Final、Yu14Match、RFPlan）；保留配对场、日志、控制文件与失败现场 | 原始证据；[`experiments/README.md`](experiments/README.md) |
+| `mesh/` | 原始几何网格文件：`mesh/1/128.msh`、`128.scdoc` | 网格输入；[`mesh/README.md`](mesh/README.md) |
+| `reference/` | 第三方/公开参考项目（EHD corona、Ga75In25 3D MHD、Multiphysics thermal plasma 等）；只作参考 | 只读；[`reference/README.md`](reference/README.md) |
 
-01是正式指定热源基准（无RF/洛伦兹解）；02是正常RF对照（原物性，物理适用性仍有限制）；03/04是网格敏感性研究场，不能据初筛宣布严格稳态或网格无关。05/06为2.0 g/s论文独立工况。完整LTE RF失败试验保留在experiments，不作稳态交付。
+## 版本命名对照（别把目录名当文件名猜）
 
-规范源：`../src/udf/q01_prescribed`、`../src/udf/c90_full_inlet`；旧v1.3.0顶层源与`1.3/C90_18`保留。中/细网格与2.0 g/s组只用各包自己的两份C，禁止混装。Fluent242、2D、Double Precision、1个计算进程；新ASCII目录读取Case & Data后重新编译，不初始化，先20步建立UDF状态。复算配方：[cases/V1Final](../cases/V1Final/README.md)。
+| 名称 | 实际含义 | 能否直接运行 |
+|---|---|---|
+| v1.0 / `1.0/` | 最早 v1 工作台（早期 UDF/日志） | 历史参考，不建议 |
+| v1.1 / `1.1/` | v1.1 工作台（旧模型/试验） | 历史参考，不建议 |
+| v1.1.1 / `v1.1.1/` | 本地研究包归档（不是发布标签；B 组旧通道缺后腔体） | 不用于新算例 |
+| v1.3.0 / `1.3/` | C90 历史交付快照 | 可续算参考，优先用 `FINAL/` |
+| v1.4.0 / `FINAL/01–06` | 对外汇报基线（E19 之后迭代仅内部）；六套配对场，见下表 | 01/02 可运行初筛通过 |
+| v1.5 / `1.5/Extend27` + `FINAL/07` | 内部迭代：27 kW 从指定源分步恢复 RF 电磁的 Extend27；R1/R2 通过，R3 未通过 | `FINAL/07` 可运行（冻结 RF 稳定分支） |
 
-`experiments/V1Final`及`experiments/Chamber15/C90Full*`保留原始证据，`RESULTS/V1Final/figures`为自绘图，CSV/JSON为数值证据。旧`1.0/1.1/v1.1.1`是历史工作台；`v1.1.1/original`与`reference`保留，不按同名文件判断版本。唯一状态：[CURRENT_STATUS](../docs/CURRENT_STATUS.md)。整包为`RESULTS/V1Final/V1_FINAL_Fluent242.zip`。
+## FINAL/ 可运行算例总表
+
+| 文件夹 | 版本 | 来源 | 物理模型 | 功率/流量 | 状态 |
+|---|---|---|---|---:|---|
+| `01_Q01_Prescribed_Stable` | v1.4 | G0AR/step5000 | 指定 Q01 热源，无 RF/力 | 27 kW / 1.8 g/s | 初筛通过；v1.4 对外基准 |
+| `02_C90_FullInlet_EM_Stable` | v1.4 | C90FullR/resumed400 | 旧版全入口电磁（原物性、30 kW） | 30 kW / 1.8 g/s | 初筛通过；旧 RF 对照，物理适用性有限 |
+| `03_Q01_Medium_Grid` | v1.4 | G1R/step5000 | 指定源，中网格 | 27 kW / 1.8 g/s | 网格研究 |
+| `04_Q01_Fine_Grid` | v1.4 | G2R/step5000 | 指定源，细网格 | 27 kW / 1.8 g/s | 网格研究 |
+| `05_Paper_90kW_2gs` | v1.4 | P90M20/step5000 | 指定源，2.0 g/s 论文工况 | 27 kW / 2.0 g/s | 初筛通过 |
+| `06_Paper_70kW_2gs` | v1.4 | P70M20A/step5000 | 指定源，2.0 g/s 论文工况 | 21 kW / 2.0 g/s | 初筛通过 |
+| **`07_Extend27_FrozenRF_Stable_27kW`** | **v1.5** | **R2Stabilized5000** | **冻结 RF 焦耳热＋冻结洛伦兹力（mode2，非实时 σ(T)）** | **27 kW / 1.8 g/s** | **严格验收通过（L5000=813.3 mm、RMSE 155.5 K、4/5 落棒）** |
+
+> v1.5 另有两个“通过了但不同层级”的分支：`R1FrozenHeat`（冻结 RF 热、无力，RMSE 107.2 K、5/5 落棒）留在 `experiments/Extend27/R1FrozenHeat/`；`R3LiveCoupled`（全实时 σ(T) 反馈，RMSE 125.7 K、4/5 落棒）在 `experiments/Extend27/R3LiveCoupled/`，**严格验收未通过，不作稳定运行入口**。
+
+## 通用运行规则（所有 FINAL 包）
+
+- Fluent 2024 R2，2D、Double Precision、**单计算进程**；把目标文件夹复制到新的全 ASCII 工作目录（例如 `D:\ICP_Runs\xxx`）；Read Case & Data 后**重新编译**包内两份 C，**不初始化**，不复制 `libudf`。
+- 每个包的两份 C、Case、Data 必须成对使用；先跑 20 步建立 UDF 状态，再核对实际入口流量、P7/P20 和原生质量/能量收支；不要套旧 `control_state` / D3 流程。
+- 原始配对场与失败现场保留在 `experiments/`，二进制场、`libudf`、日志不进入 Git（`v1/` 除明确跟踪的说明/报告外均为本机原始资料）。
+- 唯一状态页是 [`docs/CURRENT_STATUS.md`](../docs/CURRENT_STATUS.md)；v1.4 对外基线不变，v1.5 仅作内部迭代追踪。
