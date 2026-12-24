@@ -1,8 +1,22 @@
 # v1 总体导览：版本、算例、UDF、报告怎么找
 
-> **一句话：要运行最新通过数值验收的冻结源算例，直接进 [`FINAL/07_Extend27_FrozenRF_Stable_27kW/`](FINAL/07_Extend27_FrozenRF_Stable_27kW/README.md)——一个文件夹内已配齐 Case、Data、两份 UDF、冻结 RF 源与网格清单。** 它是 v1.5 的“冻结 RF 热＋冻结洛伦兹力”稳定分支（27 kW、单温 LTE、层流），不是全实时 σ(T) 反馈；全实时 R3 仍有约 760 次稳态迭代的重复起伏、严格验收未通过，不要当稳定算例跑。
+> **一句话（2026-12-23 更新）：要运行最新 30 kW 全实时电磁全耦合稳定算例，直接进 [`1.7/01_BEST_FULL_COUPLED_30kW/`](1.7/01_BEST_FULL_COUPLED_30kW/README.md)（全截面 S00，新进程重启验证通过）；窄缝进气研究包为 [`1.7/02_BEST_SLOT_INLET/`](1.7/02_BEST_SLOT_INLET/README.md)（2.5 mm 外环，30 kW 稳态候选）；完整图文报告 [`1.7/04_REPORT/REPORT.pdf`](1.7/04_REPORT/REPORT.pdf)，2019 专项 [`1.7/05_COMPARISON_YU2019/REPORT.pdf`](1.7/05_COMPARISON_YU2019/REPORT.pdf)。** v1.6 的 27 kW 稳定包 [`1.6/01_LATEST_STABLE/`](1.6/01_LATEST_STABLE/README.md) 与冷起包 [`1.6/02_COLD_START_STEADY/`](1.6/02_COLD_START_STEADY/README.md) 保持不覆盖；v1.7 未做 S02/S03/S04 与 30 kW 冷起，详见 [1.7/STATUS.md](1.7/STATUS.md)。
 
-## 最新复盘与 v1.6
+## 收尾归档（2026-12-23）
+
+普通三匝后腔单温空气模型已跑通。推荐 S00 作稳态运行基准，S01 作窄缝对照，27 kW 辅助冷起包与 G0AR 指定热源包各自保留。归档索引、独立科研图件和新版开题可从本机工作台的“代表性算例与图组”进入。五匝装置按 v2 独立验证。
+
+## 最新交付：v1.7（窄缝进气与 30 kW 全耦合稳态）
+
+| 我想…… | 去哪里 |
+|---|---|
+| 运行 30 kW 全耦合稳定包（推荐） | [`1.7/01_BEST_FULL_COUPLED_30kW/`](1.7/01_BEST_FULL_COUPLED_30kW/README.md) |
+| 运行 2.5 mm 窄缝 30 kW 候选包 | [`1.7/02_BEST_SLOT_INLET/`](1.7/02_BEST_SLOT_INLET/README.md) |
+| 看 v1.7 总报告（35 图） | [`1.7/04_REPORT/REPORT.pdf`](1.7/04_REPORT/REPORT.pdf) · [`REPORT.html`](1.7/04_REPORT/REPORT.html) |
+| 看 2019 文献专项对标 | [`1.7/05_COMPARISON_YU2019/REPORT.pdf`](1.7/05_COMPARISON_YU2019/REPORT.pdf) |
+| 看状态/矩阵/入口 | [`1.7/STATUS.md`](1.7/STATUS.md) · [`1.7/CASE_MATRIX.csv`](1.7/CASE_MATRIX.csv) · [`1.7/00_START_HERE/README.md`](1.7/00_START_HERE/README.md) |
+
+## 上一轮回顾与 v1.6
 
 [项目问题总复盘（9类39项）](1.6/00_REVIEW/REPORT.md) · [图文版](1.6/00_REVIEW/REPORT.html)记录问题、处理方法、证据和未解决项。[v1.6 入口](1.6/README.md)提供 29 页冷起与抗振荡任务书。v1.6 尚无已验收算例。旧 live_omega=0.2 试验存在写入缺口，需要重验。
 

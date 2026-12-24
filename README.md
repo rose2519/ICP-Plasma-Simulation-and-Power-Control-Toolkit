@@ -1,5 +1,17 @@
 # ICP Plasma Simulation and Power Control Toolkit
 
+## 从哪里开始
+
+| 要找什么 | 入口 |
+|---|---|
+| 当前阶段、推荐基准、下一研究任务 | [项目状态](docs/CURRENT_STATUS.md) |
+| 目录与版本 | [目录地图](docs/REPO_LAYOUT.md) · [版本记录](docs/VERSION_HISTORY.md) |
+| 稳态续算与文件指纹 | [C90 算例](cases/C90/README.md) |
+| 历史试验和验证 | [历史状态](docs/STATUS_ARCHIVE.md) |
+| 新 Agent | [项目规则](AGENTS.md) |
+
+代码和可审查说明按提交追溯。Case/Data、原始论文和个人研究资料按本机档案和授权渠道访问。
+
 Ansys Fluent 二维轴对称空气等离子体研究，涵盖放电管与后腔的温度、流动、射频电磁场、焦耳热及洛伦兹力。当前单温研究采用老师认可的左侧全截面平均进气，主基准为 10 kPa、1.8 g/s，即 0.0018 kg/s。
 
 ## 当前进度与入口

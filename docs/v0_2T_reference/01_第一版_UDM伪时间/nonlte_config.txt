@@ -1,0 +1,18 @@
+# ============================================================
+# 2T 非平衡模型配置（热配置文件，UDF 每控制间隔回读）
+# TWO_T_ENABLE=0 时完全退回 LTE 基准行为（对照开关）
+# ============================================================
+TWO_T_ENABLE      1
+NE_MODE           0
+E_ION_EV          14.0
+SIGMA_EN          1.0e-19
+G_RATIO           2.0
+K_E_FACTOR        1.0
+Q_LOSS_FRAC       0.0
+EXCHANGE_SCALE    1.0
+TE_MIN            300.0
+TE_MAX            30000.0
+P_GAS             10132.5
+
+# v2: electron heat transport (face-neighbor diffusion)
+DIFFUSION_ENABLE  1

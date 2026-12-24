@@ -1,0 +1,6 @@
+metric,value
+Qeh_raw_unclamped,6.726870e+12
+Qeh_clamped_Te_phi,4.219704e+12
+relative_diff_pct,37.271
+Te_phi_gt_15000_frac,0.6383
+verdict,FAIL

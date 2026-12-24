@@ -1,5 +1,9 @@
 # 接手 ICP 项目
 
+跨 Agent 通用规则见授权私有知识库的 agent/START.md 与 agent/RULES.md。具体计算与发布要求以本页及算例说明为准。
+
+7. 本机 ICP 研究工作台见 dashboard-local/README.md，双击 dashboard-local/start.cmd。每次研究收尾同步更新 ICP-Research-Dashboard/data.js 的日期、分支状态、结论和下一步，必要时补 dashboard-local/links.json 与 extras.js，执行 README 的两项检查。目录为本机独立维护，禁止将本机路径和私有资料打进公开站点。
+
 1. 从 [唯一状态页](docs/CURRENT_STATUS.md) 读取当前标签、试验编号、结果和未解决问题。再查 `git status --short --branch`、`git log -5 --oneline --decorate`、`git tag --points-at HEAD`。实时提交数和标签数用 `git rev-list --count HEAD` 与 `git tag --list` 统计。
 2. 看 [目录地图](docs/REPO_LAYOUT.md) 和 [当前运行配方](cases/C90/README.md)。克隆仓库不含本机大文件。输入缺失就报告文件名和哈希，不能用 E19、未配置的裸网格或历史同名文件替代。流量以 kg/s 保存，须回读并检查实际通量。
 3. `v0/` 原样只读。`v1/reference/` 只作参考，禁止将第三方源码拷入 src。`v1/v1.1.1/original`、旧输入和已交付场保留。不要执行历史清理或覆盖脚本。可读取日志和算例，旧版代码按 `git show v1.0.0:src/udf/main_udf.c` 等方式取。

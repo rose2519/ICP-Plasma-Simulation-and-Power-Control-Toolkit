@@ -1,0 +1,6 @@
+check,value,status
+te_vs_m1_get_te_max_err_K,9.095e-13,PASS
+cold_qeh_zero,0.000e+00,PASS
+valid_zone_unchanged,True,PASS
+integral_change_pct,-38.41,INFO
+positive_frac,0.3617,INFO

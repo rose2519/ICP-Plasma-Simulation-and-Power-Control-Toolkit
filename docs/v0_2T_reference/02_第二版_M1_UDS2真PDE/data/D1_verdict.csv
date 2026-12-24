@@ -1,0 +1,8 @@
+metric,value
+hot_cells,1677
+Th_hot_mean,6321.31
+Te_hot_mean,7325.46
+median_Te_Th_err_K,2.98266
+Te_phi_gt15k_frac,0.857231
+phi_neg_frac,0
+verdict_core,PASS

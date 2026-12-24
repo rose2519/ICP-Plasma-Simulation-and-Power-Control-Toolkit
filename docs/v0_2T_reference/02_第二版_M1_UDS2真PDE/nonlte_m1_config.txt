@@ -1,0 +1,25 @@
+# M1 2T 模型热配置（每个 Gate 目录必须复制一份）
+TWO_T_ENABLE      1
+INEL_ENABLE       0
+E_ION_EV          14.0
+G_RATIO           2.0
+P_GAS             10132.5
+TE_MIN            300.0
+TE_MAX            15000.0
+SIGMA_FLOOR       1.0
+EXCHANGE_SCALE    1.0
+
+# 1=UDM7 raw qJ（默认物理口径）；0=UDM20 限幅源（仅 Gate 数值对照）
+Q_SOURCE_MODE     1
+
+# 电子-中性碰撞组分权重（和为 1；C 级工程假设）
+X_N2              0.74
+X_O2              0.20
+X_N               0.03
+X_O               0.03
+
+# O2 为 MDPI 2023 文献值；N2/N/O 为工程假设，正式报告必须标注
+Q_O2              5.0326598e-20
+Q_N2              1.0e-19
+Q_N               1.0e-19
+Q_O               1.0e-19
