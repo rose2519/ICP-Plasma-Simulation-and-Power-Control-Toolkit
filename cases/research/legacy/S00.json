@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "run_id": "S00",
+  "study": "v1",
+  "title": "全截面全耦合",
+  "parent_run": "Y19_EM30(final)",
+  "folder": "v1/1.7/01_BEST_FULL_COUPLED_30kW",
+  "execution": "已结束",
+  "numerical": "通过基准用途验收",
+  "physical": "部分吻合",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000
+  },
+  "checkpoint": {
+    "label": "交付保存场",
+    "sha256": {
+      "v1/1.7/01_BEST_FULL_COUPLED_30kW/ICP17_Air_10kPa_1p8gps_30kW_FullCoupled_Stable.cas.h5": "d34b32de0098659238e9022db5d2d2eb145fe7b4a317cf71757bff92c7fa3a03",
+      "v1/1.7/01_BEST_FULL_COUPLED_30kW/ICP17_Air_10kPa_1p8gps_30kW_FullCoupled_Stable.dat.h5": "28823865ef85fed6630622cb8b8b53c90cee1c9c0af57a4b719813bcc4aa2181",
+      "v1/1.7/01_BEST_FULL_COUPLED_30kW/main_udf.c": "8168d170ada3c7d482d1ea0f12937331642e40ec3bf1a2d7afa51f28318fbc59",
+      "v1/1.7/01_BEST_FULL_COUPLED_30kW/air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+    }
+  },
+  "datasets": [
+    {
+      "path": "v1/1.7/06_ANALYSIS/data/S00_section_x662.csv",
+      "quantity": "温度",
+      "coordinate": "径向 r，自对称轴",
+      "section_mm": 662,
+      "x": "r_mm",
+      "y": "T_K",
+      "units": [
+        "mm",
+        "K"
+      ]
+    }
+  ],
+  "evidence": "v1/Closeout20261223/data/provenance.json",
+  "parent_checkpoint": "Y19_EM30(final)",
+  "steps": "5000+8000",
+  "notes": "Tmax 11210.484 K @ (76.586; 2.765) mm; qmax 5.63149e8 @ (63.229; 19.153) mm wall 18.347 mm; heat gap 1.4e-4 W; mass gap 3.3e-13 kg/s; I 422.167 A"
+}

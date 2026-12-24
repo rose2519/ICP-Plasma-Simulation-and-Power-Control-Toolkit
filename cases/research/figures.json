@@ -1,0 +1,114 @@
+[
+  {
+    "figure_id": "01_temperature_G0AR",
+    "runs": [
+      "G0AR"
+    ],
+    "literature": [],
+    "inputs": [],
+    "caption": "v1/Closeout20261223/FIGURES.md",
+    "script": "v1/Closeout20261223/plot.py",
+    "script_sha256": "12d9629169d00ead0f9ae40494b7808210923581d17b4fc018171e4479c90ac2",
+    "outputs": [
+      "v1/Closeout20261223/figures/01_temperature_G0AR.png",
+      "v1/Closeout20261223/figures/01_temperature_G0AR.pdf"
+    ],
+    "sha256": {
+      "v1/Closeout20261223/figures/01_temperature_G0AR.png": "4d8bc259ea80b170f57d2949e1de62f2eabb73dc322d76d85b9348aed984062f",
+      "v1/Closeout20261223/figures/01_temperature_G0AR.pdf": "e21d7e33b6de32bfa5c696f4f862e7349c24897173f6ad9e1985cd6d7e6585e6"
+    }
+  },
+  {
+    "figure_id": "02_temperature_S00_S01",
+    "runs": [
+      "S00",
+      "S01"
+    ],
+    "literature": [],
+    "inputs": [],
+    "caption": "v1/Closeout20261223/FIGURES.md",
+    "script": "v1/Closeout20261223/plot.py",
+    "script_sha256": "12d9629169d00ead0f9ae40494b7808210923581d17b4fc018171e4479c90ac2",
+    "outputs": [
+      "v1/Closeout20261223/figures/02_temperature_S00_S01.png",
+      "v1/Closeout20261223/figures/02_temperature_S00_S01.pdf"
+    ],
+    "sha256": {
+      "v1/Closeout20261223/figures/02_temperature_S00_S01.png": "eeeaf1c7709c00b9c35cf99b12ca5f79a475a038b9d642d4bdc21a0d30ef0256",
+      "v1/Closeout20261223/figures/02_temperature_S00_S01.pdf": "47102da2a75255dc7d181ceea31d33cba4738721818b8d6e222ed26d12f0a02d"
+    }
+  },
+  {
+    "figure_id": "03_joule_S00_S01",
+    "runs": [
+      "S00",
+      "S01"
+    ],
+    "literature": [],
+    "inputs": [],
+    "caption": "v1/Closeout20261223/FIGURES.md",
+    "script": "v1/Closeout20261223/plot.py",
+    "script_sha256": "12d9629169d00ead0f9ae40494b7808210923581d17b4fc018171e4479c90ac2",
+    "outputs": [
+      "v1/Closeout20261223/figures/03_joule_S00_S01.png",
+      "v1/Closeout20261223/figures/03_joule_S00_S01.pdf"
+    ],
+    "sha256": {
+      "v1/Closeout20261223/figures/03_joule_S00_S01.png": "01cd7c1f5a6e7c666281982b324a54f8de9ae8b138448258062d203014a3635b",
+      "v1/Closeout20261223/figures/03_joule_S00_S01.pdf": "73063727ad578b6edf3f24d2eb7914e969d2fa0662ab507d988b0415c59f9cf4"
+    }
+  },
+  {
+    "figure_id": "04_yu2014_radial_temperature",
+    "runs": [
+      "G0AR"
+    ],
+    "literature": [
+      "LIT-Y14"
+    ],
+    "inputs": [
+      "v1/Closeout20261223/data/y14_G0AR_profile_x662.csv",
+      "v1/Closeout20261223/data/y14_fig12_points.csv",
+      "v1/Closeout20261223/data/yu2014_fig12_computed.csv"
+    ],
+    "caption": "v1/Closeout20261223/FIGURES.md",
+    "script": "v1/Closeout20261223/plot.py",
+    "script_sha256": "12d9629169d00ead0f9ae40494b7808210923581d17b4fc018171e4479c90ac2",
+    "outputs": [
+      "v1/Closeout20261223/figures/04_yu2014_radial_temperature.png",
+      "v1/Closeout20261223/figures/04_yu2014_radial_temperature.pdf"
+    ],
+    "sha256": {
+      "v1/Closeout20261223/data/y14_G0AR_profile_x662.csv": "cafdd867fe8dcd8131db84e813070218f44c2adf965bb8670dcf39e2bcee3765",
+      "v1/Closeout20261223/data/y14_fig12_points.csv": "a84e3660704e83b5006c9ec4b83e76491fc55ff34f8d899e765039d11fa2a5fd",
+      "v1/Closeout20261223/data/yu2014_fig12_computed.csv": "e54326ca20909d5810adb6812c9147ae5ff4d27d4598ecd401edcdaf01cf263e",
+      "v1/Closeout20261223/figures/04_yu2014_radial_temperature.png": "4bc9c236b30e046f0c5f946fea1a1425eb627e2784092adf83ef1324cec61fd9",
+      "v1/Closeout20261223/figures/04_yu2014_radial_temperature.pdf": "a940aef6a8422ed621b7e8306d9cc2f0acd32e8cb46b5014a74fa150742d1d21"
+    }
+  },
+  {
+    "figure_id": "05_yu2019_peak_comparison",
+    "runs": [
+      "S00",
+      "S01"
+    ],
+    "literature": [
+      "LIT-Y19"
+    ],
+    "inputs": [
+      "v1/Closeout20261223/data/Y2019_BENCHMARK_MATRIX.csv"
+    ],
+    "caption": "v1/Closeout20261223/FIGURES.md",
+    "script": "v1/Closeout20261223/plot.py",
+    "script_sha256": "12d9629169d00ead0f9ae40494b7808210923581d17b4fc018171e4479c90ac2",
+    "outputs": [
+      "v1/Closeout20261223/figures/05_yu2019_peak_comparison.png",
+      "v1/Closeout20261223/figures/05_yu2019_peak_comparison.pdf"
+    ],
+    "sha256": {
+      "v1/Closeout20261223/data/Y2019_BENCHMARK_MATRIX.csv": "3a1f527ac98acc4368e2e94c1b7723200f90ed4f5359df63a27c95920e881c8a",
+      "v1/Closeout20261223/figures/05_yu2019_peak_comparison.png": "8c332d139f9cdc1f4d7eae7570b04884866448045dfece6aead6927a440d2c7c",
+      "v1/Closeout20261223/figures/05_yu2019_peak_comparison.pdf": "0bd24e6ccc2a9e65268417305f8f7a0d5da3d137b3e80a0df343e0e2176932d2"
+    }
+  }
+]

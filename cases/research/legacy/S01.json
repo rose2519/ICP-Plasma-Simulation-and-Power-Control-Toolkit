@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "run_id": "S01",
+  "study": "v1",
+  "title": "窄缝全耦合",
+  "parent_run": "S01_100_cfl2_fail",
+  "folder": "v1/1.7/02_BEST_SLOT_INLET",
+  "execution": "已结束",
+  "numerical": "通过基准用途验收",
+  "physical": "部分吻合",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000
+  },
+  "checkpoint": {
+    "label": "交付保存场",
+    "sha256": {
+      "v1/1.7/02_BEST_SLOT_INLET/ICP17_Air_10kPa_1p8gps_30kW_Slot2p5mm_Stable.cas.h5": "ebc3544a81468aa80c9353552d932afe7997fcfb281586287d8be458eb63ec62",
+      "v1/1.7/02_BEST_SLOT_INLET/ICP17_Air_10kPa_1p8gps_30kW_Slot2p5mm_Stable.dat.h5": "d648bdd82a29404051330ddb951bbbeb4d77bd2f8c886780290612fe26e95200",
+      "v1/1.7/02_BEST_SLOT_INLET/main_udf.c": "8168d170ada3c7d482d1ea0f12937331642e40ec3bf1a2d7afa51f28318fbc59",
+      "v1/1.7/02_BEST_SLOT_INLET/air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124"
+    }
+  },
+  "datasets": [
+    {
+      "path": "v1/1.7/06_ANALYSIS/data/S01_section_x662.csv",
+      "quantity": "温度",
+      "coordinate": "径向 r，自对称轴",
+      "section_mm": 662,
+      "x": "r_mm",
+      "y": "T_K",
+      "units": [
+        "mm",
+        "K"
+      ]
+    }
+  ],
+  "evidence": "v1/Closeout20261223/data/provenance.json",
+  "parent_checkpoint": "S01_100_cfl2_fail/step1000",
+  "steps": "12000",
+  "notes": "Converged: Tmax ~8938 K; I ~439.3 A; qmax ~3.1e8 @ r=25.50 mm (wall 12.00 mm); P7=P20=30000 W; P_aux=0"
+}

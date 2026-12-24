@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "run_id": "G0AR",
+  "study": "v1",
+  "title": "27 kW 指定源",
+  "parent_run": null,
+  "folder": "v1/FINAL/01_Q01_Prescribed_Stable",
+  "execution": "已结束",
+  "numerical": "通过基准用途验收",
+  "physical": "部分吻合",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 27000
+  },
+  "checkpoint": {
+    "label": "交付保存场",
+    "sha256": {
+      "v1/FINAL/01_Q01_Prescribed_Stable/Q01_Prescribed_Coarse.cas.h5": "10d9b1be38a971c4a7400d35b3a9a18e7c4898ed0132f4932144e5d13ff7c894",
+      "v1/FINAL/01_Q01_Prescribed_Stable/Q01_Prescribed_Coarse.dat.h5": "8a7c95a93acbd591330dfa4dac9529072d81adee69160227a019bdb0998cba80"
+    }
+  },
+  "datasets": [
+    {
+      "path": "v1/Closeout20261223/data/y14_G0AR_profile_x662.csv",
+      "quantity": "温度",
+      "coordinate": "径向 r，自对称轴",
+      "section_mm": 662,
+      "x": "r_mm",
+      "y": "T_K",
+      "units": [
+        "mm",
+        "K"
+      ]
+    }
+  ],
+  "evidence": "v1/Closeout20261223/data/provenance.json"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "run_id": "S01_100_cfl05_fail",
+  "study": "v1",
+  "title": "100% slot CFL 0.5 damping",
+  "parent_run": "S01_T75",
+  "folder": "v1/experiments/Slot17/S01_100_cfl05_fail",
+  "execution": "异常停止",
+  "numerical": "未通过",
+  "physical": "未开展",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000,
+    "slot_outer_fraction": 1.0
+  },
+  "checkpoint": {},
+  "datasets": [],
+  "evidence": "v1/1.7/CASE_MATRIX.csv",
+  "notes": "CFL 0.5 worsened oscillation: I up to 571 A; Hout 22->74->21 kW; qmax 1.14e9; mass gap -2.4e-4 kg/s",
+  "steps": "1000"
+}

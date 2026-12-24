@@ -1,0 +1,11 @@
+﻿run_id,study,title,execution,numerical,physical,folder
+G0AR,v1,27 kW 指定源,已结束,通过基准用途验收,部分吻合,v1/FINAL/01_Q01_Prescribed_Stable
+S00,v1,全截面全耦合,已结束,通过基准用途验收,部分吻合,v1/1.7/01_BEST_FULL_COUPLED_30kW
+S01,v1,窄缝全耦合,已结束,通过基准用途验收,部分吻合,v1/1.7/02_BEST_SLOT_INLET
+S01_100_cfl05_fail,v1,100% slot CFL 0.5 damping,异常停止,未通过,未开展,v1/experiments/Slot17/S01_100_cfl05_fail
+S01_100_cfl2_fail,v1,100% slot intermediate CFL2,异常停止,未通过,未开展,v1/experiments/Slot17/S01_100_cfl2_fail
+S01_direct_fail,v1,direct switch failure,异常停止,未通过,未开展,v1/experiments/Slot17/S01_direct_fail
+S01_T25,v1,staged transition 25%,已结束,过程记录,未开展,v1/experiments/Slot17/S01_T25
+S01_T50,v1,staged transition 50%,已结束,过程记录,未开展,v1/experiments/Slot17/S01_T50
+S01_T75,v1,staged transition 75%,已结束,过程记录,未开展,v1/experiments/Slot17/S01_T75
+S01_T875,v1,staged transition 87.5%,已结束,过程记录,未开展,v1/experiments/Slot17/S01_T875

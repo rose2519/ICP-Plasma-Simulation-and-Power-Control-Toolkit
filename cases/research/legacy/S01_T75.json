@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "run_id": "S01_T75",
+  "study": "v1",
+  "title": "staged transition 75%",
+  "parent_run": "S01_T50",
+  "folder": "v1/experiments/Slot17/S01_T75",
+  "execution": "已结束",
+  "numerical": "过程记录",
+  "physical": "未开展",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000,
+    "slot_outer_fraction": 0.75
+  },
+  "checkpoint": {},
+  "datasets": [],
+  "evidence": "v1/1.7/CASE_MATRIX.csv",
+  "notes": "Tmax 11216.3 K; I 424.10 A; Hout 26987.0 W; heat gap -374 W",
+  "steps": "1000"
+}

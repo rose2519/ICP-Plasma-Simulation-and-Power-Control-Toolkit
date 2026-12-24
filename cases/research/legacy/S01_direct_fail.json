@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "run_id": "S01_direct_fail",
+  "study": "v1",
+  "title": "direct switch failure",
+  "parent_run": "S00",
+  "folder": "v1/experiments/Slot17/S01_direct_fail",
+  "execution": "异常停止",
+  "numerical": "未通过",
+  "physical": "未开展",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000,
+    "slot_outer_fraction": 1.0
+  },
+  "checkpoint": {},
+  "datasets": [],
+  "evidence": "v1/1.7/CASE_MATRIX.csv",
+  "notes": "Instability after ~600 steps: Hout 27.7->19.6 kW; heat gap +1.8 kW; Tmax 11210->11655->10670 K",
+  "steps": "1020"
+}
