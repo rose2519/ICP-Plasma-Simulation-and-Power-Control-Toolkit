@@ -65,6 +65,6 @@ Zotero 收录条目并维护真实作者、DOI 和 PDF。Obsidian 主要记理�
 
 X: 是示例，替换为已授权的独立备份盘下的现有父目录。backup 会创建新目录且对每个选定文件回读 SHA-256。文件范围包含关键场、代表性失败现场、图件和论文原件。全量生产档案应按各专项另行备份。完整 Git 历史用 git bundle create <新文件> --all 打包，再用 git bundle verify 校验。bundle 保存提交对象；未提交研究资料另按文件备份。
 
-同步前在对应仓库核对目标分支、变更及文件权限。用 git diff --cached --check 核对已暂存差异，按授权同步指定分支，再用 --verify-remote 比较本地 HEAD 与远端对象。当前工作树含历史未提交变更。主仓当前分支尚无上游设置。私库、实验原件和本机路径按各自授权范围处理。
+同步前在对应仓库核对目标分支、变更及文件权限。用 git diff --cached --check 核对已暂存差异，按授权同步指定分支，再用 --verify-remote 比较本地 HEAD 与远端对象。主仓当前发布分支为 `codex/chamber15-single-temperature`，已设置上游并核验远端 HEAD；历史 `main` 分支保持原地未覆盖。私库 `agent-kb` 在 `main` 发布，`.obsidian/` 与 `notes/local/` 不进入仓库。实验原件和本机路径按各自授权范围处理。
 
 本机 EnvArchive 中的 ICP_verified_20261224_162056 含关键场证据和两个验证通过的 Git bundle。Zotero 基线备份同在 EnvArchive，目录名为 Zotero_before_ICP_20261224_160107。
