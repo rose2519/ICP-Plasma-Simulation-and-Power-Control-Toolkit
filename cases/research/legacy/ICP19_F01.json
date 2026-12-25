@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "run_id": "ICP19_F01",
+  "study": "v1",
+  "title": "全截面 27 kW · Yu 2014",
+  "parent_run": "H12_T02L3",
+  "folder": "v1/experiments/ICP19/F01",
+  "execution": "已结束",
+  "numerical": "通过基准用途验收",
+  "physical": "部分吻合",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 27000,
+    "panel_power_W": 90000,
+    "frequency_Hz": 1760000
+  },
+  "checkpoint": {
+    "label": "final",
+    "step": 6000,
+    "sha256": {
+      "v1/experiments/ICP19/F01/final.cas.h5": "9a5529f807304982df555b941c9b7215bac832db6d5e1222ee766a5faed969eb",
+      "v1/experiments/ICP19/F01/final.dat.h5": "ab38c14e183110a57eb98be260938fbb2bf87f5f855cd27fc357f273af4bde10",
+      "v1/experiments/ICP19/F01/final.txt": "a3b666af0d1a8b7f32f2d40ead1ffb7ffe95265aec04ff4ca3fbe26e0dacba1f",
+      "v1/experiments/ICP19/F01/main_udf.c": "bf7e3f199ae6263319e471ebf6ffb15c95e79d1fc83623b0ba5ef5b727c5647d",
+      "v1/experiments/ICP19/F01/air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+      "v1/experiments/ICP19/F01/mesh_manifest.csv": "7943ae593a9feaa5c56451cb2cc5e596362a7df0f1899e647c2d05c3884f20f3",
+      "v1/experiments/ICP19/F01/control.txt": "79bb0b38cf5bd977a1f4e85ea382b6cceb7f301f55ec641bc4961637e5197289",
+      "v1/experiments/ICP19/F01/state_final/udf_state.txt": "e8cde5a013889da8025524e19efcc4ccc26cd8a5d2574d4462a06eb5b55225a8",
+      "v1/experiments/ICP19/F01/commits.csv": "fcce61fee0d0b07a99a25460a5738984ff69cd12e0808a12c9a6f34579036e21",
+      "v1/experiments/ICP19/F01/refresh.csv": "db20df1bc2ae53cca001f04777543836031691c25e4c2f6fd326e15072185c99",
+      "v1/experiments/ICP19/F01/balances.jsonl": "58155eb34b879342b09e6dd54792e1a1543ab5aa20fce98f906607a266782269",
+      "v1/experiments/ICP19/F01/readback.json": "cbb2193c682c2f681c102f53459f5bcfca0b438e87d3970feda2759517fb398d",
+      "v1/experiments/ICP19/F01/restore_state_consumed.txt": "1b55bc22a00333ad8e251306bae11f30d4c84506e6c757d05e53d4243f33547a"
+    }
+  },
+  "evidence": "v1/1.9/data/acceptance.json",
+  "parent_checkpoint": "H12_T02L3/final",
+  "steps": "6000",
+  "datasets": [
+    {
+      "path": "v1/1.9/data/figures/profile.csv",
+      "quantity": "温度",
+      "coordinate": "径向 r，自对称轴",
+      "section_mm": 662,
+      "x": "r_mm",
+      "y": "T_K",
+      "units": [
+        "mm",
+        "K"
+      ]
+    }
+  ],
+  "notes": "全截面，实时耦合，辅助功率 0 W。Tmax 11124.18 K，Yu 2014 图 12 五点 RMSE 94.58 K。"
+}

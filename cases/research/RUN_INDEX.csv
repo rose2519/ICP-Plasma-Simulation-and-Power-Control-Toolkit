@@ -1,5 +1,7 @@
 ﻿run_id,study,title,execution,numerical,physical,folder
 G0AR,v1,27 kW 指定源,已结束,通过基准用途验收,部分吻合,v1/FINAL/01_Q01_Prescribed_Stable
+ICP19_F01,v1,全截面 27 kW · Yu 2014,已结束,通过基准用途验收,部分吻合,v1/experiments/ICP19/F01
+ICP19_R01,v1,全截面 · 独立重启,已结束,通过基准用途验收,部分吻合,v1/experiments/ICP19/R01
 S00,v1,全截面全耦合,已结束,通过基准用途验收,部分吻合,v1/1.7/01_BEST_FULL_COUPLED_30kW
 S01,v1,窄缝全耦合,已结束,通过基准用途验收,部分吻合,v1/1.7/02_BEST_SLOT_INLET
 S01_100_cfl05_fail,v1,100% slot CFL 0.5 damping,异常停止,未通过,未开展,v1/experiments/Slot17/S01_100_cfl05_fail

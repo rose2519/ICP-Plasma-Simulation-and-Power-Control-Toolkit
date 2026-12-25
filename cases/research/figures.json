@@ -110,5 +110,100 @@
       "v1/Closeout20261223/figures/05_yu2019_peak_comparison.png": "8c332d139f9cdc1f4d7eae7570b04884866448045dfece6aead6927a440d2c7c",
       "v1/Closeout20261223/figures/05_yu2019_peak_comparison.pdf": "0bd24e6ccc2a9e65268417305f8f7a0d5da3d137b3e80a0df343e0e2176932d2"
     }
+  },
+  {
+    "figure_id": "ICP19_temperature",
+    "runs": [
+      "ICP19_F01"
+    ],
+    "literature": [],
+    "description": "温度场与后腔近轴区",
+    "inputs": [
+      "v1/experiments/ICP19/F01/final.cas.h5",
+      "v1/experiments/ICP19/F01/final.dat.h5"
+    ],
+    "caption": "v1/1.9/结果.html",
+    "script": "v1/experiments/ICP19/figures.py",
+    "script_sha256": "c4737d6b5575f3585a8c4a8cd3bc3e93feb3121aa43798e4037356140b6251d0",
+    "outputs": [
+      "v1/1.9/data/figures/temperature.png",
+      "v1/1.9/data/figures/temperature.pdf"
+    ],
+    "sha256": {
+      "v1/1.9/data/figures/temperature.png": "b0262dce469e20de3e36d922ccc912cada50e1fd307ad1761d321b04d1523c78",
+      "v1/1.9/data/figures/temperature.pdf": "6b2afb063490cf360ef176d26c6c180e8745b8d05e3f2b859741650eea96040d"
+    }
+  },
+  {
+    "figure_id": "ICP19_heating",
+    "runs": [
+      "ICP19_F01"
+    ],
+    "literature": [],
+    "description": "实时射频体积热源",
+    "inputs": [
+      "v1/experiments/ICP19/F01/final.cas.h5",
+      "v1/experiments/ICP19/F01/final.dat.h5"
+    ],
+    "caption": "v1/1.9/结果.html",
+    "script": "v1/experiments/ICP19/figures.py",
+    "script_sha256": "c4737d6b5575f3585a8c4a8cd3bc3e93feb3121aa43798e4037356140b6251d0",
+    "outputs": [
+      "v1/1.9/data/figures/heating.png",
+      "v1/1.9/data/figures/heating.pdf"
+    ],
+    "sha256": {
+      "v1/1.9/data/figures/heating.png": "af1e8ecf251491d43dd1b0365c61403e4e776d070539ad97f349a41da55f3725",
+      "v1/1.9/data/figures/heating.pdf": "4518c331fcbb8db32b9b84a34014ea5b5ebe7f062f36048e94d38a41a385c849"
+    }
+  },
+  {
+    "figure_id": "ICP19_Yu14",
+    "runs": [
+      "ICP19_F01"
+    ],
+    "literature": [
+      "LIT-Y14"
+    ],
+    "description": "Yu 2014 图 12 五点对照",
+    "inputs": [
+      "v1/experiments/ICP19/F01/final.cas.h5",
+      "v1/experiments/ICP19/F01/final.dat.h5",
+      "v1/experiments/Paper14/yu2014_experimental_temperature.csv"
+    ],
+    "caption": "v1/1.9/结果.html",
+    "script": "v1/experiments/ICP19/figures.py",
+    "script_sha256": "c4737d6b5575f3585a8c4a8cd3bc3e93feb3121aa43798e4037356140b6251d0",
+    "outputs": [
+      "v1/1.9/data/figures/Yu14.png",
+      "v1/1.9/data/figures/Yu14.pdf"
+    ],
+    "sha256": {
+      "v1/1.9/data/figures/Yu14.png": "615790395e28baebd188e5b85869fe3cfb2316fb5855c56248e1a0eb1ad4e8cb",
+      "v1/1.9/data/figures/Yu14.pdf": "b32314f6b8f9d854cc596888eb89a17f56fbad58c238579aad729ffb6d421d6b"
+    }
+  },
+  {
+    "figure_id": "ICP19_convergence",
+    "runs": [
+      "ICP19_F01"
+    ],
+    "literature": [],
+    "description": "长跑监控量相对波动",
+    "inputs": [
+      "v1/experiments/ICP19/F01/commits.csv",
+      "v1/1.9/data/provenance.json"
+    ],
+    "caption": "v1/1.9/结果.html",
+    "script": "v1/experiments/ICP19/figures.py",
+    "script_sha256": "c4737d6b5575f3585a8c4a8cd3bc3e93feb3121aa43798e4037356140b6251d0",
+    "outputs": [
+      "v1/1.9/data/figures/convergence.png",
+      "v1/1.9/data/figures/convergence.pdf"
+    ],
+    "sha256": {
+      "v1/1.9/data/figures/convergence.png": "2ceaa403c91a9b8d0739d946941abd40e8899f3c935afad96fa256da6060b5c8",
+      "v1/1.9/data/figures/convergence.pdf": "c3faa233e63eb6b6b106ca254122e8b7fbe30b9335b0a4f3e49a741ed91db9a1"
+    }
   }
 ]

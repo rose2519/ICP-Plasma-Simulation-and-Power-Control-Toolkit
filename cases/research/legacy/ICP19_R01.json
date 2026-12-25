@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run_id": "ICP19_R01",
+  "study": "v1",
+  "title": "全截面 · 独立重启",
+  "parent_run": "ICP19_F01",
+  "folder": "v1/experiments/ICP19/R01",
+  "execution": "已结束",
+  "numerical": "通过基准用途验收",
+  "physical": "部分吻合",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 27000,
+    "panel_power_W": 90000,
+    "frequency_Hz": 1760000
+  },
+  "checkpoint": {
+    "label": "final",
+    "step": 500,
+    "sha256": {
+      "v1/experiments/ICP19/R01/final.cas.h5": "8350e61386d419286f6b8ea9ce7bf72bfc385d913e7ecaa52fce7bac70201158",
+      "v1/experiments/ICP19/R01/final.dat.h5": "8a6293243888ff314d5c822dde857dd699189fb3f34772359458851044790e9e",
+      "v1/experiments/ICP19/R01/final.txt": "7dcc818e266b7646c175c921f9ae97dbcd1de5fd47819c50da9552f6c19e77c0",
+      "v1/experiments/ICP19/R01/main_udf.c": "bf7e3f199ae6263319e471ebf6ffb15c95e79d1fc83623b0ba5ef5b727c5647d",
+      "v1/experiments/ICP19/R01/air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+      "v1/experiments/ICP19/R01/mesh_manifest.csv": "7943ae593a9feaa5c56451cb2cc5e596362a7df0f1899e647c2d05c3884f20f3",
+      "v1/experiments/ICP19/R01/control.txt": "09284a61302c804cff7d180bfd9b0544304de023f3c0cc887d65b0775b2ba5cb",
+      "v1/experiments/ICP19/R01/state_final/udf_state.txt": "46888040404c5e7c3f49769ec6558f098cace53df259c52f2010d2792d3923c0",
+      "v1/experiments/ICP19/R01/commits.csv": "8072af52c6925e6b4b3b336ca89e857e64453993703ada381a2f220491b40194",
+      "v1/experiments/ICP19/R01/refresh.csv": "cf4c816c85e7891395c5415a8a47b2f0edf8170ba41f0d4119ff0456d6b7652b",
+      "v1/experiments/ICP19/R01/balances.jsonl": "5b4bdfacd463c1586f51679f8b729c0ebdef6c7d746558fa87876a15b0ebc90d",
+      "v1/experiments/ICP19/R01/readback.json": "60e7d7952ae39969037119aeeb98864bc99203803d7d9bf8d775c94d0d7bcfe5",
+      "v1/experiments/ICP19/R01/restore_state_consumed.txt": "e8cde5a013889da8025524e19efcc4ccc26cd8a5d2574d4462a06eb5b55225a8"
+    }
+  },
+  "evidence": "v1/1.9/data/acceptance.json",
+  "parent_checkpoint": "ICP19_F01/final",
+  "steps": "500",
+  "datasets": [],
+  "notes": "全截面，实时耦合，辅助功率 0 W。Tmax 11124.15 K，Yu 2014 图 12 五点 RMSE 94.60 K。"
+}
