@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "run_id": "ICP128R_M19b",
+  "study": "v1",
+  "title": "128-R 2.4 mm 环缝 30 kW 主算",
+  "folder": "v1/experiments/ICP128R/M19b",
+  "parent_run": "ICP128R_M19a",
+  "execution": "已结束",
+  "numerical": "通过热态数值核验",
+  "physical": "近壁热源偏差显著",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温层流，同网格电磁耦合",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000,
+    "panel_power_W": 90000,
+    "frequency_Hz": 1760000
+  },
+  "checkpoint": {
+    "label": "step2500",
+    "step": 2500,
+    "sha256": {
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5": "b88fe828169f17414b6d5588c4e4f4ab797b5bf0046d6ecd0d1d9fa97ab45617",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5": "1505a6601fb78c9d65861b121930022d078b37b95a77553fedd9a4ecb20e5c1d",
+      "v1/experiments/ICP128R/M19b/step2500.txt": "3420be6fa89a6ebe157cc2c47d5e6cef351c3265ae223a11109fce464ed5bce7",
+      "v1/experiments/ICP128R/M19b/main_udf.c": "b478d556891ae0fbf54943ecaf79f299b80bbd47ccc54d2c2f3ac3148792ef1f",
+      "v1/experiments/ICP128R/M19b/air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+      "v1/experiments/ICP128R/M19b/ICP.msh": "3c43136fd68eab4eac6aaa3eab24d8171123955c77fd733df4212ce183526966",
+      "v1/experiments/ICP128R/M19b/history.csv": "7f5df3aca9d1ed78e826f3cc5998e690ffc513a1e58a56a8426141eb6217f4bd",
+      "v1/experiments/ICP128R/M19b/readback.json": "54ed7ba52f7528d86f9b2e997a893d6ac465245fc07508779948fd987e923d55",
+      "v1/experiments/ICP128R/M19b/inputs.json": "8ba88fd12a5dcfe09195cf1b03c91411405ff54f7f9623ce0bd035d06994e0f2",
+      "v1/experiments/ICP128R/M19b/balance_verified.json": "707476115f86596808a1d9787d62ba749bf40be3dc3d0dda817900a277bfba31",
+      "v1/experiments/ICP128R/M19b/balances.jsonl": "282e98bbc81fdef3fbf11903fd5e9dee6bb4313a400440b2eea9faa9f0ef1dac"
+    }
+  },
+  "parent_checkpoint": "ICP128R_M19a/step5000",
+  "evidence": "v1/experiments/ICP128R/M19.json",
+  "steps": "2500",
+  "datasets": [
+    {
+      "path": "v1/experiments/ICP128R/M19_radial.csv",
+      "quantity": "温度",
+      "coordinate": "径向 r，自对称轴",
+      "section_mm": 662,
+      "x": "r_mm",
+      "y": "T_K",
+      "units": [
+        "mm",
+        "K"
+      ]
+    }
+  ],
+  "notes": "主算链 5000 + 2500，独立重启 500。本场峰温 11233.25 K，热差 0.050699 W。"
+}

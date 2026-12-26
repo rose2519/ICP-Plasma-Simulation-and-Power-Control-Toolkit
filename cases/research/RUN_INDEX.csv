@@ -1,5 +1,11 @@
 ﻿run_id,study,title,execution,numerical,physical,folder
 G0AR,v1,27 kW 指定源,已结束,通过基准用途验收,部分吻合,v1/FINAL/01_Q01_Prescribed_Stable
+ICP128R_M14a,v1,128-R 全截面 27 kW 初算,已结束,分窗未通过，已延算,过渡场,v1/experiments/ICP128R/M14a
+ICP128R_M14b,v1,128-R 全截面 27 kW 主算,已结束,通过热态数值核验,后腔五点吻合,v1/experiments/ICP128R/M14b
+ICP128R_M19a,v1,128-R 2.4 mm 环缝 30 kW 初算,已结束,分窗未通过，已延算,过渡场,v1/experiments/ICP128R/M19a
+ICP128R_M19b,v1,128-R 2.4 mm 环缝 30 kW 主算,已结束,通过热态数值核验,近壁热源偏差显著,v1/experiments/ICP128R/M19b
+ICP128R_R14,v1,128-R 全截面 27 kW 重启,已结束,通过热态数值核验,后腔五点吻合,v1/experiments/ICP128R/R14
+ICP128R_R19,v1,128-R 2.4 mm 环缝 30 kW 重启,已结束,通过热态数值核验,近壁热源偏差显著,v1/experiments/ICP128R/R19
 ICP19_F01,v1,全截面 27 kW · Yu 2014,已结束,通过基准用途验收,部分吻合,v1/experiments/ICP19/F01
 ICP19_R01,v1,全截面 · 独立重启,已结束,通过基准用途验收,部分吻合,v1/experiments/ICP19/R01
 S00,v1,全截面全耦合,已结束,通过基准用途验收,部分吻合,v1/1.7/01_BEST_FULL_COUPLED_30kW

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "run_id": "ICP128R_M19a",
+  "study": "v1",
+  "title": "128-R 2.4 mm 环缝 30 kW 初算",
+  "folder": "v1/experiments/ICP128R/M19a",
+  "parent_run": "S01",
+  "execution": "已结束",
+  "numerical": "分窗未通过，已延算",
+  "physical": "过渡场",
+  "published": false,
+  "conditions": {
+    "gas": "air",
+    "model": "单温层流，同网格电磁耦合",
+    "mass_flow_kg_s": 0.0018,
+    "pressure_Pa": 10000,
+    "deposited_power_W": 30000,
+    "panel_power_W": 90000,
+    "frequency_Hz": 1760000
+  },
+  "checkpoint": {
+    "label": "step5000",
+    "step": 5000,
+    "sha256": {
+      "v1/experiments/ICP128R/M19a/step5000.cas.h5": "537033708a79640d6a40461496e0f4dc580325a21b5e8ebfd0d1c91899171c4c",
+      "v1/experiments/ICP128R/M19a/step5000.dat.h5": "806eb990bccd0d9fd92a3efb76223b3261699401b22284b00cd7f71c50ae8fef",
+      "v1/experiments/ICP128R/M19a/step5000.txt": "e9c598f4625c032af0e2ef8ff600912bf8dbbcb142a0933e267de3ce6aa85c71",
+      "v1/experiments/ICP128R/M19a/main_udf.c": "b478d556891ae0fbf54943ecaf79f299b80bbd47ccc54d2c2f3ac3148792ef1f",
+      "v1/experiments/ICP128R/M19a/air_property_0_1atm.c": "8676b4525a3363f24ad21e9b4d9238b67b8c1e722f31bf717a657f674dfd5124",
+      "v1/experiments/ICP128R/M19a/ICP.msh": "3c43136fd68eab4eac6aaa3eab24d8171123955c77fd733df4212ce183526966",
+      "v1/experiments/ICP128R/M19a/history.csv": "38acb7b9f3a9b5d26a1a5e2b8f94450cd040271e445588459bb8a2f1b8dc33a3",
+      "v1/experiments/ICP128R/M19a/readback.json": "54ed7ba52f7528d86f9b2e997a893d6ac465245fc07508779948fd987e923d55",
+      "v1/experiments/ICP128R/M19a/inputs.json": "d23b86936705ef416dc162874380939e6643adc5c52e8ea3d5344adf9ecf070b",
+      "v1/experiments/ICP128R/M19a/balance_verified.json": "a7b99487637a1658b7c6d7692c20dc56a895f9e024f6d9cc8e571032f84a1501",
+      "v1/experiments/ICP128R/M19a/balances.jsonl": "e1f82f9a6aaf46f59f20b62295ff3c0a901ce130edf5ea2cab3ad719927754cf"
+    }
+  },
+  "parent_checkpoint": "S01/final",
+  "evidence": "v1/experiments/ICP128R/M19.json",
+  "steps": "5000",
+  "datasets": [],
+  "notes": "主算链 5000 + 2500，独立重启 500。本场峰温 11233.20 K，热差 -14.259 W。"
+}

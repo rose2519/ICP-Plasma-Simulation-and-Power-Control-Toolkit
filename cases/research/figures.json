@@ -205,5 +205,482 @@
       "v1/1.9/data/figures/convergence.png": "2ceaa403c91a9b8d0739d946941abd40e8899f3c935afad96fa256da6060b5c8",
       "v1/1.9/data/figures/convergence.pdf": "c3faa233e63eb6b6b106ca254122e8b7fbe30b9335b0a4f3e49a741ed91db9a1"
     }
+  },
+  {
+    "figure_id": "ICP128R_temperature",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 单温云图",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/temperature.png",
+      "v1/experiments/ICP128R/figures/temperature.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/temperature.png": "26754b6707a5ed58d97bf5c2aa16a72dd7f8d90a0fe94e62e62a67f42e0d62fe",
+      "v1/experiments/ICP128R/figures/temperature.pdf": "1a02371d84a320323bc3ebbc10b3562e64c9e10e25e73a395fed41f24d4c12ef"
+    }
+  },
+  {
+    "figure_id": "ICP128R_pressure",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 静压差云图",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/pressure.png",
+      "v1/experiments/ICP128R/figures/pressure.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/pressure.png": "d53b25875c0816007cf1b6d539bcefd2950fed534197caddf4e2fd15440749a6",
+      "v1/experiments/ICP128R/figures/pressure.pdf": "29feb1ad2d9aeabc13e62daf3bd45d616991e2c194a15526eda7361cf06bb95f"
+    }
+  },
+  {
+    "figure_id": "ICP128R_velocity",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 轴向速度与回流",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/velocity.png",
+      "v1/experiments/ICP128R/figures/velocity.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/velocity.png": "f94109bc2435306cd98ab00fedf22ef28cea9e67128ef08885b9ab2ea2f2b18e",
+      "v1/experiments/ICP128R/figures/velocity.pdf": "704a009dde4ae1af6b308a9d3a6d6771be4ab7fd004fd0582368e6706f7c1e4d"
+    }
+  },
+  {
+    "figure_id": "ICP128R_sigma",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 电导率",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/sigma.png",
+      "v1/experiments/ICP128R/figures/sigma.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/sigma.png": "2bbcb4bda5a16f9ca1dffc64efd3d76ec3bc93f1f234c91bd3d6dbc0460bae1f",
+      "v1/experiments/ICP128R/figures/sigma.pdf": "ff6938db6fd3fd16343a85841870932c65d5444fda9f41674cebb61711fe8928"
+    }
+  },
+  {
+    "figure_id": "ICP128R_joule",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 焦耳热",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/joule.png",
+      "v1/experiments/ICP128R/figures/joule.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/joule.png": "9ab83f78d5ae21a18d8cbac4161946ea4a773beb678c4e43d490cc649a23d7e6",
+      "v1/experiments/ICP128R/figures/joule.pdf": "6e245ac4b7374ffe2aea183f1088488a9c35dcd9ad0981d85035e647a456c1b9"
+    }
+  },
+  {
+    "figure_id": "ICP128R_magnetic",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 磁感应强度",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/magnetic.png",
+      "v1/experiments/ICP128R/figures/magnetic.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/magnetic.png": "edbf5781dcff5a0a91e81ae323318a81257a2928b3e837fdf31b53eae412c545",
+      "v1/experiments/ICP128R/figures/magnetic.pdf": "a9d6cef0ee9c4428139649618f0c808fa0d5b7567cd24c8e79cce9a63439e0b6"
+    }
+  },
+  {
+    "figure_id": "ICP128R_electric",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 感应电场",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/electric.png",
+      "v1/experiments/ICP128R/figures/electric.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/electric.png": "f7052482c92da3d078baf0558a9afd36a647b3a11f95f3447f96deea97c60551",
+      "v1/experiments/ICP128R/figures/electric.pdf": "2f2a0cb19deffdd1af2160c13d361e5989db4e3368dfcb473796f0544ee038e6"
+    }
+  },
+  {
+    "figure_id": "ICP128R_axial",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 轴向力",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/axial.png",
+      "v1/experiments/ICP128R/figures/axial.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/axial.png": "f58e8ce4ccebc32eebe0123c7476000f66d3bef05c4b90fe812f9741746eac71",
+      "v1/experiments/ICP128R/figures/axial.pdf": "4e498a49e23852522f739f48774055c8d698d2e7a2e7dc4ece8c195104d6bed6"
+    }
+  },
+  {
+    "figure_id": "ICP128R_radial",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 径向力",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5",
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/radial.png",
+      "v1/experiments/ICP128R/figures/radial.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/radial.png": "a73a36b7e87fb3297b04167a3c442c1162dd845f9bb466c602790083c65119ef",
+      "v1/experiments/ICP128R/figures/radial.pdf": "374505e3421196d9d835dedd19bc1d26a94d19c1b85bc572353af45b7d8e4598"
+    }
+  },
+  {
+    "figure_id": "ICP128R_full14",
+    "runs": [
+      "ICP128R_M14b"
+    ],
+    "literature": [
+      "LIT-Y14"
+    ],
+    "description": "128-R 27 kW 全域温度",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/full14.png",
+      "v1/experiments/ICP128R/figures/full14.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/full14.png": "7cf8a0dfb2d1302176fe14912424c7356c9b6835d1b2d19decedbfd4bcaba87c",
+      "v1/experiments/ICP128R/figures/full14.pdf": "9d8f0a02cdd2088baf402dc382c4489a99521bdf3531e8cdb1b7d193f57941b7"
+    }
+  },
+  {
+    "figure_id": "ICP128R_full19",
+    "runs": [
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y19"
+    ],
+    "description": "128-R 30 kW 全域温度",
+    "inputs": [
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/full19.png",
+      "v1/experiments/ICP128R/figures/full19.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/full19.png": "ce649be87b438f42ff9b58fecd1736b2d87fcde5bf72119f65da9f5c8c276fa3",
+      "v1/experiments/ICP128R/figures/full19.pdf": "0b537ae80805ebb4e752ccbfd732c7bf85a1ba0723915392b6d6ba24dae7f716"
+    }
+  },
+  {
+    "figure_id": "ICP128R_yu14",
+    "runs": [
+      "ICP128R_M14b"
+    ],
+    "literature": [
+      "LIT-Y14"
+    ],
+    "description": "128-R 2014 图12五点",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/yu14.png",
+      "v1/experiments/ICP128R/figures/yu14.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/yu14.png": "c97688011c0675ad5aac253e9d6db89f9ef2ab2dac8e527f0a3b2d00090a6afb",
+      "v1/experiments/ICP128R/figures/yu14.pdf": "f01dec116679514253e6c72bcf3ae057561b3aad91ba16d49c206e0783b4487c"
+    }
+  },
+  {
+    "figure_id": "ICP128R_shape14",
+    "runs": [
+      "ICP128R_M14b"
+    ],
+    "literature": [
+      "LIT-Y14"
+    ],
+    "description": "128-R 2014 图15等温线",
+    "inputs": [
+      "v1/experiments/ICP128R/M14b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M14b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/shape14.png",
+      "v1/experiments/ICP128R/figures/shape14.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/shape14.png": "372bce6d1d8d3722fa633f0de66b5ceaddad07e3583cc1ef98f3ca2665536784",
+      "v1/experiments/ICP128R/figures/shape14.pdf": "ba75b8c0f061830824231e1bd66a85ca46615da282d163858514ce1b7b9ee87c"
+    }
+  },
+  {
+    "figure_id": "ICP128R_joule19",
+    "runs": [
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y19"
+    ],
+    "description": "128-R 2019 图6热源",
+    "inputs": [
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/joule19.png",
+      "v1/experiments/ICP128R/figures/joule19.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/joule19.png": "125b48472badaabb5c2fea0639ae5c47b6df2a7cb69e95de5f9bf20177aed451",
+      "v1/experiments/ICP128R/figures/joule19.pdf": "cf3138bedf4e5699e443cc6707d4ff0f708057bea0617267753780be22965880"
+    }
+  },
+  {
+    "figure_id": "ICP128R_tp19",
+    "runs": [
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y19"
+    ],
+    "description": "128-R 2019 压强与平动温度",
+    "inputs": [
+      "v1/experiments/ICP128R/M19b/step2500.cas.h5",
+      "v1/experiments/ICP128R/M19b/step2500.dat.h5"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/tp19.png",
+      "v1/experiments/ICP128R/figures/tp19.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/tp19.png": "0bcb355f0d9e7a6d94a36c46ed362153e9e5a73c10480211d8265f74cae664e3",
+      "v1/experiments/ICP128R/figures/tp19.pdf": "65be4e39e437f717ce59b4597a38c9ace2cb72cb3c35187d0e77e0cd40131bc8"
+    }
+  },
+  {
+    "figure_id": "ICP128R_trace",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 主算监控",
+    "inputs": [
+      "v1/experiments/ICP128R/M14a/history.csv",
+      "v1/experiments/ICP128R/M14a/balances.jsonl",
+      "v1/experiments/ICP128R/M14b/history.csv",
+      "v1/experiments/ICP128R/M14b/balances.jsonl",
+      "v1/experiments/ICP128R/M19a/history.csv",
+      "v1/experiments/ICP128R/M19a/balances.jsonl",
+      "v1/experiments/ICP128R/M19b/history.csv",
+      "v1/experiments/ICP128R/M19b/balances.jsonl"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/trace.png",
+      "v1/experiments/ICP128R/figures/trace.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/trace.png": "da1b7d3c28e0674b644b906411fd72ae2966dd4db82fd7f80ff3dfdaa8885c31",
+      "v1/experiments/ICP128R/figures/trace.pdf": "869c927d9e82b549e670c330810c97fb1269a1faa357e888a126daa8af04839e"
+    }
+  },
+  {
+    "figure_id": "ICP128R_balance",
+    "runs": [
+      "ICP128R_M14b",
+      "ICP128R_M19b"
+    ],
+    "literature": [
+      "LIT-Y14",
+      "LIT-Y19"
+    ],
+    "description": "128-R 质量、能量与源项差异",
+    "inputs": [
+      "v1/experiments/ICP128R/M14a/history.csv",
+      "v1/experiments/ICP128R/M14a/balances.jsonl",
+      "v1/experiments/ICP128R/M14b/history.csv",
+      "v1/experiments/ICP128R/M14b/balances.jsonl",
+      "v1/experiments/ICP128R/M19a/history.csv",
+      "v1/experiments/ICP128R/M19a/balances.jsonl",
+      "v1/experiments/ICP128R/M19b/history.csv",
+      "v1/experiments/ICP128R/M19b/balances.jsonl"
+    ],
+    "caption": "v1/1.10/ICP128R.pdf",
+    "script": "v1/experiments/ICP128R/plots.py",
+    "script_sha256": "ec165203cfed3fcfb49e9a87b0dcb3e440c0b45bbdf2a807552b1e4774e96a57",
+    "outputs": [
+      "v1/experiments/ICP128R/figures/balance.png",
+      "v1/experiments/ICP128R/figures/balance.pdf"
+    ],
+    "sha256": {
+      "v1/experiments/ICP128R/figures/balance.png": "088633e631cb13e62278c03bd6df5ebcc006d48b86da4fa2a8bb11d8ab4a2881",
+      "v1/experiments/ICP128R/figures/balance.pdf": "102a7e3ff4a09d9bb5997ec9f555c1a904aa6cd162c0bd1ed2d1ffe29767dfac"
+    }
   }
 ]
